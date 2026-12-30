@@ -72,7 +72,10 @@ def _parse_id_from_output(output: str) -> str:
                     return str(data[key][0]["id"])
         elif isinstance(data, list) and data:
             return str(data[0]["id"])
-    m = re.search(r"\b([A-Za-z0-9_-]{25,})\b", text)
+    m_explicit = re.search(r"(?:\bID:\s*|/d/|/folders/)([A-Za-z0-9_-]{20,})", text)
+    if m_explicit:
+        return m_explicit.group(1)
+    m = re.search(r"\b([A-Za-z0-9_-]{28,})\b", text)
     return m.group(1) if m else ""
 
 
@@ -86,7 +89,7 @@ def ensure_drive_folder(name: str, parent_id: str | None = None) -> str:
     if fid:
         return fid
 
-    mkdir_args = ["mutate", "mkdir", name]
+    mkdir_args = ["mutate", "mkdir", name, "--json"]
     if parent_id:
         mkdir_args.extend(["--parent", parent_id])
     created = _run_gdrive(mkdir_args)
@@ -130,7 +133,7 @@ def upload_or_update_file(local_path: Path, parent_folder_id: str) -> dict[str, 
         _run_gdrive(["mutate", "update", existing_id, str(local_path)])
         fid = existing_id
     else:
-        res = _run_gdrive(["mutate", "upload", str(local_path), "--parent", parent_folder_id])
+        res = _run_gdrive(["mutate", "upload", str(local_path), "--parent", parent_folder_id, "--json"])
         fid = _parse_id_from_output(res)
     return {
         "name": local_path.name,

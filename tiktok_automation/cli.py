@@ -191,12 +191,14 @@ def cmd_build_mode_a(args: argparse.Namespace) -> None:
 
     raw_nlm = Path(nlm["video_path"])
     final_mp4 = day_dir / "07_Video_TikTok.mp4"
+    # NotebookLM `short` already embeds synced Vietnamese captions; avoid double captions unless forced.
+    should_burn_subs = (not args.no_subtitles) and (args.format != "short" or args.force_subtitles)
     pp = run_postprod(
         input_mp4=raw_nlm,
         out_mp4=final_mp4,
         work_dir=work_dir,
         reference_script=None,
-        add_subtitles=not args.no_subtitles,
+        add_subtitles=should_burn_subs,
     )
 
     drive_info = {}
@@ -274,6 +276,7 @@ def main() -> None:
     p_ma.add_argument("--timeout", type=int, default=1800, help="Max wait seconds for NotebookLM render")
     p_ma.add_argument("--no-wait", action="store_true", help="Start generation and exit without waiting")
     p_ma.add_argument("--no-subtitles", action="store_true", help="Skip burning pill subtitles")
+    p_ma.add_argument("--force-subtitles", action="store_true", help="Burn pill subtitles even for NotebookLM Short")
     p_ma.add_argument("--push-drive", action="store_true", help="Upload deliverables to Google Drive")
     p_ma.set_defaults(func=cmd_build_mode_a)
 
