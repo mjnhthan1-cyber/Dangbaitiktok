@@ -119,3 +119,40 @@ def test_sfx_and_content_pack(tmp_path: Path):
         "09_Nguon_tham_khao.txt",
     ):
         assert Path(written[required]).exists()
+
+
+def test_notebooklm_arg_builder_and_id_extraction(tmp_path: Path):
+    from tiktok_automation.notebooklm_runner import _extract_nested_id, build_generate_video_args
+
+    p05 = tmp_path / "05_Prompt_chu_de.txt"
+    p04 = tmp_path / "04_Prompt_hinh_anh.txt"
+    p05.write_text("Tập trung hook nhanh", encoding="utf-8")
+    p04.write_text("Phong cách tối giản công nghệ", encoding="utf-8")
+
+    # Short format must NOT include --style or --style-prompt
+    short_args = build_generate_video_args(
+        notebook_id="nb-123",
+        prompt_topic_path=p05,
+        video_format="short",
+        language="vi",
+        style_prompt_path=p04,
+        source_ids=["src-1", "src-2"],
+    )
+    assert "--format" in short_args and "short" in short_args
+    assert "--style" not in short_args
+    assert "--style-prompt" not in short_args
+    assert short_args.count("-s") == 2
+
+    # Explainer format includes --style custom --style-prompt
+    exp_args = build_generate_video_args(
+        notebook_id="nb-123",
+        prompt_topic_path=p05,
+        video_format="explainer",
+        language="vi",
+        style_prompt_path=p04,
+    )
+    assert "--style" in exp_args and "custom" in exp_args
+    assert "--style-prompt" in exp_args
+
+    assert _extract_nested_id({"notebook": {"id": "uuid-abc"}}, ("notebook", "id")) == "uuid-abc"
+    assert _extract_nested_id({"task_id": "task-999"}, ("task_id", "artifact_id")) == "task-999"

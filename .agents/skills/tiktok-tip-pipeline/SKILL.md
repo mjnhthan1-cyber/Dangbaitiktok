@@ -21,11 +21,17 @@ Produce 1 verified, ready-to-upload Vietnamese TikTok video (< 60s) per day for 
    - Follow `phone-ui-simulator` to populate the `scenes` array for Mode B rendering.
 
 3. **Execute chosen production mode**:
-   - **Mode B (Default — 100% automated on Cloud, also writes Mode A NotebookLM pack `01`–`05`)**:
+   - **Mode A Automated (NotebookLM via `notebooklm-py` + `NOTEBOOKLM_AUTH_JSON`)**:
+     ```bash
+     python3 -m tiktok_automation.cli notebooklm-auth-check
+     python3 -m tiktok_automation.cli build-mode-a --date YYYY-MM-DD --format short --push-drive
+     ```
+     (Saves resumable state in `_work/notebooklm_state.json`; re-running resumes waiting on the existing `task_id` without creating duplicate videos.)
+   - **Mode B (Phone UI Simulator — 100% automated on Cloud, also writes Mode A pack `01`–`05`)**:
      ```bash
      python3 -m tiktok_automation.cli build-mode-b TikTok_Automation/output/YYYY-MM-DD/_work/spec.json --push-drive
      ```
-   - **Mode A Phase 2 (When user returns a `06_Video_NotebookLM.mp4` link from Google Drive)**:
+   - **Mode A Manual Drive Fallback (When user returns a `06_Video_NotebookLM.mp4` link from Google Drive)**:
      ```bash
      python3 -m tiktok_automation.cli postprod-notebooklm --drive-url "<drive_url>" --push-drive
      ```

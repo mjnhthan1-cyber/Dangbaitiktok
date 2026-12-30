@@ -54,10 +54,16 @@ python3 -m tiktok_automation.cli status
 # Tiếp nhận và kiểm tra link YouTube / TikTok / Drive hoặc chủ đề
 python3 -m tiktok_automation.cli intake "<URL hoặc chủ đề>"
 
-# Chạy Chế độ B (tạo đủ bộ 01..10 + video 1080x1920 + đẩy Google Drive)
+# Kiểm tra phiên đăng nhập NotebookLM (NOTEBOOKLM_AUTH_JSON / storage_state.json)
+python3 -m tiktok_automation.cli notebooklm-auth-check
+
+# Chạy Chế độ A tự động (tạo notebook -> nạp 01..03 -> Video Overview Short tiếng Việt -> tải MP4 -> hậu kỳ phụ đề -> đẩy Drive)
+python3 -m tiktok_automation.cli build-mode-a --date 2026-12-30 --format short --push-drive
+
+# Chạy Chế độ B (tạo đủ bộ 01..10 + video mô phỏng điện thoại 1080x1920 + đẩy Google Drive)
 python3 -m tiktok_automation.cli build-mode-b path/to/spec.json --push-drive
 
-# Chạy Chế độ A Pha 2 (hậu kỳ video tải từ NotebookLM trên Google Drive)
+# Chạy Chế độ A thủ công Pha 2 (hậu kỳ video tải từ NotebookLM trên Google Drive)
 python3 -m tiktok_automation.cli postprod-notebooklm --drive-url "<Drive URL>" --push-drive
 
 # Chạy unit tests

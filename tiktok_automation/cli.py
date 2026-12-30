@@ -20,6 +20,7 @@ from .history import (
     upsert_record,
 )
 from .ingest import inspect_source
+from .notebooklm_runner import check_notebooklm_auth, run_notebooklm_video
 from .phone_simulator import render_phone_video
 from .postprod import run_postprod
 from .tts_sfx import build_voice_and_sfx_track
@@ -150,6 +151,82 @@ def cmd_postprod_notebooklm(args: argparse.Namespace) -> None:
     print(json.dumps({"report": str(report_path), "summary": report}, ensure_ascii=False, indent=2))
 
 
+def cmd_notebooklm_auth_check(args: argparse.Namespace) -> None:
+    res = check_notebooklm_auth(test_network=not args.local_only)
+    print(json.dumps(res, ensure_ascii=False, indent=2))
+    if not res["authenticated"]:
+        sys.exit(1)
+
+
+def cmd_build_mode_a(args: argparse.Namespace) -> None:
+    """Automated Mode A: write 01..09 (if spec given) -> NotebookLM Video Overview -> postprod -> Drive."""
+    day = args.date or today_vn_str()
+    day_dir = get_day_output_dir(day)
+    work_dir = day_dir / "_work"
+    work_dir.mkdir(parents=True, exist_ok=True)
+
+    title = args.title or f"Video TikTok {day}"
+    source_id = args.source or title
+    written = {}
+    if args.spec:
+        spec = json.loads(Path(args.spec).read_text(encoding="utf-8"))
+        day = args.date or spec.get("date") or day
+        day_dir = get_day_output_dir(day)
+        work_dir = day_dir / "_work"
+        title = spec.get("title", title)
+        source_id = spec.get("source", title)
+        written = write_content_pack(day_dir, spec)
+
+    nlm = run_notebooklm_video(
+        day_dir=day_dir,
+        title=title,
+        date_str=day,
+        video_format=args.format,
+        wait=not args.no_wait,
+        timeout_sec=args.timeout,
+    )
+    if nlm["status"] != "downloaded":
+        print(json.dumps({"notebooklm": nlm}, ensure_ascii=False, indent=2))
+        return
+
+    raw_nlm = Path(nlm["video_path"])
+    final_mp4 = day_dir / "07_Video_TikTok.mp4"
+    pp = run_postprod(
+        input_mp4=raw_nlm,
+        out_mp4=final_mp4,
+        work_dir=work_dir,
+        reference_script=None,
+        add_subtitles=not args.no_subtitles,
+    )
+
+    drive_info = {}
+    if args.push_drive:
+        drive_info = upload_day_deliverables(day_dir, day, include_notebooklm_sources=True)
+
+    report = {
+        "date": day,
+        "mode": "mode_a_notebooklm_automated",
+        "title": title,
+        "source": source_id,
+        "files_written": written,
+        "notebooklm": nlm,
+        "postprod": pp,
+        "google_drive": drive_info,
+        "status": "ready_for_manual_upload" if pp["passed"] else "needs_review",
+    }
+    report_path = write_report(day_dir, report)
+    upsert_record(
+        source=source_id,
+        title=title,
+        date_str=day,
+        mode="mode_a_notebooklm_automated",
+        status=report["status"],
+        output_dir=str(day_dir),
+        drive_video_url=drive_info.get("files", {}).get("07_Video_TikTok.mp4", {}).get("url", ""),
+    )
+    print(json.dumps({"report": str(report_path), "summary": report}, ensure_ascii=False, indent=2))
+
+
 def cmd_status(_args: argparse.Namespace) -> None:
     day = today_vn_str()
     print(
@@ -187,6 +264,22 @@ def main() -> None:
     p_in.add_argument("--date", help="Override YYYY-MM-DD")
     p_in.add_argument("--force", action="store_true", help="Bypass duplicate/daily limit check")
     p_in.set_defaults(func=cmd_intake)
+
+    p_ma = sub.add_parser("build-mode-a", help="Automated Mode A: NotebookLM Video Overview + postprod + Drive")
+    p_ma.add_argument("--spec", help="Optional spec JSON to write 01..09 before calling NotebookLM")
+    p_ma.add_argument("--date", help="Day folder YYYY-MM-DD containing 01..05")
+    p_ma.add_argument("--title", help="Notebook title (if --spec is omitted)")
+    p_ma.add_argument("--source", help="Source key/URL for history tracking")
+    p_ma.add_argument("--format", choices=["short", "explainer", "brief"], default="short")
+    p_ma.add_argument("--timeout", type=int, default=1800, help="Max wait seconds for NotebookLM render")
+    p_ma.add_argument("--no-wait", action="store_true", help="Start generation and exit without waiting")
+    p_ma.add_argument("--no-subtitles", action="store_true", help="Skip burning pill subtitles")
+    p_ma.add_argument("--push-drive", action="store_true", help="Upload deliverables to Google Drive")
+    p_ma.set_defaults(func=cmd_build_mode_a)
+
+    p_auth = sub.add_parser("notebooklm-auth-check", help="Verify NOTEBOOKLM_AUTH_JSON / storage_state.json")
+    p_auth.add_argument("--local-only", action="store_true", help="Skip network token probe")
+    p_auth.set_defaults(func=cmd_notebooklm_auth_check)
 
     p_b = sub.add_parser("build-mode-b", help="Write 01..09 pack + render Mode B phone video + pill subtitles")
     p_b.add_argument("spec", help="Path to spec JSON file")
