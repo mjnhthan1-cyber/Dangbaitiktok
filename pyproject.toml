@@ -1,0 +1,9 @@
+[project]
+name = "dangbaitiktok"
+version = "1.0.0"
+description = "Automated Vietnamese TikTok short-video pipeline (NotebookLM Mode A + Phone UI Simulator Mode B)"
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

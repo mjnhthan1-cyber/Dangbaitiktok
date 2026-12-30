@@ -1,0 +1,278 @@
+STORYBOARD VIDEO: 2 cài đặt chặn kẻ trộm tắt mạng & tìm lại điện thoại Samsung/Android
+NỀN TẢNG THIẾT BỊ: ANDROID
+============================================================
+
+Cảnh 01 | HOOK TÌNH HUỐNG | Loại: quick_settings
+  - Lời thoại: Ai đó giật điện thoại Android của bạn, việc đầu tiên họ làm là vuốt xuống bật chế độ máy bay rồi tắt nguồn luôn, cho bạn hết đường tìm.
+  - Hình ảnh: Màn hình khóa bị vuốt bảng Cài đặt nhanh, tô cam Chế độ máy bay và cảnh báo mất dấu.
+  - SFX: alert
+
+Cảnh 02 | GIẢI PHÁP 1 - ĐIỀU HƯỚNG | Loại: settings_list
+  - Lời thoại: Vậy nên bạn vào Cài đặt, chọn Màn hình khóa và AOD, rồi vào Cài đặt khóa bảo mật.
+  - Hình ảnh: Màn hình Cài đặt Samsung tiếng Việt, khung cam highlight mục Màn hình khóa và AOD.
+  - SFX: tap
+
+Cảnh 03 | GIẢI PHÁP 1 - BẬT CÔNG TẮC | Loại: settings_list
+  - Lời thoại: Tại đây, bật ngay Khóa mạng và bảo mật. Giờ không có mã PIN thì kẻ gian không thể tắt mạng hay tắt nguồn.
+  - Hình ảnh: Gạt bật công tắc Khóa mạng và bảo mật từ tắt sang xanh dương kèm hiệu ứng chạm.
+  - SFX: toggle
+
+Cảnh 04 | CÚ NGOẶT GIỮ CHÂN | Loại: power_twist
+  - Lời thoại: Nhưng tên trộm vẫn có thể tháo SIM hoặc giữ hai phím bên hông để ép máy mất kết nối.
+  - Hình ảnh: Màn hình yêu cầu mã PIN kèm hiệu ứng vòng sóng cam nhấn giữ 2 phím cạnh.
+  - SFX: alert
+
+Cảnh 05 | GIẢI PHÁP 2 - BẬT TÌM NGOẠI TUYẾN | Loại: settings_list
+  - Lời thoại: Nên bạn vào Bảo mật và quyền riêng tư, chọn Bảo vệ thiết bị bị mất, rồi bật Tìm ngoại tuyến.
+  - Hình ảnh: Màn hình Bảo vệ thiết bị bị mất, highlight cam và gạt bật công tắc Tìm ngoại tuyến.
+  - SFX: toggle
+
+Cảnh 06 | GIẢI THÍCH CƠ CHẾ + CHÚ THÍCH | Loại: radar_map
+  - Lời thoại: Giờ dù máy không có mạng, nó vẫn âm thầm bắt tín hiệu với những máy Android đi ngang gần đó để báo vị trí về cho bạn.
+  - Hình ảnh: Bản đồ radar phát sóng xanh lan tỏa kèm ghim định vị và hộp chú thích tương thích dòng máy ở đáy.
+  - SFX: radar
+  - Chú thích đáy màn hình: Tên mục chuẩn trên Samsung One UI 6+. Các máy Android khác vào Cài đặt > Google > Tìm thiết bị.
+
+Cảnh 07 | KẾT + CTA CHIA SẺ | Loại: summary_cta
+  - Lời thoại: Chỉ tốn ba mươi giây nhưng cứu cả chiếc điện thoại. Gửi ngay cho người thân đang dùng Android nha!
+  - Hình ảnh: Thẻ tổng kết 2 dấu tích xanh + nút CTA nổi bật chia sẻ cho người thân.
+  - SFX: success
+
+--- STORYBOARD_JSON ---
+[
+  {
+    "id": "s01_hook",
+    "beat": "HOOK TÌNH HUỐNG",
+    "type": "quick_settings",
+    "mood": "danger",
+    "step_badge": "CẢNH BÁO MẤT MÁY",
+    "narration": "Ai đó giật điện thoại Android của bạn, việc đầu tiên họ làm là vuốt xuống bật chế độ máy bay rồi tắt nguồn luôn, cho bạn hết đường tìm.",
+    "visual_note": "Màn hình khóa bị vuốt bảng Cài đặt nhanh, tô cam Chế độ máy bay và cảnh báo mất dấu.",
+    "sfx": "alert",
+    "sfx_at_ratio": 0.25,
+    "pause_after": 0.16,
+    "tiles": [
+      {
+        "icon": "✈",
+        "label": "Chế độ máy bay",
+        "state": "orange"
+      },
+      {
+        "icon": "📶",
+        "label": "Wi-Fi",
+        "state": ""
+      },
+      {
+        "icon": "⇅",
+        "label": "Dữ liệu di động",
+        "state": ""
+      },
+      {
+        "icon": "📍",
+        "label": "Vị trí",
+        "state": ""
+      },
+      {
+        "icon": "⏻",
+        "label": "Tắt nguồn",
+        "state": "orange"
+      },
+      {
+        "icon": "🔕",
+        "label": "Âm thanh",
+        "state": ""
+      }
+    ],
+    "highlight_index": 0,
+    "banner_title": "Nguy cơ mất dấu ngay lập tức!",
+    "banner_body": "Ngắt mạng & tắt nguồn ngay trên màn hình khóa."
+  },
+  {
+    "id": "s02_step1_nav",
+    "beat": "GIẢI PHÁP 1 - ĐIỀU HƯỚNG",
+    "type": "settings_list",
+    "mood": "",
+    "step_badge": "BƯỚC 1 / 2",
+    "narration": "Vậy nên bạn vào Cài đặt, chọn Màn hình khóa và AOD, rồi vào Cài đặt khóa bảo mật.",
+    "visual_note": "Màn hình Cài đặt Samsung tiếng Việt, khung cam highlight mục Màn hình khóa và AOD.",
+    "sfx": "tap",
+    "sfx_at_ratio": 0.45,
+    "pause_after": 0.14,
+    "header": "Cài đặt",
+    "show_back": false,
+    "rows": [
+      {
+        "icon": "📶",
+        "color": "blue",
+        "title": "Kết nối",
+        "desc": "Wi-Fi, Bluetooth, Quản lý SIM",
+        "kind": "nav"
+      },
+      {
+        "icon": "🔔",
+        "color": "orange",
+        "title": "Thông báo",
+        "desc": "Thanh trạng thái, Không làm phiền",
+        "kind": "nav"
+      },
+      {
+        "icon": "🔒",
+        "color": "teal",
+        "title": "Màn hình khóa và AOD",
+        "desc": "Kiểu khóa, Cài đặt khóa bảo mật",
+        "kind": "nav"
+      },
+      {
+        "icon": "🛡",
+        "color": "green",
+        "title": "Bảo mật và quyền riêng tư",
+        "desc": "Bảo vệ thiết bị bị mất, Sinh trắc học",
+        "kind": "nav"
+      },
+      {
+        "icon": "🔋",
+        "color": "purple",
+        "title": "Pin",
+        "desc": "Bảo vệ pin, Giới hạn chạy nền",
+        "kind": "nav"
+      }
+    ],
+    "highlight_index": 2
+  },
+  {
+    "id": "s03_step1_toggle",
+    "beat": "GIẢI PHÁP 1 - BẬT CÔNG TẮC",
+    "type": "settings_list",
+    "mood": "",
+    "step_badge": "BƯỚC 1 / 2",
+    "narration": "Tại đây, bật ngay Khóa mạng và bảo mật. Giờ không có mã PIN thì kẻ gian không thể tắt mạng hay tắt nguồn.",
+    "visual_note": "Gạt bật công tắc Khóa mạng và bảo mật từ tắt sang xanh dương kèm hiệu ứng chạm.",
+    "sfx": "toggle",
+    "sfx_at_ratio": 0.35,
+    "pause_after": 0.18,
+    "header": "Cài đặt khóa bảo mật",
+    "section_label": "Yêu cầu mã PIN trước khi thay đổi",
+    "rows": [
+      {
+        "icon": "🔓",
+        "color": "slate",
+        "title": "Tự động đặt lại gốc",
+        "desc": "Xóa dữ liệu sau 20 lần nhập sai",
+        "kind": "toggle",
+        "from_on": false,
+        "to_on": false
+      },
+      {
+        "icon": "📡",
+        "color": "blue",
+        "title": "Khóa mạng và bảo mật",
+        "desc": "Chặn tắt Wi-Fi, 4G, Chế độ máy bay khi khóa",
+        "kind": "toggle",
+        "from_on": false,
+        "to_on": true
+      },
+      {
+        "icon": "🔑",
+        "color": "purple",
+        "title": "Hiển thị tùy chọn khóa",
+        "desc": "Tắt vân tay nhanh bằng nút nguồn",
+        "kind": "toggle",
+        "from_on": true,
+        "to_on": true
+      }
+    ],
+    "highlight_index": 1
+  },
+  {
+    "id": "s04_twist",
+    "beat": "CÚ NGOẶT GIỮ CHÂN",
+    "type": "power_twist",
+    "mood": "danger",
+    "step_badge": "NHƯNG KHOAN ĐÃ...",
+    "narration": "Nhưng tên trộm vẫn có thể tháo SIM hoặc giữ hai phím bên hông để ép máy mất kết nối.",
+    "visual_note": "Màn hình yêu cầu mã PIN kèm hiệu ứng vòng sóng cam nhấn giữ 2 phím cạnh.",
+    "sfx": "alert",
+    "sfx_at_ratio": 0.3,
+    "pause_after": 0.16,
+    "prompt_title": "Nhập mã PIN để tắt nguồn",
+    "banner_title": "Vẫn còn 1 lỗ hổng!",
+    "banner_body": "Kẻ gian có thể tháo SIM hoặc giữ phím cứng để ngắt sóng."
+  },
+  {
+    "id": "s05_step2_toggle",
+    "beat": "GIẢI PHÁP 2 - BẬT TÌM NGOẠI TUYẾN",
+    "type": "settings_list",
+    "mood": "",
+    "step_badge": "BƯỚC 2 / 2",
+    "narration": "Nên bạn vào Bảo mật và quyền riêng tư, chọn Bảo vệ thiết bị bị mất, rồi bật Tìm ngoại tuyến.",
+    "visual_note": "Màn hình Bảo vệ thiết bị bị mất, highlight cam và gạt bật công tắc Tìm ngoại tuyến.",
+    "sfx": "toggle",
+    "sfx_at_ratio": 0.55,
+    "pause_after": 0.14,
+    "header": "Bảo vệ thiết bị bị mất",
+    "section_label": "Samsung Find & Google Find",
+    "rows": [
+      {
+        "icon": "📍",
+        "color": "blue",
+        "title": "Cho phép tìm điện thoại này",
+        "desc": "Định vị, khóa hoặc xóa dữ liệu từ xa",
+        "kind": "toggle",
+        "from_on": true,
+        "to_on": true
+      },
+      {
+        "icon": "🛰",
+        "color": "teal",
+        "title": "Tìm ngoại tuyến",
+        "desc": "Định vị máy kể cả khi không có Wi-Fi hoặc 4G",
+        "kind": "toggle",
+        "from_on": false,
+        "to_on": true
+      },
+      {
+        "icon": "🪫",
+        "color": "orange",
+        "title": "Gửi vị trí cuối cùng",
+        "desc": "Tự lưu tọa độ khi pin sắp cạn",
+        "kind": "toggle",
+        "from_on": true,
+        "to_on": true
+      }
+    ],
+    "highlight_index": 1
+  },
+  {
+    "id": "s06_radar_explain",
+    "beat": "GIẢI THÍCH CƠ CHẾ + CHÚ THÍCH",
+    "type": "radar_map",
+    "mood": "",
+    "step_badge": "ĐỊNH VỊ KHÔNG CẦN MẠNG",
+    "narration": "Giờ dù máy không có mạng, nó vẫn âm thầm bắt tín hiệu với những máy Android đi ngang gần đó để báo vị trí về cho bạn.",
+    "visual_note": "Bản đồ radar phát sóng xanh lan tỏa kèm ghim định vị và hộp chú thích tương thích dòng máy ở đáy.",
+    "sfx": "radar",
+    "sfx_at_ratio": 0.35,
+    "pause_after": 0.16,
+    "card_title": "Đã phát hiện vị trí ngoại tuyến",
+    "card_desc": "Phát sóng Bluetooth mã hóa qua các máy Galaxy/Android gần đó.",
+    "footnote": "Tên mục chuẩn trên Samsung One UI 6+. Các máy Android khác vào Cài đặt > Google > Tìm thiết bị."
+  },
+  {
+    "id": "s07_cta",
+    "beat": "KẾT + CTA CHIA SẺ",
+    "type": "summary_cta",
+    "mood": "success",
+    "step_badge": "HOÀN TẤT BẢO VỆ",
+    "narration": "Chỉ tốn ba mươi giây nhưng cứu cả chiếc điện thoại. Gửi ngay cho người thân đang dùng Android nha!",
+    "visual_note": "Thẻ tổng kết 2 dấu tích xanh + nút CTA nổi bật chia sẻ cho người thân.",
+    "sfx": "success",
+    "sfx_at_ratio": 0.2,
+    "pause_after": 0.45,
+    "heading": "2 lớp khóa chống trộm Android",
+    "items": [
+      "Bật Khóa mạng và bảo mật",
+      "Bật Tìm ngoại tuyến"
+    ],
+    "cta_text": "Gửi ngay cho người dùng Android!"
+  }
+]

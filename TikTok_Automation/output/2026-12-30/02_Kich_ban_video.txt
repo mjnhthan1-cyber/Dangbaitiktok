@@ -1,0 +1,25 @@
+TIÊU ĐỀ: 2 cài đặt chặn kẻ trộm tắt mạng & tìm lại điện thoại Samsung/Android
+THỜI LƯỢNG MỤC TIÊU: 38–45 giây
+GIỌNG ĐỌC: Nữ tiếng Việt (nhanh gọn, tự nhiên)
+
+[01 - HOOK TÌNH HUỐNG]
+Ai đó giật điện thoại Android của bạn, việc đầu tiên họ làm là vuốt xuống bật chế độ máy bay rồi tắt nguồn luôn, cho bạn hết đường tìm.
+
+[02 - GIẢI PHÁP 1 - ĐIỀU HƯỚNG]
+Vậy nên bạn vào Cài đặt, chọn Màn hình khóa và AOD, rồi vào Cài đặt khóa bảo mật.
+
+[03 - GIẢI PHÁP 1 - BẬT CÔNG TẮC]
+Tại đây, bật ngay Khóa mạng và bảo mật. Giờ không có mã PIN thì kẻ gian không thể tắt mạng hay tắt nguồn.
+
+[04 - CÚ NGOẶT GIỮ CHÂN]
+Nhưng tên trộm vẫn có thể tháo SIM hoặc giữ hai phím bên hông để ép máy mất kết nối.
+
+[05 - GIẢI PHÁP 2 - BẬT TÌM NGOẠI TUYẾN]
+Nên bạn vào Bảo mật và quyền riêng tư, chọn Bảo vệ thiết bị bị mất, rồi bật Tìm ngoại tuyến.
+
+[06 - GIẢI THÍCH CƠ CHẾ + CHÚ THÍCH]
+Giờ dù máy không có mạng, nó vẫn âm thầm bắt tín hiệu với những máy Android đi ngang gần đó để báo vị trí về cho bạn.
+  * Chú thích màn hình: Tên mục chuẩn trên Samsung One UI 6+. Các máy Android khác vào Cài đặt > Google > Tìm thiết bị.
+
+[07 - KẾT + CTA CHIA SẺ]
+Chỉ tốn ba mươi giây nhưng cứu cả chiếc điện thoại. Gửi ngay cho người thân đang dùng Android nha!

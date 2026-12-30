@@ -1,0 +1,81 @@
+{
+  "channel": {
+    "name": "Mẹo Điện Thoại Nhanh",
+    "niche": "Mẹo vặt iPhone, Android và điện thoại di động",
+    "language": "vi",
+    "target_duration_sec": [
+      35,
+      55
+    ],
+    "max_videos_per_day": 1
+  },
+  "voice": {
+    "provider": "edge-tts",
+    "gender": "female",
+    "voice_name": "vi-VN-HoaiMyNeural",
+    "rate": "+8%",
+    "pitch": "+0Hz"
+  },
+  "video": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "video_codec": "libx264",
+    "audio_codec": "aac",
+    "audio_bitrate": "192k",
+    "crf": 20,
+    "pixel_format": "yuv420p"
+  },
+  "subtitles": {
+    "engine": "faster-whisper",
+    "whisper_model": "small",
+    "words_per_chunk": [
+      2,
+      4
+    ],
+    "position_y_ratio": 0.095,
+    "box_bg_rgba": [
+      10,
+      25,
+      47,
+      232
+    ],
+    "box_border_rgba": [
+      76,
+      175,
+      255,
+      220
+    ],
+    "text_color_rgba": [
+      255,
+      255,
+      255,
+      255
+    ],
+    "highlight_color_rgba": [
+      56,
+      200,
+      255,
+      255
+    ],
+    "font_size": 50,
+    "padding_x": 34,
+    "padding_y": 18,
+    "border_radius": 22
+  },
+  "notebooklm": {
+    "preferred_format": "Short",
+    "fallback_format": "Explainer",
+    "language": "Tiếng Việt",
+    "keep_ai_watermark": true
+  },
+  "google_drive": {
+    "root_folder_name": "TikTok_Automation",
+    "root_folder_id": "1XhQ3VfjXuydHngN04zNRs2TKbkFbkdb4"
+  },
+  "publishing": {
+    "mode": "manual_download_via_drive",
+    "require_ai_disclosure": true,
+    "auto_publish": false
+  }
+}

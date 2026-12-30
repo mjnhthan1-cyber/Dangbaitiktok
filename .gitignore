@@ -1,0 +1,15 @@
+# Ignore heavy video/audio artifacts (keep on Google Drive / local disk)
+*.mp4
+*.mov
+*.mkv
+*.wav
+*.mp3
+*.webm
+*.tmp
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+.env
+*.log
+TikTok_Automation/output/**/_work/

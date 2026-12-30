@@ -1,0 +1,16 @@
+# 2 CÀI ĐẶT CHỐNG TRỘM QUAN TRỌNG TRÊN SAMSUNG / ANDROID
+
+## 1. Nguy cơ thực tế khi bị giật điện thoại Android
+Khi kẻ gian lấy được điện thoại Android đang khóa màn hình, thao tác đầu tiên thường là vuốt bảng Cài đặt nhanh (Quick Settings) xuống để bật Chế độ máy bay, tắt Wi-Fi/4G hoặc bấm tắt nguồn nhằm cắt đứt hoàn toàn khả năng định vị từ xa.
+
+## 2. Lớp bảo vệ 1: Khóa mạng và bảo mật (Lock network and security)
+- Đường dẫn chuẩn trên Samsung One UI 6 trở lên: Cài đặt → Màn hình khóa và AOD → Cài đặt khóa bảo mật (nhập mã PIN/mật khẩu) → bật "Khóa mạng và bảo mật".
+- Tác dụng: Khi màn hình đang khóa, không ai có thể tắt Wi-Fi, tắt dữ liệu di động, bật Chế độ máy bay hay tắt nguồn nếu không nhập đúng mã PIN hoặc xác thực sinh trắc học.
+
+## 3. Lỗ hổng còn lại: Tháo SIM hoặc ép khởi động lại bằng phím cứng
+Dù đã khóa bảng Cài đặt nhanh, kẻ trộm vẫn có thể tháo khay SIM vật lý để ngắt mạng 4G, hoặc giữ đồng thời phím Giảm âm lượng + phím Nguồn để ép tắt/khởi động lại máy.
+
+## 4. Lớp bảo vệ 2: Tìm ngoại tuyến (Offline finding / Mạng Tìm thiết bị)
+- Đường dẫn Samsung One UI: Cài đặt → Bảo mật và quyền riêng tư → Bảo vệ thiết bị bị mất → bật "Tìm ngoại tuyến" (cùng mạng Samsung Find / Google Find My Device).
+- Cơ chế hoạt động: Kể cả khi không có Wi-Fi hay mạng di động (ngoại tuyến), thiết bị vẫn phát tín hiệu Bluetooth năng lượng thấp (BLE) đã mã hóa tới các thiết bị Galaxy/Android đi ngang gần đó. Các thiết bị này âm thầm chuyển tiếp vị trí ẩn danh lên máy chủ để chủ máy xem trên bản đồ mà người đi đường không hề biết hay thấy dữ liệu riêng tư.
+- Lưu ý tương thích: Tên mục chuẩn trên Samsung One UI 6 trở lên; các hãng Android khác bật trong Cài đặt → Google → Tất cả dịch vụ → Tìm thiết bị (Find My Device) → Tìm thiết bị ngoại tuyến.

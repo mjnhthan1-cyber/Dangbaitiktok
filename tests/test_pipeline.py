@@ -1,0 +1,121 @@
+"""Unit tests for TikTok Automation core logic (history, queue, alignment, pill rendering)."""
+
+from __future__ import annotations
+
+from pathlib import Path
+
+from tiktok_automation.config import find_vietnamese_bold_font, load_config
+from tiktok_automation.content_pack import write_content_pack
+from tiktok_automation.drive_sync import extract_drive_file_id
+from tiktok_automation.history import (
+    can_produce_today,
+    enqueue_item,
+    is_duplicate,
+    normalize_source_key,
+    pop_next_queued,
+    upsert_record,
+)
+from tiktok_automation.postprod import (
+    align_words_to_reference_script,
+    chunk_words_for_pills,
+    render_pill_png,
+)
+from tiktok_automation.tts_sfx import generate_sfx, probe_duration
+
+
+def test_source_key_normalization():
+    k1 = normalize_source_key("https://www.tiktok.com/@tombietne/video/7723292089735269652?_r=1")
+    k2 = normalize_source_key("https://www.tiktok.com/@tombietne/video/7723292089735269652")
+    assert k1 == k2 == "tiktok:7723292089735269652"
+
+    y1 = normalize_source_key("https://youtu.be/dQw4w9WgXcQ?si=abc")
+    y2 = normalize_source_key("https://www.youtube.com/watch?v=dQw4w9WgXcQ&t=5s")
+    assert y1 == y2 == "youtube:dQw4w9WgXcQ"
+
+
+def test_drive_id_extraction():
+    assert extract_drive_file_id("https://drive.google.com/open?id=1XcEBZB865y5V_md_gJsgRXseplANkMqL&usp=drive_fs") == "1XcEBZB865y5V_md_gJsgRXseplANkMqL"
+    assert extract_drive_file_id("https://drive.google.com/file/d/1XcEBZB865y5V_md_gJsgRXseplANkMqL/view") == "1XcEBZB865y5V_md_gJsgRXseplANkMqL"
+
+
+def test_history_daily_quota_and_queue(tmp_path: Path):
+    hist = tmp_path / "processed.json"
+    queue = tmp_path / "queue.json"
+    assert can_produce_today("2026-12-30", history_path=hist, max_per_day=1)
+
+    upsert_record(
+        source="https://youtu.be/dQw4w9WgXcQ",
+        title="Test tip",
+        date_str="2026-12-30",
+        mode="mode_b_phone_sim",
+        status="ready_for_manual_upload",
+        output_dir=str(tmp_path),
+        history_path=hist,
+    )
+    assert is_duplicate("https://www.youtube.com/watch?v=dQw4w9WgXcQ", history_path=hist) is not None
+    assert not can_produce_today("2026-12-30", history_path=hist, max_per_day=1)
+    assert can_produce_today("2026-12-31", history_path=hist, max_per_day=1)
+
+    enqueue_item("Mẹo tiết kiệm pin iPhone", queue_path=queue)
+    enqueue_item("Mẹo tiết kiệm pin iPhone", queue_path=queue)  # dedup in queue
+    item = pop_next_queued(queue_path=queue)
+    assert item is not None and item["source"] == "Mẹo tiết kiệm pin iPhone"
+    assert pop_next_queued(queue_path=queue) is None
+
+
+def test_alignment_chunking_and_pill_png(tmp_path: Path):
+    whisper_words = [
+        {"word": "vào", "start": 0.0, "end": 0.25},
+        {"word": "cài", "start": 0.25, "end": 0.45},
+        {"word": "đặt", "start": 0.45, "end": 0.70},
+        {"word": "bật", "start": 0.75, "end": 0.95},
+        {"word": "khóa", "start": 0.95, "end": 1.25},
+        {"word": "mạng", "start": 1.25, "end": 1.55},
+    ]
+    ref = "Vào Cài đặt, bật Khóa mạng."
+    aligned = align_words_to_reference_script(whisper_words, ref)
+    assert [w["word"] for w in aligned] == ["Vào", "Cài", "đặt,", "bật", "Khóa", "mạng."]
+
+    chunks = chunk_words_for_pills(aligned, min_words=2, max_words=4)
+    assert len(chunks) >= 2
+    assert all(1 <= len(c["tokens"]) <= 4 for c in chunks)
+
+    png_out = tmp_path / "pill.png"
+    cfg = load_config()["subtitles"]
+    render_pill_png(chunks[0]["tokens"], chunks[0]["highlight_indices"], png_out, find_vietnamese_bold_font(), cfg)
+    assert png_out.exists() and png_out.stat().st_size > 500
+
+
+def test_sfx_and_content_pack(tmp_path: Path):
+    wav = generate_sfx("toggle", tmp_path / "toggle.wav")
+    assert probe_duration(wav) > 0.05
+
+    spec = {
+        "title": "Chống trộm Android",
+        "platform": "android",
+        "deep_research": "Nội dung kiểm chứng.",
+        "scenes": [
+            {"beat": "HOOK", "type": "quick_settings", "narration": "Ai đó giật điện thoại.", "sfx": "alert"}
+        ],
+        "prompt_visual_style": "Phong cách hiện đại.",
+        "prompt_topic": "Tập trung chống trộm Android.",
+        "caption_pack": {
+            "short_title": "Chặn trộm tắt mạng Android",
+            "cover_title": "BẬT NGAY TRƯỚC KHI MẤT MÁY",
+            "caption": "2 cài đặt cực quan trọng.",
+            "comment_question": "Máy bạn bật chưa?",
+            "hashtags": ["meoandroid", "baomat", "samsung"],
+        },
+        "references": ["https://support.google.com/android"],
+    }
+    written = write_content_pack(tmp_path / "2026-12-30", spec)
+    for required in (
+        "01_Noi_dung_chuyen_sau.txt",
+        "02_Kich_ban_video.txt",
+        "03_Storyboard.txt",
+        "04_Prompt_hinh_anh.txt",
+        "05_Prompt_chu_de.txt",
+        "08_Caption.txt",
+        "09_Nguon_tham_khao.txt",
+    ):
+        assert Path(written[required]).exists()

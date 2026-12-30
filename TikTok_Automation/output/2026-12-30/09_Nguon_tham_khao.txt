@@ -1,0 +1,6 @@
+DANH SÁCH NGUỒN THAM KHẢO & KIỂM CHỨNG
+=============================================
+
+1. Samsung Support Vietnam — Cài đặt khóa bảo mật & Khóa mạng và bảo mật (One UI 6+): https://www.samsung.com/vn/support/
+2. Samsung Find / Offline Finding (Tìm ngoại tuyến): https://smartthingsfind.samsung.com/
+3. Google Android Help — Find My Device (Tìm thiết bị ngoại tuyến): https://support.google.com/android/answer/6160491

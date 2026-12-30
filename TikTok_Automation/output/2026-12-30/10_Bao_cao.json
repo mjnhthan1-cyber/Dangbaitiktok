@@ -1,0 +1,77 @@
+{
+  "date": "2026-12-30",
+  "mode": "hybrid_mode_b_with_notebooklm_pack",
+  "title": "2 cài đặt chặn kẻ trộm tắt mạng & tìm lại điện thoại Samsung/Android",
+  "source": "sample:chong-trom-android-samsung-khoa-mang-tim-ngoai-tuyen",
+  "voice": "vi-VN-HoaiMyNeural",
+  "files_written": {
+    "01_Noi_dung_chuyen_sau.txt": "/home/antigravity/mjnhthan1-cyber/Dangbaitiktok/TikTok_Automation/output/2026-12-30/01_Noi_dung_chuyen_sau.txt",
+    "02_Kich_ban_video.txt": "/home/antigravity/mjnhthan1-cyber/Dangbaitiktok/TikTok_Automation/output/2026-12-30/02_Kich_ban_video.txt",
+    "03_Storyboard.txt": "/home/antigravity/mjnhthan1-cyber/Dangbaitiktok/TikTok_Automation/output/2026-12-30/03_Storyboard.txt",
+    "04_Prompt_hinh_anh.txt": "/home/antigravity/mjnhthan1-cyber/Dangbaitiktok/TikTok_Automation/output/2026-12-30/04_Prompt_hinh_anh.txt",
+    "05_Prompt_chu_de.txt": "/home/antigravity/mjnhthan1-cyber/Dangbaitiktok/TikTok_Automation/output/2026-12-30/05_Prompt_chu_de.txt",
+    "08_Caption.txt": "/home/antigravity/mjnhthan1-cyber/Dangbaitiktok/TikTok_Automation/output/2026-12-30/08_Caption.txt",
+    "09_Nguon_tham_khao.txt": "/home/antigravity/mjnhthan1-cyber/Dangbaitiktok/TikTok_Automation/output/2026-12-30/09_Nguon_tham_khao.txt"
+  },
+  "audio_duration_sec": 45.238,
+  "postprod": {
+    "output_video": "/home/antigravity/mjnhthan1-cyber/Dangbaitiktok/TikTok_Automation/output/2026-12-30/07_Video_TikTok.mp4",
+    "probe": {
+      "path": "/home/antigravity/mjnhthan1-cyber/Dangbaitiktok/TikTok_Automation/output/2026-12-30/07_Video_TikTok.mp4",
+      "duration": 45.2,
+      "size_bytes": 4226943,
+      "width": 1080,
+      "height": 1920,
+      "aspect_ratio": 0.5625,
+      "video_codec": "h264",
+      "audio_codec": "aac",
+      "has_audio": true
+    },
+    "subtitle_chunks": 47,
+    "quality_checks": {
+      "resolution_1080x1920": true,
+      "codec_h264": true,
+      "audio_aac": true,
+      "duration_under_60s": true,
+      "subtitles_burned": true
+    },
+    "passed": true
+  },
+  "google_drive": {
+    "folder_id": "1sWBn00iMPjgDkX7UZ2kYVc91h5Kx6L3s",
+    "folder_url": "https://drive.google.com/drive/folders/1sWBn00iMPjgDkX7UZ2kYVc91h5Kx6L3s",
+    "files": {
+      "01_Noi_dung_chuyen_sau.txt": {
+        "name": "01_Noi_dung_chuyen_sau.txt",
+        "file_id": "1f5Oad_5EwbIyE3_oWkyvLi6cnSxyksUe",
+        "url": "https://drive.google.com/file/d/1f5Oad_5EwbIyE3_oWkyvLi6cnSxyksUe/view"
+      },
+      "02_Kich_ban_video.txt": {
+        "name": "02_Kich_ban_video.txt",
+        "file_id": "1fAqk7rLK_hZEHAY8gSU2MEKaUEynf26",
+        "url": "https://drive.google.com/file/d/1fAqk7rLK_hZEHAY8gSU2MEKaUEynf26/view"
+      },
+      "03_Storyboard.txt": {
+        "name": "03_Storyboard.txt",
+        "file_id": "17NRI-Ybo4rqc44pIQ8bwWgPMo5hTdVGb",
+        "url": "https://drive.google.com/file/d/17NRI-Ybo4rqc44pIQ8bwWgPMo5hTdVGb/view"
+      },
+      "05_Prompt_chu_de.txt": {
+        "name": "05_Prompt_chu_de.txt",
+        "file_id": "1Fl0ve9s4WXoMbu7xaxX4y-N-nJWk-HKh",
+        "url": "https://drive.google.com/file/d/1Fl0ve9s4WXoMbu7xaxX4y-N-nJWk-HKh/view"
+      },
+      "07_Video_TikTok.mp4": {
+        "name": "07_Video_TikTok.mp4",
+        "file_id": "1sTNMkgOVcwaCeyK0xv6MjbxRjKasSrdz",
+        "url": "https://drive.google.com/file/d/1sTNMkgOVcwaCeyK0xv6MjbxRjKasSrdz/view"
+      },
+      "08_Caption.txt": {
+        "name": "08_Caption.txt",
+        "file_id": "1fHcsyDlGfoxeiPX_nEvFFiVz3ZtnO-YG",
+        "url": "https://drive.google.com/file/d/1fHcsyDlGfoxeiPX_nEvFFiVz3ZtnO-YG/view"
+      }
+    }
+  },
+  "status": "ready_for_manual_upload"
+}

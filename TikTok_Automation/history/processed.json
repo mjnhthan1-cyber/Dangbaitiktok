@@ -1,0 +1,17 @@
+{
+  "records": [
+    {
+      "source": "sample:chong-trom-android-samsung-khoa-mang-tim-ngoai-tuyen",
+      "source_key": "topic:3329c29b7714",
+      "title": "2 cài đặt chặn kẻ trộm tắt mạng & tìm lại điện thoại Samsung/Android",
+      "date": "2026-12-30",
+      "mode": "mode_b_phone_sim",
+      "status": "ready_for_manual_upload",
+      "output_dir": "TikTok_Automation/output/2026-12-30",
+      "drive_video_url": "https://drive.google.com/file/d/1sTNMkgOVcwaCeyK0xv6MjbxRjKasSrdz/view",
+      "tiktok_url": "",
+      "created_at": "2026-12-30T22:19:21.826312+07:00",
+      "updated_at": "2026-12-30T22:22:19.932402+07:00"
+    }
+  ]
+}
