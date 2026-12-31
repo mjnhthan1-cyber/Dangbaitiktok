@@ -81,6 +81,33 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     z-index: 5;
   }
 
+  /* Feature D: Subtle branded watermark in TikTok top-right safe zone */
+  .brand-watermark {
+    position: absolute;
+    top: 48px;
+    right: 42px;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 18px;
+    border-radius: 999px;
+    background: rgba(11, 13, 18, 0.56);
+    border: 1.5px solid rgba(255, 255, 255, 0.16);
+    color: rgba(255, 255, 255, 0.78);
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    z-index: 8;
+    pointer-events: none;
+  }
+  .brand-watermark-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #e11d2e;
+    box-shadow: 0 0 8px rgba(225, 29, 46, 0.9);
+  }
+
   /* Phone chassis */
   .phone-wrap {
     position: absolute;
@@ -1413,6 +1440,7 @@ window.renderScene = function(scene, progress, elapsedSec) {
   document.getElementById("root").innerHTML = `
     <div class="stage ${mood}">
       <div class="studio-grid"></div>
+      ${scene.watermark_handle ? `<div class="brand-watermark"><span class="brand-watermark-dot"></span><span>${scene.watermark_handle}</span></div>` : ''}
       ${scene.step_badge ? `<div class="step-badge">${scene.step_badge}</div>` : ''}
       <div class="phone-wrap">
         <div class="phone-chassis">
@@ -1479,7 +1507,9 @@ def render_phone_video(
     height = int(cfg["height"])
     fps = int(cfg["fps"])
     avatar_uri = _load_avatar_data_uri(full_cfg)
-    channel_handle = full_cfg.get("channel", {}).get("tiktok_id", "")
+    channel_cfg = full_cfg.get("channel", {})
+    channel_handle = channel_cfg.get("tiktok_id", "")
+    watermark_enabled = bool(channel_cfg.get("watermark_enabled", True))
 
     html_path = work_dir / "phone_stage.html"
     html_path.parent.mkdir(parents=True, exist_ok=True)
@@ -1537,6 +1567,8 @@ def render_phone_video(
         for idx, (scene, timing) in enumerate(zip(scenes, scene_timings)):
             sc = dict(scene)
             sc.setdefault("platform", platform)
+            if watermark_enabled and channel_handle and "watermark_handle" not in sc:
+                sc["watermark_handle"] = channel_handle
             if sc.get("type") == "summary_cta":
                 if avatar_uri and "avatar_data_uri" not in sc:
                     sc["avatar_data_uri"] = avatar_uri

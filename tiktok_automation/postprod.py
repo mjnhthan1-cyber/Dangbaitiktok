@@ -280,6 +280,10 @@ def chunk_words_for_pills(
         chunks.append(
             {
                 "tokens": tokens,
+                "words": [
+                    {"word": b["word"], "start": b["start"], "end": b["end"]}
+                    for b in buf
+                ],
                 "highlight_indices": sorted(hi_indices),
                 "start": buf[0]["start"],
                 "end": buf[-1]["end"],
@@ -321,8 +325,9 @@ def render_pill_png(
     out_png: Path,
     font_path: str,
     sub_cfg: dict[str, Any],
+    active_word_idx: int | None = None,
 ) -> Path:
-    """Render a crisp transparent RGBA rounded-pill caption image matching @tombietne."""
+    """Render a crisp transparent RGBA rounded-pill caption image (supports Word-by-Word Karaoke highlight)."""
     font_size = int(sub_cfg.get("font_size", 50))
     pad_x = int(sub_cfg.get("padding_x", 34))
     pad_y = int(sub_cfg.get("padding_y", 18))
@@ -330,7 +335,10 @@ def render_pill_png(
     bg_rgba = tuple(sub_cfg.get("box_bg_rgba", [10, 25, 47, 232]))
     border_rgba = tuple(sub_cfg.get("box_border_rgba", [76, 175, 255, 220]))
     text_rgba = tuple(sub_cfg.get("text_color_rgba", [255, 255, 255, 255]))
-    hi_rgba = tuple(sub_cfg.get("highlight_color_rgba", [56, 200, 255, 255]))
+    hi_rgba = tuple(sub_cfg.get("highlight_color_rgba", [225, 29, 46, 255]))
+    karaoke_bg_rgba = tuple(sub_cfg.get("karaoke_active_bg_rgba", [225, 29, 46, 245]))
+    karaoke_text_rgba = tuple(sub_cfg.get("karaoke_active_text_rgba", [255, 255, 255, 255]))
+    karaoke_dim_rgba = tuple(sub_cfg.get("karaoke_inactive_text_rgba", [226, 232, 240, 235]))
 
     font = ImageFont.truetype(font_path, font_size)
     dummy = Image.new("RGBA", (10, 10), (0, 0, 0, 0))
@@ -373,7 +381,19 @@ def render_pill_png(
     y = margin + pad_y
     hi_set = set(highlight_indices)
     for idx, (tok, tw) in enumerate(zip(tokens, token_widths)):
-        color = hi_rgba if idx in hi_set else text_rgba
+        if active_word_idx is not None:
+            if idx == active_word_idx:
+                # Word-by-word karaoke active red badge
+                p_draw.rounded_rectangle(
+                    [x - 8, y - 5, x + tw + 8, y + text_h + 5],
+                    radius=12,
+                    fill=karaoke_bg_rgba,
+                )
+                color = karaoke_text_rgba
+            else:
+                color = karaoke_dim_rgba
+        else:
+            color = hi_rgba if idx in hi_set else text_rgba
         # Subtle text shadow for legibility
         p_draw.text((x + 2, y + 2), tok, font=font, fill=(0, 0, 0, 160))
         p_draw.text((x, y), tok, font=font, fill=color)
@@ -391,12 +411,13 @@ def burn_pill_subtitles(
     out_mp4: Path,
     work_dir: Path,
 ) -> Path:
-    """Composite pill PNG overlays onto normalized 1080x1920 video in one FFmpeg pass."""
+    """Composite pill PNG overlays onto normalized 1080x1920 video in one FFmpeg pass (supports word-by-word karaoke)."""
     cfg = load_config()
     v_cfg = cfg["video"]
     sub_cfg = cfg["subtitles"]
     font_path = find_vietnamese_bold_font()
     y_pos = int(round(int(v_cfg["height"]) * float(sub_cfg.get("position_y_ratio", 0.135))))
+    karaoke_mode = bool(sub_cfg.get("karaoke_mode", True))
 
     pills_dir = work_dir / "pills"
     pills_dir.mkdir(parents=True, exist_ok=True)
@@ -412,18 +433,49 @@ def burn_pill_subtitles(
     inputs = ["-i", str(normalized_mp4)]
     filter_parts: list[str] = []
     prev_label = "0:v"
+    img_idx = 0
 
-    for idx, ch in enumerate(chunks, start=1):
-        png_path = pills_dir / f"pill_{idx:03d}.png"
-        render_pill_png(ch["tokens"], ch["highlight_indices"], png_path, font_path, sub_cfg)
-        inputs.extend(["-i", str(png_path)])
-        out_label = f"v{idx}"
-        t_start = f"{ch['start']:.3f}"
-        t_end = f"{ch['end']:.3f}"
-        filter_parts.append(
-            f"[{prev_label}][{idx}:v]overlay=(W-w)/2:{y_pos}:enable='gte(t,{t_start})*lt(t,{t_end})'[{out_label}]"
-        )
-        prev_label = out_label
+    for ch_idx, ch in enumerate(chunks, start=1):
+        ch_words = ch.get("words") or []
+        if karaoke_mode and len(ch_words) == len(ch["tokens"]) and len(ch_words) >= 1:
+            # Build contiguous per-word windows inside [ch.start, ch.end] so pill never flickers
+            for w_idx, w_obj in enumerate(ch_words):
+                w_start = ch["start"] if w_idx == 0 else max(ch["start"], float(w_obj["start"]))
+                if w_idx == len(ch_words) - 1:
+                    w_end = ch["end"]
+                else:
+                    next_start = float(ch_words[w_idx + 1]["start"])
+                    w_end = min(ch["end"], max(w_start + 0.04, next_start))
+                if w_end <= w_start:
+                    continue
+                img_idx += 1
+                png_path = pills_dir / f"pill_{ch_idx:03d}_w{w_idx:02d}.png"
+                render_pill_png(
+                    ch["tokens"],
+                    ch["highlight_indices"],
+                    png_path,
+                    font_path,
+                    sub_cfg,
+                    active_word_idx=w_idx,
+                )
+                inputs.extend(["-i", str(png_path)])
+                out_label = f"v{img_idx}"
+                filter_parts.append(
+                    f"[{prev_label}][{img_idx}:v]overlay=(W-w)/2:{y_pos}:enable='gte(t,{w_start:.3f})*lt(t,{w_end:.3f})'[{out_label}]"
+                )
+                prev_label = out_label
+        else:
+            img_idx += 1
+            png_path = pills_dir / f"pill_{ch_idx:03d}.png"
+            render_pill_png(ch["tokens"], ch["highlight_indices"], png_path, font_path, sub_cfg)
+            inputs.extend(["-i", str(png_path)])
+            out_label = f"v{img_idx}"
+            t_start = f"{ch['start']:.3f}"
+            t_end = f"{ch['end']:.3f}"
+            filter_parts.append(
+                f"[{prev_label}][{img_idx}:v]overlay=(W-w)/2:{y_pos}:enable='gte(t,{t_start})*lt(t,{t_end})'[{out_label}]"
+            )
+            prev_label = out_label
 
     filter_script = work_dir / "subtitle_filter.txt"
     filter_script.write_text(";\n".join(filter_parts), encoding="utf-8")

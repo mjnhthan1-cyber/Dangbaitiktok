@@ -25,6 +25,7 @@ from .phone_simulator import render_phone_video
 from .postprod import run_postprod
 from .qa_auditor import load_qa_lessons, prepare_qa_audit_bundle, record_qa_result
 from .tts_sfx import build_voice_and_sfx_track
+from .validator import assert_spec_valid, validate_spec
 
 
 def cmd_intake(args: argparse.Namespace) -> None:
@@ -45,6 +46,8 @@ def cmd_build_mode_b(args: argparse.Namespace) -> None:
     """Build full deliverables (01..10) + Mode B 1080x1920 video from a spec JSON file."""
     spec_path = Path(args.spec)
     spec = json.loads(spec_path.read_text(encoding="utf-8"))
+    if not getattr(args, "skip_validate", False):
+        assert_spec_valid(spec)
     day = args.date or spec.get("date") or today_vn_str()
     day_dir = get_day_output_dir(day)
     work_dir = day_dir / "_work"
@@ -281,6 +284,14 @@ def cmd_qa_record(args: argparse.Namespace) -> None:
     print(json.dumps(res, ensure_ascii=False, indent=2))
 
 
+def cmd_validate_spec(args: argparse.Namespace) -> None:
+    spec = json.loads(Path(args.spec).read_text(encoding="utf-8"))
+    res = validate_spec(spec)
+    print(json.dumps(res, ensure_ascii=False, indent=2))
+    if not res["passed"]:
+        sys.exit(1)
+
+
 def cmd_queue(args: argparse.Namespace) -> None:
     if args.action == "list":
         print(json.dumps(load_queue(), ensure_ascii=False, indent=2))
@@ -324,7 +335,12 @@ def main() -> None:
     p_b.add_argument("spec", help="Path to spec JSON file")
     p_b.add_argument("--date", help="Override YYYY-MM-DD")
     p_b.add_argument("--push-drive", action="store_true", help="Upload deliverables to Google Drive")
+    p_b.add_argument("--skip-validate", action="store_true", help="Skip Pre-Render Validator")
     p_b.set_defaults(func=cmd_build_mode_b)
+
+    p_val = sub.add_parser("validate-spec", help="Run Pre-Render Validator on a spec.json file before rendering")
+    p_val.add_argument("spec", help="Path to spec JSON file")
+    p_val.set_defaults(func=cmd_validate_spec)
 
     p_a = sub.add_parser("postprod-notebooklm", help="Mode A Phase 2: normalize NotebookLM MP4 + burn pill subtitles")
     p_a.add_argument("--drive-url", help="Google Drive URL or file ID of 06_Video_NotebookLM.mp4")

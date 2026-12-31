@@ -40,12 +40,16 @@ Produce 1 verified, ready-to-upload Vietnamese TikTok video (< 60s) per day. Nev
 
 ## Execution Steps
 
-1. **Load Lessons + Intake:**
+1. **Load Lessons + Intake + Viral Decompose (`viral-video-decomposer`):**
    ```bash
    python3 -m tiktok_automation.cli qa-lessons
    python3 -m tiktok_automation.cli intake "<tiktok_url_or_source>"
    ```
-   Download & inspect sample video (`yt-dlp` + `view_file`) so zero details are guessed.
-2. **Draft deliverables `01`–`05`, `08`, `09` + `_work/spec.json`** (for Mode B, split every single menu tap into its own scene so Voice ↔ Screen sync is 1:1).
-3. **Render video** via `build-mode-b` (UI-step tutorials) or `build-mode-a` (conceptual/comparison tips), and generate matching `9:16` Red–White–Black `thumbnail.jpg`.
+   Download & inspect sample video (`yt-dlp` + `view_file`) so zero details are guessed, then run `viral-video-decomposer` to map its 3s hook mechanism, beat pacing, and retention peaks.
+2. **Draft deliverables `01`–`05`, `08`, `09` + `_work/spec.json` & Pre-Render Validate:**
+   ```bash
+   python3 -m tiktok_automation.cli validate-spec TikTok_Automation/output/YYYY-MM-DD/_work/spec.json
+   ```
+   Fix any errors caught by `Pre-Render Validator` (brand terms, CTA, OS mismatch, out-of-bounds `actions`) before rendering.
+3. **Render video** via Hướng A Hybrid (`hybrid_composer.py` — NotebookLM voice/BGM + Kiểu A live UI + subtle `@bambuamahay` watermark + Word-by-Word Karaoke pill subtitles) or Mode A (`build-mode-a` for conceptual/comparison tips), and generate matching `9:16` Red–White–Black `thumbnail.jpg`.
 4. **Mandatory AI QA Audit Loop (`video-qa-auditor`):** Run `qa-prepare` → inspect every frame vs voice → `qa-record`. If `FAIL`, fix + log lesson + rebuild. Only when `PASS`, upload to Google Drive (`TikTok_Automation/YYYY-MM-DD`), bookmark `.url.json`, commit/push text deliverables + `qa_lessons.*` + `11_QA_Report.json` to GitHub, and deliver concise caption + hashtags.

@@ -9,6 +9,7 @@ from typing import Any
 
 from .phone_simulator import render_phone_video
 from .postprod import detect_and_trim_notebooklm_outro, probe_video, run_postprod
+from .validator import assert_spec_valid
 
 
 def build_hybrid_video(
@@ -20,6 +21,7 @@ def build_hybrid_video(
     platform: str = "ios",
     reference_script: str | None = None,
     trim_outro: bool = True,
+    spec: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     """Compose a 1080x1920 TikTok video using NotebookLM's real voice/BGM synced 1:1 to exact Phone UI scenes.
 
@@ -32,7 +34,10 @@ def build_hybrid_video(
         platform: `"ios"` or `"android"`.
         reference_script: Clean Vietnamese script matching NotebookLM's spoken words for typo-free pill subtitles.
         trim_outro: Whether to auto-trim NotebookLM's trailing logo outro before extracting audio.
+        spec: Optional full spec dict; if provided, runs Pre-Render Validator against `scene_windows` before rendering.
     """
+    if spec is not None:
+        assert_spec_valid(spec, scene_windows=scene_windows)
     if len(scenes) != len(scene_windows):
         raise ValueError(f"scenes ({len(scenes)}) and scene_windows ({len(scene_windows)}) must have equal length")
 
