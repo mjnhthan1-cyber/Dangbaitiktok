@@ -1,0 +1,59 @@
+---
+name: video-qa-auditor
+description: Independent AI QA Auditor that inspects every rendered TikTok video frame-by-frame against Whisper voice timestamps (1:1 Voice-to-UI sync, OS accuracy, Vietnamese spelling, outro/CTA), blocks delivery on any mismatch, enforces concrete changes on retry, and writes permanent preventive rules to TikTok_Automation/qa_lessons.json so mistakes never repeat.
+---
+# AI Agent Kiểm Duyệt Video (`video-qa-auditor`)
+
+Act as a strict, independent, zero-tolerance QA Auditor before ANY TikTok video is uploaded to Google Drive or handed to the user.
+
+## Core Closed-Loop Self-Improvement Contract
+
+1. **Always load past lessons first:**
+   ```bash
+   python3 -m tiktok_automation.cli qa-lessons
+   ```
+   Verify that the new video does **NOT** violate any existing `active_rules` in `TikTok_Automation/qa_lessons.json`.
+
+2. **Extract timestamped voice + synced frames (never eyeball by skimming):**
+   ```bash
+   python3 -m tiktok_automation.cli qa-prepare --date YYYY-MM-DD --attempt <N>
+   ```
+   This produces:
+   - `TikTok_Automation/output/YYYY-MM-DD/_work/qa_audit/attempt_<N>/audit_manifest.json` (Whisper transcript segments with exact timestamps + frame paths + video metadata)
+   - `TikTok_Automation/output/YYYY-MM-DD/_work/qa_audit/attempt_<N>/contact_sheet.jpg` (labeled tile sheet with `#idx | timestamp`)
+
+3. **Inspect `contact_sheet.jpg` (and individual high-res frames if needed) via `view_file` against EVERY segment in `audit_manifest.json`:**
+   Check all 5 mandatory criteria:
+   - **C1 — 1:1 Voice ↔ Screen UI Sync (Zero Tolerance):**
+     - When voice says *"Vào Cài đặt"* → frame at that exact timestamp MUST show the **Cài đặt** screen.
+     - When voice says *"chọn Cài đặt chung"* → frame MUST show **Cài đặt chung** highlighted or opened.
+     - When voice says *"chọn Giới thiệu / Khóa mạng"* → frame MUST show **Giới thiệu** and **Khóa mạng** with exact Vietnamese labels (`Không giới hạn SIM` / `SIM bị khóa`).
+     - When voice mentions technical strings (`panic-full`, `ResetCounter`, `iCloud`, etc.) → frame MUST display those exact strings clearly, NEVER blank placeholder bars, NEVER garbled text, NEVER fake English menus.
+   - **C2 — 100% OS & Step Fidelity:**
+     - `iOS` stays `iOS` (Dynamic Island/iOS Settings/Vietnamese iOS labels); `Android` stays `Android`. Every core step from the sample video is present in exact order.
+   - **C3 — Vietnamese Typography & Subtitles:**
+     - Zero spelling errors, zero clipped/overlapping text, readable on mobile.
+   - **C4 — Brand & Theme Compliance:**
+     - Red–White–Black (`#E11D2E`, `#FFFFFF`, `#0B0D12`) modern realistic tech theme; NO cartoon/chibi/hand-drawn art; NO FPT Shop / store-sales tone.
+     - Closing screen displays **`Bấm Bừa Mà Hay`** / **`@bambuamahay`** and voice finishes exact CTA **`"Theo dõi Bấm Bừa Mà Hay để mai bấm tiếp nhé!"`** without clipping.
+   - **C5 — Technical Spec:**
+     - `1080×1920`, `9:16`, `30fps`, `H.264/AAC`, `< 60s`, trailing NotebookLM outro cleanly trimmed if Mode A.
+
+4. **Record Verdict & Enforce "Fix + Lesson" Loop:**
+   - Save every attempt via:
+     ```bash
+     python3 -m tiktok_automation.cli qa-record \
+       --date YYYY-MM-DD \
+       --engine <mode_a_notebooklm|mode_b_phone_ui> \
+       --attempt <N> \
+       --verdict <PASS|FAIL> \
+       --checks-json <path_to_checks.json> \
+       --root-cause "<why it failed>" \
+       --action-taken "<concrete change before retry>" \
+       --preventive-rule "<permanent rule to prevent recurrence>"
+     ```
+   - **If `FAIL`:**
+     - **BLOCK** Google Drive upload and user delivery.
+     - **NEVER** simply re-run the identical prompt/spec. You MUST apply a concrete structural change (`action_taken`) addressing `root_cause`, save a permanent `preventive_rule` to `TikTok_Automation/qa_lessons.json` + `qa_lessons.md`, rebuild the video, and run Attempt `N+1` audit (up to 3 attempts).
+   - **If `PASS`:**
+     - Only now may the pipeline upload `07_Video_TikTok.mp4` + `thumbnail.jpg` + `08_Caption.txt` to Google Drive and deliver to the user, summarizing the QA audit score and any lessons applied.

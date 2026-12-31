@@ -1,0 +1,62 @@
+{
+  "lessons": [
+    {
+      "lesson_id": "L001",
+      "recorded_at": "2026-12-31T18:31:24.838594+07:00",
+      "video_date": "2027-01-02",
+      "attempt": 1,
+      "engine": "mode_a_notebooklm_short",
+      "verdict": "FAIL",
+      "defects": [
+        {
+          "time": "09s-11s",
+          "voice": "Bước 1: vào Cài đặt chung, chọn Giới thiệu, kéo xuống mục Khóa mạng",
+          "screen": "3 thanh xám rỗng không có chữ menu tiếng Việt",
+          "status": "FAIL",
+          "issue": "Không hiển thị màn hình Cài đặt / Cài đặt chung / Giới thiệu / Khóa mạng"
+        },
+        {
+          "time": "13s-15s",
+          "voice": "Hiện Không giới hạn SIM là máy Quốc tế, còn hiện SIM bị khóa là máy Lock",
+          "screen": "Gạch nét đứt giả trong khung đỏ, không có chữ",
+          "status": "FAIL",
+          "issue": "Thiếu chữ Không giới hạn SIM và SIM bị khóa"
+        },
+        {
+          "time": "17s-23s",
+          "voice": "Bước 2: Quyền riêng tư & Bảo mật -> Phân tích & Cải tiến -> Dữ liệu phân tích",
+          "screen": "3 nút tiếng Anh bịa (User Activity, Data Throughput, System Errors) đứng yên 6 giây",
+          "status": "FAIL",
+          "issue": "Sai ngôn ngữ (tiếng Anh bịa) và đứng yên không chuyển màn hình theo từng bước bấm"
+        },
+        {
+          "time": "25s",
+          "voice": "Không thấy hai dòng panic-full và ResetCounter thì phần cứng đang ổn",
+          "screen": "Log server tiếng Anh (Network stack ready, Connection refused)",
+          "status": "FAIL",
+          "issue": "Không hiển thị đúng từ khóa panic-full và ResetCounter trên màn hình Dữ liệu phân tích"
+        },
+        {
+          "time": "28s-32s",
+          "voice": "Bước 3: vào Chuyển hoặc đặt lại iPhone, bấm Xóa tất cả nội dung và cài đặt",
+          "screen": "1 nút đỏ trống trơn có icon nguồn, không có chữ",
+          "status": "FAIL",
+          "issue": "Không hiển thị màn hình Chuyển hoặc đặt lại iPhone và nút Xóa tất cả nội dung và cài đặt"
+        },
+        {
+          "time": "41s-46s",
+          "voice": "Theo dõi Bấm Bừa Mà Hay để mai bấm tiếp nhé!",
+          "screen": "3 dấu tích đỏ + ô chữ nhật trắng trống không có tên kênh",
+          "status": "FAIL",
+          "issue": "Thiếu tên kênh Bấm Bừa Mà Hay / @bambuamahay trên thẻ kết"
+        }
+      ],
+      "root_cause": "NotebookLM Short sinh ảnh AI trừu tượng, bỏ qua 04_Prompt_hinh_anh.txt, không vẽ được chữ menu tiếng Việt chính xác và không chuyển màn hình theo từng bước bấm; đồng thời 03_Storyboard gộp nhiều bước bấm vào 1 cảnh tĩnh.",
+      "action_taken": "Chuyển video hướng dẫn thao tác menu Cài đặt iOS/Android (2027-01-02) sang Mode B Phone UI Simulator nâng cấp, tách 1 thao tác bấm = 1 cảnh màn hình tiếng Việt thật (Cài đặt -> Cài đặt chung -> Giới thiệu -> Khóa mạng -> Quyền riêng tư & Bảo mật -> Phân tích & Cải tiến -> Dữ liệu phân tích -> panic-full/ResetCounter -> Chuyển hoặc đặt lại iPhone -> Xóa tất cả nội dung và cài đặt -> Màn hình Hello sạch iCloud -> Thẻ kết Bấm Bừa Mà Hay có avatar), đồng bộ 1:1 theo từng câu voice.",
+      "preventive_rule": "Với mọi video mẹo có chuỗi thao tác bấm menu trong Cài đặt/ứng dụng điện thoại: BẮT BUỘC tách 1 bước bấm = 1 cảnh màn hình tiếng Việt thật khớp 1:1 với câu voice bằng Phone UI Simulator (Mode B) thay vì NotebookLM Short trừu tượng; chỉ dùng NotebookLM cho video so sánh/kiến thức/mẹo vật lý không cần nhiều màn hình menu chi tiết."
+    }
+  ],
+  "active_rules": [
+    "Với mọi video mẹo có chuỗi thao tác bấm menu trong Cài đặt/ứng dụng điện thoại: BẮT BUỘC tách 1 bước bấm = 1 cảnh màn hình tiếng Việt thật khớp 1:1 với câu voice bằng Phone UI Simulator (Mode B) thay vì NotebookLM Short trừu tượng; chỉ dùng NotebookLM cho video so sánh/kiến thức/mẹo vật lý không cần nhiều màn hình menu chi tiết."
+  ]
+}

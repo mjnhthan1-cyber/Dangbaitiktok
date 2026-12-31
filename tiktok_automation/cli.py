@@ -23,6 +23,7 @@ from .ingest import inspect_source
 from .notebooklm_runner import check_notebooklm_auth, run_notebooklm_video
 from .phone_simulator import render_phone_video
 from .postprod import run_postprod
+from .qa_auditor import load_qa_lessons, prepare_qa_audit_bundle, record_qa_result
 from .tts_sfx import build_voice_and_sfx_track
 
 
@@ -248,6 +249,38 @@ def cmd_status(_args: argparse.Namespace) -> None:
     )
 
 
+def cmd_qa_prepare(args: argparse.Namespace) -> None:
+    day = args.date or today_vn_str()
+    day_dir = get_day_output_dir(day)
+    video_path = Path(args.video) if args.video else (day_dir / "07_Video_TikTok.mp4")
+    if not video_path.exists():
+        raise FileNotFoundError(f"Video not found for QA audit: {video_path}")
+    res = prepare_qa_audit_bundle(video_path=video_path, day_dir=day_dir, attempt=args.attempt)
+    print(json.dumps(res, ensure_ascii=False, indent=2))
+
+
+def cmd_qa_lessons(_args: argparse.Namespace) -> None:
+    print(json.dumps(load_qa_lessons(), ensure_ascii=False, indent=2))
+
+
+def cmd_qa_record(args: argparse.Namespace) -> None:
+    day = args.date or today_vn_str()
+    day_dir = get_day_output_dir(day)
+    checks = json.loads(Path(args.checks_json).read_text(encoding="utf-8")) if args.checks_json else []
+    res = record_qa_result(
+        day_dir=day_dir,
+        video_date=day,
+        engine=args.engine,
+        attempt=args.attempt,
+        verdict=args.verdict,
+        checks=checks,
+        root_cause=args.root_cause or "",
+        action_taken=args.action_taken or "",
+        preventive_rule=args.preventive_rule or "",
+    )
+    print(json.dumps(res, ensure_ascii=False, indent=2))
+
+
 def cmd_queue(args: argparse.Namespace) -> None:
     if args.action == "list":
         print(json.dumps(load_queue(), ensure_ascii=False, indent=2))
@@ -301,6 +334,26 @@ def main() -> None:
     p_a.add_argument("--keep-outro", action="store_true", help="Do not auto-trim trailing NotebookLM logo outro")
     p_a.add_argument("--push-drive", action="store_true", help="Upload final MP4 & caption to Google Drive")
     p_a.set_defaults(func=cmd_postprod_notebooklm)
+
+    p_qp = sub.add_parser("qa-prepare", help="Extract timestamped voice segments + synced frames for AI QA Auditor")
+    p_qp.add_argument("--date", help="Day folder YYYY-MM-DD")
+    p_qp.add_argument("--video", help="Path to MP4 to audit (defaults to output/YYYY-MM-DD/07_Video_TikTok.mp4)")
+    p_qp.add_argument("--attempt", type=int, default=1, help="QA attempt number")
+    p_qp.set_defaults(func=cmd_qa_prepare)
+
+    p_ql = sub.add_parser("qa-lessons", help="Print persistent QA failure lessons and active preventive rules")
+    p_ql.set_defaults(func=cmd_qa_lessons)
+
+    p_qr = sub.add_parser("qa-record", help="Record QA attempt verdict and append failure lesson to qa_lessons.json")
+    p_qr.add_argument("--date", required=True, help="Video date YYYY-MM-DD")
+    p_qr.add_argument("--engine", required=True, help="Engine used (e.g. mode_a_notebooklm, mode_b_phone_ui)")
+    p_qr.add_argument("--attempt", type=int, default=1, help="Attempt number")
+    p_qr.add_argument("--verdict", required=True, choices=["PASS", "FAIL"], help="QA verdict")
+    p_qr.add_argument("--checks-json", help="Path to JSON array of timestamped check dicts")
+    p_qr.add_argument("--root-cause", help="Root cause of failure")
+    p_qr.add_argument("--action-taken", help="Concrete change applied before retry")
+    p_qr.add_argument("--preventive-rule", help="Permanent preventive rule for future videos")
+    p_qr.set_defaults(func=cmd_qa_record)
 
     p_st = sub.add_parser("status", help="Show today's quota, queue, history, and config")
     p_st.set_defaults(func=cmd_status)

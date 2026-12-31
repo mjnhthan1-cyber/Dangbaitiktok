@@ -1,0 +1,145 @@
+{
+  "video_date": "2027-01-02",
+  "attempts": [
+    {
+      "attempt": 1,
+      "timestamp": "2026-12-31T18:31:24.836594+07:00",
+      "engine": "mode_a_notebooklm_short",
+      "verdict": "FAIL",
+      "total_checks": 6,
+      "failed_count": 6,
+      "checks": [
+        {
+          "time": "09s-11s",
+          "voice": "Bước 1: vào Cài đặt chung, chọn Giới thiệu, kéo xuống mục Khóa mạng",
+          "screen": "3 thanh xám rỗng không có chữ menu tiếng Việt",
+          "status": "FAIL",
+          "issue": "Không hiển thị màn hình Cài đặt / Cài đặt chung / Giới thiệu / Khóa mạng"
+        },
+        {
+          "time": "13s-15s",
+          "voice": "Hiện Không giới hạn SIM là máy Quốc tế, còn hiện SIM bị khóa là máy Lock",
+          "screen": "Gạch nét đứt giả trong khung đỏ, không có chữ",
+          "status": "FAIL",
+          "issue": "Thiếu chữ Không giới hạn SIM và SIM bị khóa"
+        },
+        {
+          "time": "17s-23s",
+          "voice": "Bước 2: Quyền riêng tư & Bảo mật -> Phân tích & Cải tiến -> Dữ liệu phân tích",
+          "screen": "3 nút tiếng Anh bịa (User Activity, Data Throughput, System Errors) đứng yên 6 giây",
+          "status": "FAIL",
+          "issue": "Sai ngôn ngữ (tiếng Anh bịa) và đứng yên không chuyển màn hình theo từng bước bấm"
+        },
+        {
+          "time": "25s",
+          "voice": "Không thấy hai dòng panic-full và ResetCounter thì phần cứng đang ổn",
+          "screen": "Log server tiếng Anh (Network stack ready, Connection refused)",
+          "status": "FAIL",
+          "issue": "Không hiển thị đúng từ khóa panic-full và ResetCounter trên màn hình Dữ liệu phân tích"
+        },
+        {
+          "time": "28s-32s",
+          "voice": "Bước 3: vào Chuyển hoặc đặt lại iPhone, bấm Xóa tất cả nội dung và cài đặt",
+          "screen": "1 nút đỏ trống trơn có icon nguồn, không có chữ",
+          "status": "FAIL",
+          "issue": "Không hiển thị màn hình Chuyển hoặc đặt lại iPhone và nút Xóa tất cả nội dung và cài đặt"
+        },
+        {
+          "time": "41s-46s",
+          "voice": "Theo dõi Bấm Bừa Mà Hay để mai bấm tiếp nhé!",
+          "screen": "3 dấu tích đỏ + ô chữ nhật trắng trống không có tên kênh",
+          "status": "FAIL",
+          "issue": "Thiếu tên kênh Bấm Bừa Mà Hay / @bambuamahay trên thẻ kết"
+        }
+      ],
+      "root_cause": "NotebookLM Short sinh ảnh AI trừu tượng, bỏ qua 04_Prompt_hinh_anh.txt, không vẽ được chữ menu tiếng Việt chính xác và không chuyển màn hình theo từng bước bấm; đồng thời 03_Storyboard gộp nhiều bước bấm vào 1 cảnh tĩnh.",
+      "action_taken": "Chuyển video hướng dẫn thao tác menu Cài đặt iOS/Android (2027-01-02) sang Mode B Phone UI Simulator nâng cấp, tách 1 thao tác bấm = 1 cảnh màn hình tiếng Việt thật (Cài đặt -> Cài đặt chung -> Giới thiệu -> Khóa mạng -> Quyền riêng tư & Bảo mật -> Phân tích & Cải tiến -> Dữ liệu phân tích -> panic-full/ResetCounter -> Chuyển hoặc đặt lại iPhone -> Xóa tất cả nội dung và cài đặt -> Màn hình Hello sạch iCloud -> Thẻ kết Bấm Bừa Mà Hay có avatar), đồng bộ 1:1 theo từng câu voice.",
+      "preventive_rule": "Với mọi video mẹo có chuỗi thao tác bấm menu trong Cài đặt/ứng dụng điện thoại: BẮT BUỘC tách 1 bước bấm = 1 cảnh màn hình tiếng Việt thật khớp 1:1 với câu voice bằng Phone UI Simulator (Mode B) thay vì NotebookLM Short trừu tượng; chỉ dùng NotebookLM cho video so sánh/kiến thức/mẹo vật lý không cần nhiều màn hình menu chi tiết."
+    },
+    {
+      "attempt": 2,
+      "timestamp": "2026-12-31T18:42:49.063181+07:00",
+      "engine": "mode_b_phone_ui",
+      "verdict": "PASS",
+      "total_checks": 10,
+      "failed_count": 0,
+      "checks": [
+        {
+          "time": "0.0s-5.9s",
+          "voice": "Đi mua iPhone cũ mà quên kiểm tra đúng 3 chỗ này là cực dễ mất tiền oan vì máy Lock, lỗi nguồn hay iCloud ẩn.",
+          "screen": "Màn hình cảnh báo iOS (9:41) hiển thị 3 lỗi: Máy Lock, Panic-Full, iCloud ẩn + thẻ '3 LỖI CHẾT NGƯỜI KHI MUA IPHONE CŨ'.",
+          "status": "PASS",
+          "issue": ""
+        },
+        {
+          "time": "6.9s-9.8s",
+          "voice": "Bước 1, bạn mở Cài đặt rồi bấm vào Cài đặt chung.",
+          "screen": "Màn hình 'Cài đặt' iOS tiếng Việt thật với dòng 'Cài đặt chung (Bấm vào đây đầu tiên)' và thanh đáy 'Bước 1: Cài đặt → Cài đặt chung'.",
+          "status": "PASS",
+          "issue": ""
+        },
+        {
+          "time": "10.8s-13.2s",
+          "voice": "Tiếp theo chọn mục Giới thiệu ở ngay dòng đầu tiên.",
+          "screen": "Màn hình '< Cài đặt chung' hiển thị dòng đầu tiên 'Giới thiệu (Xem thông tin máy & Khóa mạng)' và thanh đáy 'Cài đặt chung → Giới thiệu'.",
+          "status": "PASS",
+          "issue": ""
+        },
+        {
+          "time": "14.2s-20.0s",
+          "voice": "Kéo xuống mục Khóa mạng, hiện Không giới hạn SIM là máy Quốc tế, còn hiện SIM bị khóa là máy Lock.",
+          "screen": "Màn hình '< Giới thiệu' hiển thị rõ mục 'Khóa mạng' giá trị 'Không giới hạn SIM', phụ đề 'Không giới hạn SIM = Quốc tế | SIM bị khóa = Lock'.",
+          "status": "PASS",
+          "issue": ""
+        },
+        {
+          "time": "21.0s-24.3s",
+          "voice": "Bước 2, quay ra Cài đặt vào Quyền riêng tư & Bảo mật.",
+          "screen": "Màn hình 'Cài đặt' hiển thị mục 'Quyền riêng tư & Bảo mật (Kiểm tra nhật ký lỗi phần cứng)' và thanh đáy 'Bước 2: Cài đặt → Quyền riêng tư & Bảo mật'.",
+          "status": "PASS",
+          "issue": ""
+        },
+        {
+          "time": "25.3s-28.7s",
+          "voice": "Kéo xuống chọn Phân tích & Cải tiến, rồi mở Dữ liệu phân tích.",
+          "screen": "Màn hình '< Quyền riêng tư & Bảo mật' hiển thị mục 'Phân tích & Cải tiến (Bấm vào rồi mở mục Dữ liệu phân tích)' và thanh đáy 'Phân tích & Cải tiến → Dữ liệu phân tích'.",
+          "status": "PASS",
+          "issue": ""
+        },
+        {
+          "time": "29.7s-36.2s",
+          "voice": "Ở đây, bạn kiểm tra xem có dòng panic-full hay ResetCounter không. Không có 2 dòng này là phần cứng đang ổn định.",
+          "screen": "Màn hình '< Dữ liệu phân tích' hiển thị chính xác 2 dòng 'panic-full (0 dòng ✓)' và 'ResetCounter (0 dòng ✓)' cùng log hệ thống chuẩn iOS (.ips).",
+          "status": "PASS",
+          "issue": ""
+        },
+        {
+          "time": "37.3s-41.1s",
+          "voice": "Bước 3 quan trọng nhất, vào Cài đặt chung, chọn Chuyển hoặc đặt lại iPhone.",
+          "screen": "Màn hình '< Cài đặt chung' hiển thị cuối trang mục 'Chuyển hoặc đặt lại iPhone (Bước quan trọng nhất trước khi trả tiền)'.",
+          "status": "PASS",
+          "issue": ""
+        },
+        {
+          "time": "42.2s-49.9s",
+          "voice": "Bấm Xóa tất cả nội dung và cài đặt. Nếu kích hoạt lại không dính iCloud ẩn hay khóa SIM thì mới yên tâm chốt, còn dính là đổi máy ngay.",
+          "screen": "Màn hình '< Chuyển hoặc đặt lại iPhone' hiển thị rõ 'Đặt lại' và 'Xóa tất cả nội dung và cài đặt (Kích hoạt lại sạch iCloud & không khóa SIM = CHỐT!)', thanh đáy 'Dính iCloud ẩn hoặc khóa SIM → Đổi máy khác ngay!'.",
+          "status": "PASS",
+          "issue": ""
+        },
+        {
+          "time": "51.0s-57.1s",
+          "voice": "Lưu ngay lại để lúc đi mua iPhone cũ mở ra test theo nhé. Theo dõi Bấm Bừa Mà Hay để mai bấm tiếp nhé!",
+          "screen": "Thẻ kết thương hiệu nền Đỏ-Trắng-Đen có avatar kênh, '@bambuamahay', checklist 3 bước và nút đỏ 'Theo dõi Bấm Bừa Mà Hay!'. Audio kết thúc 57.08s/58.0s không bị cắt.",
+          "status": "PASS",
+          "issue": ""
+        }
+      ],
+      "root_cause": "",
+      "action_taken": "Đã kiểm duyệt Attempt 2 (mode_b_phone_ui): xác nhận toàn bộ 6 lỗi của L001 đã được khắc phục triệt để, 100% khớp 1:1 giữa voice tiếng Việt và màn hình iOS Settings, đạt chuẩn PASS.",
+      "preventive_rule": ""
+    }
+  ],
+  "final_verdict": "PASS",
+  "updated_at": "2026-12-31T18:42:49.063239+07:00"
+}

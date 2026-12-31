@@ -1,27 +1,25 @@
 {
   "date": "2027-01-02",
-  "mode": "mode_a_notebooklm_monthly",
+  "mode": "hybrid_mode_b_with_notebooklm_pack",
   "title": "3 bước test iPhone cũ trước khi mua để tránh mất tiền oan",
   "source": "https://www.tiktok.com/@zaidepbaniphone/video/7624465161360821524",
-  "notebooklm": {
-    "notebook_id": "de00bdd1-c000-4169-bf58-db9d3379f2bb",
-    "notebook_title": "Bấm Bừa Mà Hay - 2027-01",
-    "notebook_scope": "monthly",
-    "format": "short",
-    "source_ids": {
-      "2027-01-02_3_buoc_test_iPhone_cu_truoc_khi_mua_de_tranh_mat.txt": "7fe6b9cb-6b66-4f3e-a332-e245ed5c2f00"
-    },
-    "status": "downloaded",
-    "updated_at": "2026-12-31T17:34:21.686905+07:00",
-    "task_id": "2e5eb542-7321-4e01-8b54-60f142c2e5ff",
-    "downloaded_path": "TikTok_Automation/output/2027-01-02/06_Video_NotebookLM.mp4"
+  "voice": "vi-VN-HoaiMyNeural",
+  "files_written": {
+    "01_Noi_dung_chuyen_sau.txt": "/home/antigravity/mjnhthan1-cyber/Dangbaitiktok/TikTok_Automation/output/2027-01-02/01_Noi_dung_chuyen_sau.txt",
+    "02_Kich_ban_video.txt": "/home/antigravity/mjnhthan1-cyber/Dangbaitiktok/TikTok_Automation/output/2027-01-02/02_Kich_ban_video.txt",
+    "03_Storyboard.txt": "/home/antigravity/mjnhthan1-cyber/Dangbaitiktok/TikTok_Automation/output/2027-01-02/03_Storyboard.txt",
+    "04_Prompt_hinh_anh.txt": "/home/antigravity/mjnhthan1-cyber/Dangbaitiktok/TikTok_Automation/output/2027-01-02/04_Prompt_hinh_anh.txt",
+    "05_Prompt_chu_de.txt": "/home/antigravity/mjnhthan1-cyber/Dangbaitiktok/TikTok_Automation/output/2027-01-02/05_Prompt_chu_de.txt",
+    "08_Caption.txt": "/home/antigravity/mjnhthan1-cyber/Dangbaitiktok/TikTok_Automation/output/2027-01-02/08_Caption.txt",
+    "09_Nguon_tham_khao.txt": "/home/antigravity/mjnhthan1-cyber/Dangbaitiktok/TikTok_Automation/output/2027-01-02/09_Nguon_tham_khao.txt"
   },
+  "audio_duration_sec": 58.008,
   "postprod": {
-    "output_video": "TikTok_Automation/output/2027-01-02/07_Video_TikTok.mp4",
+    "output_video": "/home/antigravity/mjnhthan1-cyber/Dangbaitiktok/TikTok_Automation/output/2027-01-02/07_Video_TikTok.mp4",
     "probe": {
-      "path": "TikTok_Automation/output/2027-01-02/07_Video_TikTok.mp4",
-      "duration": 46.93,
-      "size_bytes": 5146882,
+      "path": "/home/antigravity/mjnhthan1-cyber/Dangbaitiktok/TikTok_Automation/output/2027-01-02/07_Video_TikTok.mp4",
+      "duration": 58.0,
+      "size_bytes": 4943407,
       "width": 1080,
       "height": 1920,
       "aspect_ratio": 0.5625,
@@ -30,13 +28,10 @@
       "has_audio": true
     },
     "outro_trim": {
-      "outro_trimmed": true,
-      "original_duration": 49.92,
-      "new_duration": 46.92,
-      "trimmed_seconds": 3.0,
-      "output_path": "TikTok_Automation/output/2027-01-02/_work/nlm_postprod/trimmed_no_outro.mp4"
+      "outro_trimmed": false,
+      "reason": "disabled"
     },
-    "subtitle_chunks": 0,
+    "subtitle_chunks": 57,
     "quality_checks": {
       "resolution_1080x1920": true,
       "codec_h264": true,
@@ -46,26 +41,6 @@
     },
     "passed": true
   },
-  "google_drive": {
-    "folder_id": "1rwscUqJC-c_TrGizj9lW0pOnZSwnGmS2",
-    "folder_url": "https://drive.google.com/drive/folders/1rwscUqJC-c_TrGizj9lW0pOnZSwnGmS2",
-    "files": {
-      "07_Video_TikTok.mp4": {
-        "name": "07_Video_TikTok.mp4",
-        "file_id": "1RaAHabquFRYCcPqAjI7qgGXo1haOzNrJ",
-        "url": "https://drive.google.com/file/d/1RaAHabquFRYCcPqAjI7qgGXo1haOzNrJ/view"
-      },
-      "thumbnail.jpg": {
-        "name": "thumbnail.jpg",
-        "file_id": "1MikhIe2nUBTFJ6iLRsfxFp4CGcPBT2OW",
-        "url": "https://drive.google.com/file/d/1MikhIe2nUBTFJ6iLRsfxFp4CGcPBT2OW/view"
-      },
-      "08_Caption.txt": {
-        "name": "08_Caption.txt",
-        "file_id": "1KfxO9zCZ5ZM4vJj-3BB5IeZeLYgkn_Lz",
-        "url": "https://drive.google.com/file/d/1KfxO9zCZ5ZM4vJj-3BB5IeZeLYgkn_Lz/view"
-      }
-    }
-  },
+  "google_drive": {},
   "status": "ready_for_manual_upload"
 }

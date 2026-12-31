@@ -2,61 +2,441 @@ STORYBOARD VIDEO: 3 bước test iPhone cũ trước khi mua để tránh mất 
 NỀN TẢNG THIẾT BỊ: IOS
 ============================================================
 
-Cảnh 01 | HOOK 3 GIÂY MỚI | Loại: quick_settings
+Cảnh 01 | HOOK 3 GIÂY | Loại: quick_settings
   - Lời thoại: Đi mua iPhone cũ mà quên kiểm tra đúng ba chỗ này là cực dễ mất tiền oan vì máy Lock, lỗi nguồn hay iCloud ẩn!
-  - Hình ảnh: Màn hình iPhone trên nền đen studio tông Đỏ-Trắng-Đen với 3 thẻ cảnh báo: Máy Lock, Lỗi Panic-Full, iCloud ẩn.
+  - Hình ảnh: Màn hình cảnh báo iPhone tông Đỏ-Đen nêu rõ 3 lỗi: Máy Lock, Panic-Full, iCloud ẩn.
 
-Cảnh 02 | BƯỚC 1 - KIỂM TRA KHÓA MẠNG | Loại: settings_list
-  - Lời thoại: Bước một, vào Cài đặt chung, chọn Giới thiệu rồi kéo xuống mục Khóa mạng. Hiện Không giới hạn SIM là máy Quốc tế, còn hiện SIM bị khóa là máy Lock.
-  - Hình ảnh: Giao diện Giới thiệu trên iPhone, highlight đỏ mục Khóa mạng: Không giới hạn SIM vs SIM bị khóa.
+Cảnh 02 | BƯỚC 1A - MỞ CÀI ĐẶT → CÀI ĐẶT CHUNG | Loại: settings_list
+  - Lời thoại: Bước một, bạn mở Cài đặt rồi bấm vào Cài đặt chung.
+  - Hình ảnh: Màn hình Cài đặt iPhone highlight đỏ + hiệu ứng chạm vào mục Cài đặt chung.
+  - Chú thích đáy màn hình: Bước 1: Cài đặt → Cài đặt chung
 
-Cảnh 03 | BƯỚC 2 - SOI PANIC FULL & RESET COUNTER | Loại: settings_list
-  - Lời thoại: Bước hai, vào Quyền riêng tư và Bảo mật, chọn Phân tích và Cải tiến, mở Dữ liệu phân tích. Nếu không thấy hai dòng panic-full và ResetCounter thì phần cứng đang ổn.
-  - Hình ảnh: Giao diện Dữ liệu phân tích trên iOS có thanh tìm kiếm kiểm tra log panic-full và ResetCounter.
+Cảnh 03 | BƯỚC 1B - CÀI ĐẶT CHUNG → GIỚI THIỆU | Loại: settings_list
+  - Lời thoại: Tiếp theo chọn mục Giới thiệu ở ngay dòng đầu tiên.
+  - Hình ảnh: Màn hình Cài đặt chung highlight đỏ + hiệu ứng chạm vào mục Giới thiệu.
+  - Chú thích đáy màn hình: Cài đặt chung → Giới thiệu
 
-Cảnh 04 | BƯỚC 3 - RESET DÒNG 2 CHECK ICLOUD ẨN | Loại: settings_list
-  - Lời thoại: Bước ba quan trọng nhất: vào Chuyển hoặc đặt lại iPhone, bấm Xóa tất cả nội dung và cài đặt. Khi máy kích hoạt lên mà không dính iCloud ẩn hay khóa SIM thì mới yên tâm chốt, còn dính là đổi máy khác ngay!
-  - Hình ảnh: Giao diện Chuyển hoặc đặt lại iPhone > Xóa tất cả nội dung và cài đặt và màn hình kích hoạt sạch không iCloud ẩn.
+Cảnh 04 | BƯỚC 1C - KIỂM TRA KHÓA MẠNG | Loại: settings_list
+  - Lời thoại: Kéo xuống mục Khóa mạng. Hiện Không giới hạn SIM là máy Quốc tế, còn hiện SIM bị khóa là máy Lock.
+  - Hình ảnh: Màn hình Giới thiệu highlight đỏ mục Khóa mạng hiển thị Không giới hạn SIM vs SIM bị khóa.
+  - Chú thích đáy màn hình: Không giới hạn SIM = Quốc tế • SIM bị khóa = Máy Lock
 
-Cảnh 05 | KẾT + CTA KÊNH BẤM BỪA MÀ HAY | Loại: summary_cta
+Cảnh 05 | BƯỚC 2A - QUYỀN RIÊNG TƯ & BẢO MẬT | Loại: settings_list
+  - Lời thoại: Bước hai, quay ra Cài đặt, vào Quyền riêng tư và Bảo mật.
+  - Hình ảnh: Màn hình Cài đặt highlight đỏ + chạm vào Quyền riêng tư & Bảo mật.
+  - Chú thích đáy màn hình: Bước 2: Cài đặt → Quyền riêng tư & Bảo mật
+
+Cảnh 06 | BƯỚC 2B - PHÂN TÍCH & CẢI TIẾN | Loại: settings_list
+  - Lời thoại: Kéo xuống chọn Phân tích và Cải tiến, rồi mở Dữ liệu phân tích.
+  - Hình ảnh: Màn hình Quyền riêng tư & Bảo mật highlight đỏ Phân tích & Cải tiến.
+  - Chú thích đáy màn hình: Phân tích & Cải tiến → Dữ liệu phân tích
+
+Cảnh 07 | BƯỚC 2C - SOI PANIC-FULL & RESETCOUNTER | Loại: settings_list
+  - Lời thoại: Ở đây bạn kiểm tra xem có dòng panic-full hay ResetCounter không. Không có hai dòng này là phần cứng đang ổn định!
+  - Hình ảnh: Màn hình Dữ liệu phân tích hiển thị rõ panic-full và ResetCounter với trạng thái 0 dòng.
+  - Chú thích đáy màn hình: Không có panic-full & ResetCounter = Phần cứng ổn định
+
+Cảnh 08 | BƯỚC 3A - CHUYỂN HOẶC ĐẶT LẠI iPHONE | Loại: settings_list
+  - Lời thoại: Bước ba quan trọng nhất: vào Cài đặt chung, chọn Chuyển hoặc đặt lại iPhone.
+  - Hình ảnh: Màn hình Cài đặt chung highlight đỏ + chạm vào Chuyển hoặc đặt lại iPhone.
+  - Chú thích đáy màn hình: Bước 3: Cài đặt chung → Chuyển hoặc đặt lại iPhone
+
+Cảnh 09 | BƯỚC 3B - XÓA TẤT CẢ NỘI DUNG VÀ CÀI ĐẶT | Loại: settings_list
+  - Lời thoại: Bấm Xóa tất cả nội dung và cài đặt. Nếu kích hoạt lại không dính iCloud ẩn hay khóa SIM thì mới yên tâm chốt, còn dính là đổi máy ngay!
+  - Hình ảnh: Màn hình Chuyển hoặc đặt lại iPhone highlight đỏ nút Xóa tất cả nội dung và cài đặt.
+  - Chú thích đáy màn hình: Dính iCloud ẩn hoặc khóa SIM → Đổi máy khác ngay!
+
+Cảnh 10 | KẾT + CTA BẤM BỪA MÀ HAY | Loại: summary_cta
   - Lời thoại: Lưu ngay lại để lúc đi mua iPhone cũ mở ra test theo nhé. Theo dõi Bấm Bừa Mà Hay để mai bấm tiếp nhé!
-  - Hình ảnh: Thẻ tổng kết 3 dấu tích đỏ trên nền đen + nút Theo dõi Bấm Bừa Mà Hay.
+  - Hình ảnh: Thẻ tổng kết có avatar Bấm Bừa Mà Hay, @bambuamahay, 3 bước kiểm tra và nút Theo dõi.
 
 --- STORYBOARD_JSON ---
 [
   {
     "id": "s01_hook",
-    "beat": "HOOK 3 GIÂY MỚI",
+    "beat": "HOOK 3 GIÂY",
     "type": "quick_settings",
+    "platform": "ios",
+    "mood": "danger",
+    "step_badge": "CẢNH BÁO MUA iPHONE CŨ",
+    "date_label": "Kiểm tra iPhone cũ",
+    "highlight_index": 0,
+    "tiles": [
+      {
+        "icon": "🔒",
+        "label": "Máy Lock",
+        "state": "locked"
+      },
+      {
+        "icon": "⚡",
+        "label": "Panic-Full",
+        "state": "orange"
+      },
+      {
+        "icon": "☁",
+        "label": "iCloud ẩn",
+        "state": "locked"
+      },
+      {
+        "icon": "✓",
+        "label": "Test 3 bước",
+        "state": "blue"
+      }
+    ],
+    "banner_title": "3 LỖI CHẾT NGƯỜI KHI MUA iPHONE CŨ",
+    "banner_body": "Kiểm tra đủ 3 chỗ này trước khi xuống tiền để tránh mất tiền oan!",
     "narration": "Đi mua iPhone cũ mà quên kiểm tra đúng ba chỗ này là cực dễ mất tiền oan vì máy Lock, lỗi nguồn hay iCloud ẩn!",
-    "visual_note": "Màn hình iPhone trên nền đen studio tông Đỏ-Trắng-Đen với 3 thẻ cảnh báo: Máy Lock, Lỗi Panic-Full, iCloud ẩn."
+    "visual_note": "Màn hình cảnh báo iPhone tông Đỏ-Đen nêu rõ 3 lỗi: Máy Lock, Panic-Full, iCloud ẩn."
   },
   {
-    "id": "s02_step1_simlock",
-    "beat": "BƯỚC 1 - KIỂM TRA KHÓA MẠNG",
+    "id": "s02_settings_to_general",
+    "beat": "BƯỚC 1A - MỞ CÀI ĐẶT → CÀI ĐẶT CHUNG",
     "type": "settings_list",
-    "narration": "Bước một, vào Cài đặt chung, chọn Giới thiệu rồi kéo xuống mục Khóa mạng. Hiện Không giới hạn SIM là máy Quốc tế, còn hiện SIM bị khóa là máy Lock.",
-    "visual_note": "Giao diện Giới thiệu trên iPhone, highlight đỏ mục Khóa mạng: Không giới hạn SIM vs SIM bị khóa."
+    "platform": "ios",
+    "show_back": false,
+    "step_badge": "BƯỚC 1: CHECK MÁY QUỐC TẾ / LOCK",
+    "header": "Cài đặt",
+    "section_label": "iOS — MỞ CÀI ĐẶT CHUNG",
+    "tap_sfx": true,
+    "rows": [
+      {
+        "icon": "✈",
+        "bg": "#f97316",
+        "title": "Chế độ máy bay",
+        "toggle": false
+      },
+      {
+        "icon": "📶",
+        "bg": "#007aff",
+        "title": "Wi-Fi",
+        "value": "Đang bật",
+        "chevron": true
+      },
+      {
+        "icon": "⚙",
+        "bg": "#6b7280",
+        "title": "Cài đặt chung",
+        "desc": "Bấm vào đây đầu tiên",
+        "chevron": true,
+        "highlight": true
+      },
+      {
+        "icon": "🛡",
+        "bg": "#2563eb",
+        "title": "Quyền riêng tư & Bảo mật",
+        "chevron": true
+      },
+      {
+        "icon": "🔋",
+        "bg": "#22c55e",
+        "title": "Pin",
+        "chevron": true
+      }
+    ],
+    "footnote": "Bước 1: Cài đặt → Cài đặt chung",
+    "narration": "Bước một, bạn mở Cài đặt rồi bấm vào Cài đặt chung.",
+    "visual_note": "Màn hình Cài đặt iPhone highlight đỏ + hiệu ứng chạm vào mục Cài đặt chung."
   },
   {
-    "id": "s03_step2_analytics",
-    "beat": "BƯỚC 2 - SOI PANIC FULL & RESET COUNTER",
+    "id": "s03_general_to_about",
+    "beat": "BƯỚC 1B - CÀI ĐẶT CHUNG → GIỚI THIỆU",
     "type": "settings_list",
-    "narration": "Bước hai, vào Quyền riêng tư và Bảo mật, chọn Phân tích và Cải tiến, mở Dữ liệu phân tích. Nếu không thấy hai dòng panic-full và ResetCounter thì phần cứng đang ổn.",
-    "visual_note": "Giao diện Dữ liệu phân tích trên iOS có thanh tìm kiếm kiểm tra log panic-full và ResetCounter."
+    "platform": "ios",
+    "step_badge": "BƯỚC 1: MỞ MỤC GIỚI THIỆU",
+    "header": "Cài đặt chung",
+    "section_label": "CÀI ĐẶT › CÀI ĐẶT CHUNG",
+    "tap_sfx": true,
+    "rows": [
+      {
+        "icon": "ℹ",
+        "bg": "#e11d2e",
+        "title": "Giới thiệu",
+        "desc": "Xem thông tin máy & Khóa mạng",
+        "chevron": true,
+        "highlight": true
+      },
+      {
+        "icon": "↻",
+        "bg": "#6b7280",
+        "title": "Cập nhật phần mềm",
+        "chevron": true
+      },
+      {
+        "icon": "📡",
+        "bg": "#007aff",
+        "title": "AirDrop",
+        "chevron": true
+      },
+      {
+        "icon": "💾",
+        "bg": "#6b7280",
+        "title": "Dung lượng iPhone",
+        "chevron": true
+      },
+      {
+        "icon": "↺",
+        "bg": "#6b7280",
+        "title": "Chuyển hoặc đặt lại iPhone",
+        "chevron": true
+      }
+    ],
+    "footnote": "Cài đặt chung → Giới thiệu",
+    "narration": "Tiếp theo chọn mục Giới thiệu ở ngay dòng đầu tiên.",
+    "visual_note": "Màn hình Cài đặt chung highlight đỏ + hiệu ứng chạm vào mục Giới thiệu."
   },
   {
-    "id": "s04_step3_reset",
-    "beat": "BƯỚC 3 - RESET DÒNG 2 CHECK ICLOUD ẨN",
+    "id": "s04_about_simlock",
+    "beat": "BƯỚC 1C - KIỂM TRA KHÓA MẠNG",
     "type": "settings_list",
-    "narration": "Bước ba quan trọng nhất: vào Chuyển hoặc đặt lại iPhone, bấm Xóa tất cả nội dung và cài đặt. Khi máy kích hoạt lên mà không dính iCloud ẩn hay khóa SIM thì mới yên tâm chốt, còn dính là đổi máy khác ngay!",
-    "visual_note": "Giao diện Chuyển hoặc đặt lại iPhone > Xóa tất cả nội dung và cài đặt và màn hình kích hoạt sạch không iCloud ẩn."
+    "platform": "ios",
+    "step_badge": "BƯỚC 1: QUỐC TẾ HAY LOCK?",
+    "header": "Giới thiệu",
+    "section_label": "KÉO XUỐNG MỤC KHÓA MẠNG",
+    "rows": [
+      {
+        "icon": "📱",
+        "bg": "#374151",
+        "title": "Tên máy",
+        "value": "iPhone"
+      },
+      {
+        "icon": "🏷",
+        "bg": "#374151",
+        "title": "Số máy",
+        "value": "VN/A"
+      },
+      {
+        "icon": "📶",
+        "bg": "#e11d2e",
+        "title": "Khóa mạng",
+        "desc": "Không giới hạn SIM = Quốc tế | SIM bị khóa = Lock",
+        "value": "Không giới hạn SIM",
+        "highlight": true
+      },
+      {
+        "icon": "🌐",
+        "bg": "#6b7280",
+        "title": "Nhà cung cấp",
+        "value": "Viettel 61.0"
+      }
+    ],
+    "footnote": "Không giới hạn SIM = Quốc tế • SIM bị khóa = Máy Lock",
+    "narration": "Kéo xuống mục Khóa mạng. Hiện Không giới hạn SIM là máy Quốc tế, còn hiện SIM bị khóa là máy Lock.",
+    "visual_note": "Màn hình Giới thiệu highlight đỏ mục Khóa mạng hiển thị Không giới hạn SIM vs SIM bị khóa."
   },
   {
-    "id": "s05_cta",
-    "beat": "KẾT + CTA KÊNH BẤM BỪA MÀ HAY",
+    "id": "s05_settings_to_privacy",
+    "beat": "BƯỚC 2A - QUYỀN RIÊNG TƯ & BẢO MẬT",
+    "type": "settings_list",
+    "platform": "ios",
+    "show_back": false,
+    "step_badge": "BƯỚC 2: SOI LỖI PHẦN CỨNG",
+    "header": "Cài đặt",
+    "section_label": "QUAY RA CÀI ĐẶT → QUYỀN RIÊNG TƯ",
+    "tap_sfx": true,
+    "rows": [
+      {
+        "icon": "⚙",
+        "bg": "#6b7280",
+        "title": "Cài đặt chung",
+        "chevron": true
+      },
+      {
+        "icon": "☀",
+        "bg": "#007aff",
+        "title": "Màn hình & Độ sáng",
+        "chevron": true
+      },
+      {
+        "icon": "🔋",
+        "bg": "#22c55e",
+        "title": "Pin",
+        "chevron": true
+      },
+      {
+        "icon": "🛡",
+        "bg": "#e11d2e",
+        "title": "Quyền riêng tư & Bảo mật",
+        "desc": "Kiểm tra nhật ký lỗi phần cứng",
+        "chevron": true,
+        "highlight": true
+      }
+    ],
+    "footnote": "Bước 2: Cài đặt → Quyền riêng tư & Bảo mật",
+    "narration": "Bước hai, quay ra Cài đặt, vào Quyền riêng tư và Bảo mật.",
+    "visual_note": "Màn hình Cài đặt highlight đỏ + chạm vào Quyền riêng tư & Bảo mật."
+  },
+  {
+    "id": "s06_privacy_to_analytics",
+    "beat": "BƯỚC 2B - PHÂN TÍCH & CẢI TIẾN",
+    "type": "settings_list",
+    "platform": "ios",
+    "step_badge": "BƯỚC 2: MỞ DỮ LIỆU PHÂN TÍCH",
+    "header": "Quyền riêng tư & Bảo mật",
+    "section_label": "KÉO XUỐNG CUỐI TRANG",
+    "tap_sfx": true,
+    "rows": [
+      {
+        "icon": "📍",
+        "bg": "#007aff",
+        "title": "Dịch vụ định vị",
+        "value": "Bật",
+        "chevron": true
+      },
+      {
+        "icon": "📷",
+        "bg": "#6b7280",
+        "title": "Camera",
+        "chevron": true
+      },
+      {
+        "icon": "📊",
+        "bg": "#e11d2e",
+        "title": "Phân tích & Cải tiến",
+        "desc": "Bấm vào rồi mở mục Dữ liệu phân tích",
+        "chevron": true,
+        "highlight": true
+      },
+      {
+        "icon": "🔒",
+        "bg": "#374151",
+        "title": "Chế độ phong tỏa",
+        "value": "Tắt",
+        "chevron": true
+      }
+    ],
+    "footnote": "Phân tích & Cải tiến → Dữ liệu phân tích",
+    "narration": "Kéo xuống chọn Phân tích và Cải tiến, rồi mở Dữ liệu phân tích.",
+    "visual_note": "Màn hình Quyền riêng tư & Bảo mật highlight đỏ Phân tích & Cải tiến."
+  },
+  {
+    "id": "s07_analytics_panic_full",
+    "beat": "BƯỚC 2C - SOI PANIC-FULL & RESETCOUNTER",
+    "type": "settings_list",
+    "platform": "ios",
+    "step_badge": "BƯỚC 2: KIỂM TRA LOG LỖI",
+    "header": "Dữ liệu phân tích",
+    "section_label": "TÌM 2 DÒNG LỖI: PANIC-FULL & RESETCOUNTER",
+    "rows": [
+      {
+        "icon": "⚠",
+        "bg": "#e11d2e",
+        "title": "panic-full",
+        "desc": "KHÔNG ĐƯỢC CÓ — Lỗi sập nguồn / main",
+        "value": "0 dòng ✓",
+        "highlight": true
+      },
+      {
+        "icon": "⚠",
+        "bg": "#dc2626",
+        "title": "ResetCounter",
+        "desc": "KHÔNG ĐƯỢC CÓ — Lỗi tự khởi động lại",
+        "value": "0 dòng ✓"
+      },
+      {
+        "icon": "📄",
+        "bg": "#6b7280",
+        "title": "Analytics-2026-12-31.ips",
+        "desc": "Log hệ thống bình thường"
+      },
+      {
+        "icon": "📄",
+        "bg": "#6b7280",
+        "title": "JetsamEvent-2026-12-30.ips",
+        "desc": "Log quản lý bộ nhớ bình thường"
+      }
+    ],
+    "footnote": "Không có panic-full & ResetCounter = Phần cứng ổn định",
+    "narration": "Ở đây bạn kiểm tra xem có dòng panic-full hay ResetCounter không. Không có hai dòng này là phần cứng đang ổn định!",
+    "visual_note": "Màn hình Dữ liệu phân tích hiển thị rõ panic-full và ResetCounter với trạng thái 0 dòng."
+  },
+  {
+    "id": "s08_general_to_reset",
+    "beat": "BƯỚC 3A - CHUYỂN HOẶC ĐẶT LẠI iPHONE",
+    "type": "settings_list",
+    "platform": "ios",
+    "step_badge": "BƯỚC 3: CHECK iCLOUD ẨN",
+    "header": "Cài đặt chung",
+    "section_label": "CÀI ĐẶT › CÀI ĐẶT CHUNG (CUỐI TRANG)",
+    "tap_sfx": true,
+    "rows": [
+      {
+        "icon": "ℹ",
+        "bg": "#6b7280",
+        "title": "Giới thiệu",
+        "chevron": true
+      },
+      {
+        "icon": "↻",
+        "bg": "#6b7280",
+        "title": "Cập nhật phần mềm",
+        "chevron": true
+      },
+      {
+        "icon": "💾",
+        "bg": "#6b7280",
+        "title": "Dung lượng iPhone",
+        "chevron": true
+      },
+      {
+        "icon": "↺",
+        "bg": "#e11d2e",
+        "title": "Chuyển hoặc đặt lại iPhone",
+        "desc": "Bước quan trọng nhất trước khi trả tiền",
+        "chevron": true,
+        "highlight": true
+      }
+    ],
+    "footnote": "Bước 3: Cài đặt chung → Chuyển hoặc đặt lại iPhone",
+    "narration": "Bước ba quan trọng nhất: vào Cài đặt chung, chọn Chuyển hoặc đặt lại iPhone.",
+    "visual_note": "Màn hình Cài đặt chung highlight đỏ + chạm vào Chuyển hoặc đặt lại iPhone."
+  },
+  {
+    "id": "s09_erase_all",
+    "beat": "BƯỚC 3B - XÓA TẤT CẢ NỘI DUNG VÀ CÀI ĐẶT",
+    "type": "settings_list",
+    "platform": "ios",
+    "mood": "danger",
+    "step_badge": "BƯỚC 3: RESET DÒNG 2 TẠI CHỖ",
+    "header": "Chuyển hoặc đặt lại iPhone",
+    "section_label": "BẮT BUỘC LÀM TRƯỚC KHI CHỐT MUA",
+    "tap_sfx": true,
+    "rows": [
+      {
+        "icon": "↺",
+        "bg": "#6b7280",
+        "title": "Đặt lại",
+        "desc": "Chỉ đặt lại cài đặt (không check được iCloud ẩn)",
+        "chevron": true
+      },
+      {
+        "icon": "🗑",
+        "bg": "#e11d2e",
+        "title": "Xóa tất cả nội dung và cài đặt",
+        "desc": "Kích hoạt lại sạch iCloud & không khóa SIM = CHỐT!",
+        "chevron": true,
+        "highlight": true
+      }
+    ],
+    "footnote": "Dính iCloud ẩn hoặc khóa SIM → Đổi máy khác ngay!",
+    "narration": "Bấm Xóa tất cả nội dung và cài đặt. Nếu kích hoạt lại không dính iCloud ẩn hay khóa SIM thì mới yên tâm chốt, còn dính là đổi máy ngay!",
+    "visual_note": "Màn hình Chuyển hoặc đặt lại iPhone highlight đỏ nút Xóa tất cả nội dung và cài đặt."
+  },
+  {
+    "id": "s10_cta",
+    "beat": "KẾT + CTA BẤM BỪA MÀ HAY",
     "type": "summary_cta",
+    "platform": "ios",
+    "mood": "success",
+    "step_badge": "BẤM THÌ BỪA, MẸO THÌ CHUẨN!",
+    "heading": "ĐỦ 3 BƯỚC = YÊN TÂM CHỐT!",
+    "items": [
+      "1. Khóa mạng: Không giới hạn SIM",
+      "2. Dữ liệu phân tích: Sạch panic-full",
+      "3. Reset dòng 2: Sạch iCloud ẩn"
+    ],
+    "cta_text": "Theo dõi Bấm Bừa Mà Hay!",
     "narration": "Lưu ngay lại để lúc đi mua iPhone cũ mở ra test theo nhé. Theo dõi Bấm Bừa Mà Hay để mai bấm tiếp nhé!",
-    "visual_note": "Thẻ tổng kết 3 dấu tích đỏ trên nền đen + nút Theo dõi Bấm Bừa Mà Hay."
+    "visual_note": "Thẻ tổng kết có avatar Bấm Bừa Mà Hay, @bambuamahay, 3 bước kiểm tra và nút Theo dõi."
   }
 ]

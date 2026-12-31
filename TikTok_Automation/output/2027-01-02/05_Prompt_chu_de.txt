@@ -1,7 +1,1 @@
-Tạo video dọc Short khoảng 48 giây bằng tiếng Việt tự nhiên, gần gũi, ngắn gọn theo đúng phong cách thương hiệu cá nhân của kênh Bấm Bừa Mà Hay (tuyệt đối không dùng giọng bán hàng hay nhắc tên cửa hàng nào). Giữ nguyên 100% sản phẩm là iPhone (iOS) và đầy đủ 3 bước kiểm tra máy cũ cốt lõi:
-- 3 giây đầu (Hook): Mở ngay bằng câu cảnh báo gọn: 'Đi mua iPhone cũ mà quên kiểm tra đúng 3 chỗ này là cực dễ mất tiền oan vì máy Lock, lỗi nguồn hay iCloud ẩn!'
-- Bước 1: Vào Cài đặt → Cài đặt chung → Giới thiệu, kéo xuống mục Khóa mạng. Hiện 'Không giới hạn SIM' là máy Quốc tế, còn 'SIM bị khóa' là máy Lock.
-- Bước 2: Vào Quyền riêng tư & Bảo mật → Phân tích & Cải tiến → Dữ liệu phân tích. Kiểm tra xem có dòng 'panic-full' hay 'ResetCounter' không; không có hai dòng lỗi này là máy ổn định.
-- Bước 3 (quan trọng nhất): Vào Cài đặt chung → Chuyển hoặc đặt lại iPhone → Xóa tất cả nội dung và cài đặt. Khi máy kích hoạt lên lại mà không dính iCloud ẩn, không báo khóa SIM thì mới yên tâm chốt mua; dính là đổi máy khác ngay!
-- YÊU CẦU HÌNH ẢNH BẮT BUỘC: Phong cách đồ họa công nghệ cao cấp, hiện đại, thực tế, tông màu chủ đạo Đỏ – Trắng – Đen, mô phỏng giao diện Cài đặt iPhone tiếng Việt sắc nét. Tuyệt đối KHÔNG dùng phong cách hoạt hình, vẽ tay, màu nước hay chibi.
-- Câu kết thúc bắt buộc đọc chính xác: 'Theo dõi Bấm Bừa Mà Hay để mai bấm tiếp nhé!'
+Video dọc 9:16 dưới 60 giây cho kênh Bấm Bừa Mà Hay (@bambuamahay) hướng dẫn 3 bước test iPhone cũ chuẩn từng màn hình Cài đặt iOS tiếng Việt.

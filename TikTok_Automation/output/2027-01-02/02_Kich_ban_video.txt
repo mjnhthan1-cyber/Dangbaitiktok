@@ -1,18 +1,41 @@
 TIÊU ĐỀ: 3 bước test iPhone cũ trước khi mua để tránh mất tiền oan
-THỜI LƯỢNG MỤC TIÊU: 42–52 giây
+THỜI LƯỢNG MỤC TIÊU: 45–55 giây
 GIỌNG ĐỌC: Nữ tiếng Việt (nhanh gọn, tự nhiên)
 
-[01 - HOOK 3 GIÂY MỚI]
+[01 - HOOK 3 GIÂY]
 Đi mua iPhone cũ mà quên kiểm tra đúng ba chỗ này là cực dễ mất tiền oan vì máy Lock, lỗi nguồn hay iCloud ẩn!
 
-[02 - BƯỚC 1 - KIỂM TRA KHÓA MẠNG]
-Bước một, vào Cài đặt chung, chọn Giới thiệu rồi kéo xuống mục Khóa mạng. Hiện Không giới hạn SIM là máy Quốc tế, còn hiện SIM bị khóa là máy Lock.
+[02 - BƯỚC 1A - MỞ CÀI ĐẶT → CÀI ĐẶT CHUNG]
+Bước một, bạn mở Cài đặt rồi bấm vào Cài đặt chung.
+  * Chú thích màn hình: Bước 1: Cài đặt → Cài đặt chung
 
-[03 - BƯỚC 2 - SOI PANIC FULL & RESET COUNTER]
-Bước hai, vào Quyền riêng tư và Bảo mật, chọn Phân tích và Cải tiến, mở Dữ liệu phân tích. Nếu không thấy hai dòng panic-full và ResetCounter thì phần cứng đang ổn.
+[03 - BƯỚC 1B - CÀI ĐẶT CHUNG → GIỚI THIỆU]
+Tiếp theo chọn mục Giới thiệu ở ngay dòng đầu tiên.
+  * Chú thích màn hình: Cài đặt chung → Giới thiệu
 
-[04 - BƯỚC 3 - RESET DÒNG 2 CHECK ICLOUD ẨN]
-Bước ba quan trọng nhất: vào Chuyển hoặc đặt lại iPhone, bấm Xóa tất cả nội dung và cài đặt. Khi máy kích hoạt lên mà không dính iCloud ẩn hay khóa SIM thì mới yên tâm chốt, còn dính là đổi máy khác ngay!
+[04 - BƯỚC 1C - KIỂM TRA KHÓA MẠNG]
+Kéo xuống mục Khóa mạng. Hiện Không giới hạn SIM là máy Quốc tế, còn hiện SIM bị khóa là máy Lock.
+  * Chú thích màn hình: Không giới hạn SIM = Quốc tế • SIM bị khóa = Máy Lock
 
-[05 - KẾT + CTA KÊNH BẤM BỪA MÀ HAY]
+[05 - BƯỚC 2A - QUYỀN RIÊNG TƯ & BẢO MẬT]
+Bước hai, quay ra Cài đặt, vào Quyền riêng tư và Bảo mật.
+  * Chú thích màn hình: Bước 2: Cài đặt → Quyền riêng tư & Bảo mật
+
+[06 - BƯỚC 2B - PHÂN TÍCH & CẢI TIẾN]
+Kéo xuống chọn Phân tích và Cải tiến, rồi mở Dữ liệu phân tích.
+  * Chú thích màn hình: Phân tích & Cải tiến → Dữ liệu phân tích
+
+[07 - BƯỚC 2C - SOI PANIC-FULL & RESETCOUNTER]
+Ở đây bạn kiểm tra xem có dòng panic-full hay ResetCounter không. Không có hai dòng này là phần cứng đang ổn định!
+  * Chú thích màn hình: Không có panic-full & ResetCounter = Phần cứng ổn định
+
+[08 - BƯỚC 3A - CHUYỂN HOẶC ĐẶT LẠI iPHONE]
+Bước ba quan trọng nhất: vào Cài đặt chung, chọn Chuyển hoặc đặt lại iPhone.
+  * Chú thích màn hình: Bước 3: Cài đặt chung → Chuyển hoặc đặt lại iPhone
+
+[09 - BƯỚC 3B - XÓA TẤT CẢ NỘI DUNG VÀ CÀI ĐẶT]
+Bấm Xóa tất cả nội dung và cài đặt. Nếu kích hoạt lại không dính iCloud ẩn hay khóa SIM thì mới yên tâm chốt, còn dính là đổi máy ngay!
+  * Chú thích màn hình: Dính iCloud ẩn hoặc khóa SIM → Đổi máy khác ngay!
+
+[10 - KẾT + CTA BẤM BỪA MÀ HAY]
 Lưu ngay lại để lúc đi mua iPhone cũ mở ra test theo nhé. Theo dõi Bấm Bừa Mà Hay để mai bấm tiếp nhé!
