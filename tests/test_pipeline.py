@@ -163,8 +163,12 @@ def test_config_rules_and_outro_trim(tmp_path: Path):
     from tiktok_automation.postprod import detect_and_trim_notebooklm_outro, probe_video
 
     cfg = load_config()
+    assert cfg["channel"]["name"] == "Bấm Bừa Mà Hay"
+    assert cfg["channel"]["tiktok_id"] == "@bambuamahay"
+    assert "FPT Shop" not in cfg["channel"]["persona"]
     assert cfg["remix_rules"]["preserve_os_strict"] is True
-    assert cfg["routing"]["phone_or_app_tips"] == "mode_b_phone_ui_simulator"
+    assert cfg["routing"]["default_mode"] == "mode_a_notebooklm"
+    assert cfg["routing"]["phone_or_app_tips"] == "mode_a_notebooklm"
     assert cfg["routing"]["news_comparison_advice_home_appliances"] == "mode_a_notebooklm"
     assert cfg["notebooklm"]["auto_trim_outro"] is True
 

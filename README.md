@@ -1,12 +1,14 @@
-# Dangbaitiktok — TikTok Automation (FPT Shop Tech & GD&ĐM < 60s)
+# Dangbaitiktok — TikTok Automation cho kênh Bấm Bừa Mà Hay (`@bambuamahay`)
 
-Quy trình tự động hóa sản xuất video ngắn TikTok (< 60 giây) theo phong cách công nghệ cao cấp (**tông Đỏ – Trắng – Đen**, tuyệt đối không hoạt hình/vẽ tay/chibi), áp dụng quy tắc **"Xào video" chuẩn gốc** (giữ 100% chủ đề, hệ điều hành iOS/Android, sản phẩm và các bước cốt lõi; chỉ làm mới 3s hook, giọng thoại nhân viên tư vấn FPT Shop, hình ảnh thực tế và CTA gắn tên kênh).
+> *"Bấm thì bừa, mẹo thì chuẩn!"* — Kênh thương hiệu cá nhân chia sẻ mẹo điện thoại & công nghệ ngắn gọn dưới 60 giây.
 
-## Phân luồng tự động theo chủ đề
+Quy trình tự động hóa sản xuất video ngắn TikTok (**100% sử dụng Google NotebookLM mặc định**, xác thực 1 lần bền vững bằng Master Token) theo phong cách công nghệ cao cấp (**tông Đỏ – Trắng – Đen**, không hoạt hình/vẽ tay/chibi), áp dụng quy tắc **"Xào video" chuẩn gốc** (giữ 100% chủ đề, hệ điều hành iOS/Android, sản phẩm và các bước cốt lõi; chỉ làm mới 3s hook, lời thoại gần gũi mang cá tính riêng của `Bấm Bừa Mà Hay`, hình ảnh công nghệ Đỏ – Trắng – Đen và câu kết *"Theo dõi Bấm Bừa Mà Hay để mai bấm tiếp nhé!"*).
 
-- **Video mẹo thao tác điện thoại / ứng dụng → Chế độ B (Mô phỏng giao diện UI thật):** Dựng trực tiếp màn hình iOS/Android tiếng Việt sắc nét 30fps bằng Playwright + FFmpeg, giọng nữ tiếng Việt (`edge-tts` `vi-VN-HoaiMyNeural`), SFX chạm nút, phụ đề hộp bo góc Đỏ – Trắng – Đen (`faster-whisper`), sạch hoàn toàn logo bên thứ ba.
-- **Video tin tức, so sánh, tư vấn, Gia dụng & Điện máy (GD&ĐM) → Chế độ A (NotebookLM tự động):** Dùng `notebooklm-py` kèm prompt ép phong cách công nghệ thực tế Đỏ – Trắng – Đen (không hoạt hình/vẽ tay/chibi) + tự động cắt outro/logo cuối video bằng FFmpeg (`detect_and_trim_notebooklm_outro`).
-- **Đầu vào & Bàn giao:** Nạp trực tiếp từ link TikTok mẫu (fallback Google Drive/transcript nếu bị chặn khu vực), xuất `07_Video_TikTok.mp4` + `08_Caption.txt` lên Google Drive để tải về đăng thủ công an toàn.
+## Luồng vận hành chuẩn
+
+- **Đầu vào:** Nạp trực tiếp từ link TikTok mẫu (tải & phân tích trực tiếp bằng `yt-dlp`; fallback Google Drive/transcript nếu bị chặn khu vực).
+- **Sản xuất 100% bằng NotebookLM (`build-mode-a`):** Tự động làm mới phiên bằng `NOTEBOOKLM_MASTER_TOKEN_JSON` → tạo sổ → nạp 3 tài liệu `01`, `02`, `03` → dựng **Video Overview (`Short` 9:16 tiếng Việt)** ép phong cách công nghệ Đỏ – Trắng – Đen → tải `06_Video_NotebookLM.mp4` → **tự động cắt outro/logo cuối video bằng FFmpeg** (hỗ trợ cả nền sáng lẫn nền tối) → chuẩn hóa `1080×1920` (`H.264/AAC`) → đẩy `07_Video_TikTok.mp4` + `08_Caption.txt` lên Google Drive để bạn tải về đăng thủ công.
+- *(Chế độ B mô phỏng giao diện UI vẫn được giữ dự phòng trong mã nguồn khi cần gọi riêng.)*
 
 ## Cấu trúc thư mục
 

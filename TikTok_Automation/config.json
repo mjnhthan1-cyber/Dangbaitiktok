@@ -2,12 +2,13 @@
   "channel": {
     "name": "Bấm Bừa Mà Hay",
     "tiktok_id": "@bambuamahay",
+    "brand_type": "Kênh thương hiệu cá nhân (Personal Tech Creator)",
     "slogan": "Bấm thì bừa, mẹo thì chuẩn!",
     "bio": "📱 Mỗi ngày 1 mẹo điện thoại | Bấm bừa có chủ đích | Biết rồi đừng giấu!",
     "avatar_path": "TikTok_Automation/assets/avatar.png",
     "closing_cta": "Theo dõi Bấm Bừa Mà Hay để mai bấm tiếp nhé!",
-    "niche": "Mẹo vặt iPhone, Android, điện thoại di động, tư vấn công nghệ & GD&ĐM",
-    "persona": "Nhân viên tư vấn công nghệ FPT Shop (tự nhiên, ngắn gọn, chuyên nghiệp, thân thiện)",
+    "niche": "Mẹo vặt iPhone, Android, điện thoại di động & công nghệ hằng ngày",
+    "persona": "Creator công nghệ cá nhân Bấm Bừa Mà Hay — gần gũi, dí dỏm tinh tế, ngắn gọn, tự nhiên như bạn bè mách mẹo thật (không giọng bán hàng/cửa hàng)",
     "language": "vi",
     "target_duration_sec": [35, 55],
     "max_videos_per_day": 1
@@ -19,21 +20,22 @@
       "white": "#FFFFFF",
       "black": "#0B0D12"
     },
-    "visual_policy": "Phong cách công nghệ cao cấp thực tế (Đỏ - Trắng - Đen), giống giao diện iPhone/Android và ứng dụng thật nhất có thể. Tuyệt đối KHÔNG dùng hoạt hình, vẽ tay hay chibi."
+    "visual_policy": "Phong cách công nghệ cao cấp hiện đại, thực tế (Đỏ - Trắng - Đen), giao diện iPhone/Android và ứng dụng rõ nét. Tuyệt đối KHÔNG dùng phong cách hoạt hình chibi hay vẽ tay màu nước."
   },
   "remix_rules": {
     "preserve_topic_100pct": true,
     "preserve_os_strict": true,
     "preserve_product_and_core_steps": true,
     "refresh_only": [
-      "3 giây mở đầu (hook)",
-      "Cách thoại tự nhiên ngắn gọn theo giọng nhân viên FPT Shop",
-      "Hình ảnh minh họa thực tế hơn",
-      "CTA gắn tên kênh"
+      "3 giây mở đầu (hook) sắc gọn, đúng chất Bấm Bừa Mà Hay",
+      "Cách thoại tự nhiên, gần gũi theo phong cách thương hiệu cá nhân Bấm Bừa Mà Hay",
+      "Hình ảnh minh họa công nghệ thực tế tông Đỏ - Trắng - Đen",
+      "Câu kết thúc cố định: Theo dõi Bấm Bừa Mà Hay để mai bấm tiếp nhé!"
     ]
   },
   "routing": {
-    "phone_or_app_tips": "mode_b_phone_ui_simulator",
+    "default_mode": "mode_a_notebooklm",
+    "phone_or_app_tips": "mode_a_notebooklm",
     "news_comparison_advice_home_appliances": "mode_a_notebooklm"
   },
   "voice": {
