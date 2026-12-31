@@ -207,3 +207,23 @@ def test_master_token_bootstrap(tmp_path: Path, monkeypatch):
     token_file = tmp_path / "nlm_home" / "profiles" / "default" / "master_token.json"
     assert token_file.exists()
     assert (token_file.stat().st_mode & 0o777) == 0o600
+
+
+def test_monthly_notebook_and_merged_source(tmp_path: Path):
+    from tiktok_automation.notebooklm_runner import build_merged_source_file, get_monthly_notebook_title
+
+    cfg = load_config()
+    assert cfg["notebooklm"]["notebook_scope"] == "monthly"
+    assert cfg["notebooklm"]["merge_sources_into_one"] is True
+    assert get_monthly_notebook_title("2027-01-05") == "Bấm Bừa Mà Hay - 2027-01"
+
+    day_dir = tmp_path / "2027-01-05"
+    day_dir.mkdir()
+    (day_dir / "01_Noi_dung_chuyen_sau.txt").write_text("Kiến thức A", encoding="utf-8")
+    (day_dir / "02_Kich_ban_video.txt").write_text("Kịch bản B", encoding="utf-8")
+    (day_dir / "03_Storyboard.txt").write_text("Storyboard C", encoding="utf-8")
+
+    merged = build_merged_source_file(day_dir, "2027-01-05", "Kiểm tra iOS trên iPhone")
+    assert merged.name == "2027-01-05_Kiem_tra_iOS_tren_iPhone.txt"
+    content = merged.read_text(encoding="utf-8")
+    assert "Kiến thức A" in content and "Kịch bản B" in content and "Storyboard C" in content

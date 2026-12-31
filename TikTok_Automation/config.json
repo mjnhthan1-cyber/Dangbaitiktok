@@ -70,6 +70,9 @@
     "border_radius": 22
   },
   "notebooklm": {
+    "notebook_scope": "monthly",
+    "merge_sources_into_one": true,
+    "monthly_notebooks": {},
     "preferred_format": "Short",
     "fallback_format": "Explainer",
     "language": "Tiếng Việt",

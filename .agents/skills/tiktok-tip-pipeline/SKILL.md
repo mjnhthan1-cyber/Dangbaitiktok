@@ -17,7 +17,8 @@ Produce 1 verified, ready-to-upload Vietnamese TikTok video (< 60s) per day usin
    - **Preserve 100% of the sample video's topic, OS (`iOS` stays `iOS`, `Android` stays `Android`), product model, and core steps.** NEVER swap iOS ↔ Android or change the product line.
    - **Refresh ONLY:** 3-second hook, natural dialogue in `Bấm Bừa Mà Hay` personal style, realistic Red–White–Black tech visuals, and the fixed channel CTA.
 
-3. **100% NotebookLM Production + Auto Outro Trim:**
+3. **100% NotebookLM Production (1 Notebook / Month) + Auto Outro Trim:**
+   - **Notebook Organization:** Reuse **1 single Notebook per month** named `Bấm Bừa Mà Hay - YYYY-MM` (cached in `config.json -> notebooklm.monthly_notebooks`). Merge `01 + 02 + 03` into **1 date-prefixed source file per video** (~30 sources/month, safely under the 50-source free cap) and ALWAYS pass `-s <source_id>` so NotebookLM strictly reads only today's source without mixing older videos.
    - Always generate via automated NotebookLM (`notebooklm-py` with durable `NOTEBOOKLM_MASTER_TOKEN_JSON` auto-refresh):
      - Default format: **`short`** (`9:16`, `<60s`, Vietnamese) with explicit Red–White–Black realistic tech directives in `05_Prompt_chu_de.txt` (NO cartoon, NO hand-drawn sketch, NO chibi).
      - Automatically trim trailing light or dark `Gemini Notebook` outro cards via FFmpeg (`detect_and_trim_notebooklm_outro`), normalize to `1080×1920` `30fps` `H.264/AAC`, and skip duplicate pill captions on `short` (since `Short` already embeds synced Vietnamese captions).

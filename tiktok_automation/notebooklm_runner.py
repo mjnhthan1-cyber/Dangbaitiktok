@@ -4,12 +4,14 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import subprocess
+import unicodedata
 from datetime import datetime
 from pathlib import Path
 from typing import Any
 
-from .config import VN_TZ, load_config
+from .config import VN_TZ, load_config, save_config
 
 
 def _extract_nested_id(payload: Any, keys: tuple[str, ...]) -> str:
@@ -157,6 +159,77 @@ def build_generate_video_args(
     return args
 
 
+def _slugify_title(text: str, max_len: int = 48) -> str:
+    """Create a clean ASCII slug for date-prefixed NotebookLM source filenames."""
+    nfkd = unicodedata.normalize("NFKD", text)
+    ascii_str = "".join(c for c in nfkd if not unicodedata.combining(c))
+    ascii_str = ascii_str.replace("đ", "d").replace("Đ", "D")
+    slug = re.sub(r"[^A-Za-z0-9]+", "_", ascii_str).strip("_")
+    return (slug[:max_len].rstrip("_")) or "video"
+
+
+def build_merged_source_file(day_dir: Path, date_str: str, title: str) -> Path:
+    """Merge 01, 02, 03 into a single clearly date-prefixed source file (1 source per video)."""
+    parts = [
+        ("PHẦN 1: NỘI DUNG CHUYÊN SÂU & KIỂM CHỨNG", day_dir / "01_Noi_dung_chuyen_sau.txt"),
+        ("PHẦN 2: KỊCH BẢN VIDEO", day_dir / "02_Kich_ban_video.txt"),
+        ("PHẦN 3: STORYBOARD & HÌNH ẢNH MINH HỌA", day_dir / "03_Storyboard.txt"),
+    ]
+    sections = [f"# {date_str} — {title}\n"]
+    for heading, path in parts:
+        if not path.exists():
+            raise FileNotFoundError(f"Thiếu tài liệu nguồn bắt buộc cho NotebookLM: {path}")
+        sections.append(f"\n{'=' * 60}\n{heading}\n{'=' * 60}\n")
+        sections.append(path.read_text(encoding="utf-8").strip() + "\n")
+
+    slug = _slugify_title(title)
+    merged_path = day_dir / "_work" / f"{date_str}_{slug}.txt"
+    merged_path.parent.mkdir(parents=True, exist_ok=True)
+    merged_path.write_text("\n".join(sections).strip() + "\n", encoding="utf-8")
+    return merged_path
+
+
+def get_monthly_notebook_title(date_str: str, channel_name: str | None = None) -> str:
+    """Return canonical monthly notebook title, e.g. 'Bấm Bừa Mà Hay - 2027-01'."""
+    month_key = date_str[:7]
+    name = channel_name or load_config().get("channel", {}).get("name", "Bấm Bừa Mà Hay")
+    return f"{name} - {month_key}"
+
+
+def get_or_create_monthly_notebook(date_str: str) -> tuple[str, str]:
+    """Reuse or create the single NotebookLM notebook for YYYY-MM and cache its ID in config.json."""
+    month_key = date_str[:7]
+    full_cfg = load_config()
+    nlm_cfg = full_cfg.setdefault("notebooklm", {})
+    monthly_map: dict[str, str] = nlm_cfg.setdefault("monthly_notebooks", {})
+    nb_title = get_monthly_notebook_title(date_str, full_cfg.get("channel", {}).get("name"))
+
+    cached_id = monthly_map.get(month_key, "").strip()
+    if cached_id:
+        return cached_id, nb_title
+
+    # Search existing notebooks by exact title before creating a new one
+    list_res = _run_nlm(["list", "--json"], check=False)
+    data = list_res.get("data", {})
+    notebooks = data.get("notebooks", []) if isinstance(data, dict) else (data if isinstance(data, list) else [])
+    for nb in notebooks:
+        if isinstance(nb, dict) and str(nb.get("title", "")).strip() == nb_title:
+            found_id = str(nb.get("id", "")).strip()
+            if found_id:
+                monthly_map[month_key] = found_id
+                save_config(full_cfg)
+                return found_id, nb_title
+
+    # Create the new monthly notebook
+    res = _run_nlm(["create", nb_title, "--json"])
+    notebook_id = _extract_nested_id(res["data"], ("notebook", "id", "notebook_id"))
+    if not notebook_id:
+        raise RuntimeError(f"Không lấy được notebook_id khi tạo sổ tháng {nb_title}: {res['data']}")
+    monthly_map[month_key] = notebook_id
+    save_config(full_cfg)
+    return notebook_id, nb_title
+
+
 def run_notebooklm_video(
     day_dir: Path,
     title: str,
@@ -166,9 +239,11 @@ def run_notebooklm_video(
     timeout_sec: int = 1800,
     poll_interval_sec: int = 15,
 ) -> dict[str, Any]:
-    """Create/resume a NotebookLM notebook, upload 01..03, generate Video Overview, and download 06_Video_NotebookLM.mp4."""
+    """Reuse monthly NotebookLM notebook (or create per-video), upload isolated source(s), generate Video Overview, and download 06_Video_NotebookLM.mp4."""
     cfg = load_config().get("notebooklm", {})
     fmt = (video_format or cfg.get("preferred_format", "Short")).lower()
+    scope = str(cfg.get("notebook_scope", "monthly")).lower()
+    merge_sources = bool(cfg.get("merge_sources_into_one", True))
     lang = "vi"
 
     work_dir = day_dir / "_work"
@@ -179,35 +254,43 @@ def run_notebooklm_video(
     auth = check_notebooklm_auth(test_network=True)
     if not auth["authenticated"]:
         raise RuntimeError(
-            "Chưa xác thực phiên NotebookLM (thiếu hoặc hết hạn NOTEBOOKLM_AUTH_JSON / storage_state.json). "
+            "Chưa xác thực phiên NotebookLM (thiếu hoặc hết hạn NOTEBOOKLM_MASTER_TOKEN_JSON / storage_state.json). "
             f"Chi tiết: {auth.get('error') or auth.get('details')}"
         )
 
-    # 1. Create notebook if not yet created for this day/run
+    # 1. Resolve notebook_id (monthly shared notebook by default, or per-video)
     notebook_id = state.get("notebook_id", "")
     if not notebook_id:
-        nb_name = f"{date_str} - {title}"[:120]
-        res = _run_nlm(["create", nb_name, "--json"])
-        notebook_id = _extract_nested_id(res["data"], ("notebook", "id", "notebook_id"))
-        if not notebook_id:
-            raise RuntimeError(f"Không lấy được notebook_id từ kết quả create: {res['data']}")
+        if scope == "monthly":
+            notebook_id, nb_name = get_or_create_monthly_notebook(date_str)
+        else:
+            nb_name = f"{date_str} - {title}"[:120]
+            res = _run_nlm(["create", nb_name, "--json"])
+            notebook_id = _extract_nested_id(res["data"], ("notebook", "id", "notebook_id"))
+            if not notebook_id:
+                raise RuntimeError(f"Không lấy được notebook_id từ kết quả create: {res['data']}")
         state.update(
             {
                 "notebook_id": notebook_id,
                 "notebook_title": nb_name,
+                "notebook_scope": scope,
                 "format": fmt,
                 "source_ids": {},
-                "status": "notebook_created",
+                "status": "notebook_ready",
             }
         )
         _save_state(state_path, state)
 
-    # 2. Upload 01, 02, 03 sources if not already uploaded and wait until processed
-    source_files = [
-        day_dir / "01_Noi_dung_chuyen_sau.txt",
-        day_dir / "02_Kich_ban_video.txt",
-        day_dir / "03_Storyboard.txt",
-    ]
+    # 2. Upload source(s) — default: 1 merged date-prefixed source per video (~30/month < 50 limit)
+    if merge_sources:
+        source_files = [build_merged_source_file(day_dir, date_str, title)]
+    else:
+        source_files = [
+            day_dir / "01_Noi_dung_chuyen_sau.txt",
+            day_dir / "02_Kich_ban_video.txt",
+            day_dir / "03_Storyboard.txt",
+        ]
+
     source_ids_map: dict[str, str] = state.setdefault("source_ids", {})
     for sf in source_files:
         if not sf.exists():
