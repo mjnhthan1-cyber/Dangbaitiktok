@@ -10,7 +10,10 @@
     "niche": "Mẹo vặt iPhone, Android, điện thoại di động & công nghệ hằng ngày",
     "persona": "Creator công nghệ cá nhân Bấm Bừa Mà Hay — gần gũi, dí dỏm tinh tế, ngắn gọn, tự nhiên như bạn bè mách mẹo thật (không giọng bán hàng/cửa hàng)",
     "language": "vi",
-    "target_duration_sec": [35, 55],
+    "target_duration_sec": [
+      35,
+      55
+    ],
     "max_videos_per_day": 1
   },
   "brand_style": {
@@ -58,12 +61,35 @@
   "subtitles": {
     "engine": "faster-whisper",
     "whisper_model": "small",
-    "words_per_chunk": [2, 4],
+    "words_per_chunk": [
+      2,
+      4
+    ],
     "position_y_ratio": 0.095,
-    "box_bg_rgba": [11, 13, 18, 240],
-    "box_border_rgba": [225, 29, 46, 235],
-    "text_color_rgba": [255, 255, 255, 255],
-    "highlight_color_rgba": [255, 77, 87, 255],
+    "box_bg_rgba": [
+      11,
+      13,
+      18,
+      240
+    ],
+    "box_border_rgba": [
+      225,
+      29,
+      46,
+      235
+    ],
+    "text_color_rgba": [
+      255,
+      255,
+      255,
+      255
+    ],
+    "highlight_color_rgba": [
+      255,
+      77,
+      87,
+      255
+    ],
     "font_size": 50,
     "padding_x": 34,
     "padding_y": 18,
@@ -72,7 +98,9 @@
   "notebooklm": {
     "notebook_scope": "monthly",
     "merge_sources_into_one": true,
-    "monthly_notebooks": {},
+    "monthly_notebooks": {
+      "2027-01": "de00bdd1-c000-4169-bf58-db9d3379f2bb"
+    },
     "preferred_format": "Short",
     "fallback_format": "Explainer",
     "language": "Tiếng Việt",

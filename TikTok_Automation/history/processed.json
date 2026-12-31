@@ -25,6 +25,19 @@
       "tiktok_url": "",
       "created_at": "2026-12-31T11:19:59.145287+07:00",
       "updated_at": "2026-12-31T11:22:15.840865+07:00"
+    },
+    {
+      "source": "https://www.tiktok.com/@iphone_da_nang_tao_247/video/7611387224436837653",
+      "source_key": "tiktok:7611387224436837653",
+      "title": "Cách kiểm tra màn hình iPhone zin hay lô trong 10 giây",
+      "date": "2027-01-01",
+      "mode": "mode_a_notebooklm_monthly",
+      "status": "ready_for_manual_upload",
+      "output_dir": "TikTok_Automation/output/2027-01-01",
+      "drive_video_url": "https://drive.google.com/file/d/1VvjlwXqO6z3kWU2W-QtBiRj--_k0Z5Q8/view",
+      "tiktok_url": "",
+      "created_at": "2026-12-31T13:42:50.443633+07:00",
+      "updated_at": "2026-12-31T13:42:50.443633+07:00"
     }
   ]
 }

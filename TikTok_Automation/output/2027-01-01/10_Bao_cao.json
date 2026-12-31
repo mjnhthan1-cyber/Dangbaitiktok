@@ -1,0 +1,71 @@
+{
+  "date": "2027-01-01",
+  "mode": "mode_a_notebooklm_monthly",
+  "title": "Cách kiểm tra màn hình iPhone zin hay lô trong 10 giây",
+  "source": "https://www.tiktok.com/@iphone_da_nang_tao_247/video/7611387224436837653",
+  "notebooklm": {
+    "notebook_id": "de00bdd1-c000-4169-bf58-db9d3379f2bb",
+    "notebook_title": "Bấm Bừa Mà Hay - 2027-01",
+    "notebook_scope": "monthly",
+    "format": "short",
+    "source_ids": {
+      "2027-01-01_Cach_kiem_tra_man_hinh_iPhone_zin_hay_lo_trong_1.txt": "1a356c7b-4a87-4f1b-a2e0-040f597205fd"
+    },
+    "status": "downloaded",
+    "updated_at": "2026-12-31T13:41:02.992551+07:00",
+    "task_id": "82b411bc-a053-4c43-98cd-7408c9c56eea",
+    "downloaded_path": "TikTok_Automation/output/2027-01-01/06_Video_NotebookLM.mp4"
+  },
+  "postprod": {
+    "output_video": "TikTok_Automation/output/2027-01-01/07_Video_TikTok.mp4",
+    "probe": {
+      "path": "TikTok_Automation/output/2027-01-01/07_Video_TikTok.mp4",
+      "duration": 36.34,
+      "size_bytes": 4516480,
+      "width": 1080,
+      "height": 1920,
+      "aspect_ratio": 0.5625,
+      "video_codec": "h264",
+      "audio_codec": "aac",
+      "has_audio": true
+    },
+    "outro_trim": {
+      "outro_trimmed": true,
+      "original_duration": 39.47,
+      "new_duration": 36.32,
+      "trimmed_seconds": 3.15,
+      "output_path": "TikTok_Automation/output/2027-01-01/_work/nlm_postprod/trimmed_no_outro.mp4"
+    },
+    "subtitle_chunks": 0,
+    "quality_checks": {
+      "resolution_1080x1920": true,
+      "codec_h264": true,
+      "audio_aac": true,
+      "duration_under_60s": true,
+      "subtitles_burned": true
+    },
+    "passed": true
+  },
+  "google_drive": {
+    "folder_id": "1__OLAmsSrENF3zwgak26aoc3MZePQylt",
+    "folder_url": "https://drive.google.com/drive/folders/1__OLAmsSrENF3zwgak26aoc3MZePQylt",
+    "files": {
+      "07_Video_TikTok.mp4": {
+        "name": "07_Video_TikTok.mp4",
+        "file_id": "1VvjlwXqO6z3kWU2W-QtBiRj--_k0Z5Q8",
+        "url": "https://drive.google.com/file/d/1VvjlwXqO6z3kWU2W-QtBiRj--_k0Z5Q8/view"
+      },
+      "thumbnail.jpg": {
+        "name": "thumbnail.jpg",
+        "file_id": "1Hy0yy5ElY8V_VR8OfdZJOc0ebEh4OHyC",
+        "url": "https://drive.google.com/file/d/1Hy0yy5ElY8V_VR8OfdZJOc0ebEh4OHyC/view"
+      },
+      "08_Caption.txt": {
+        "name": "08_Caption.txt",
+        "file_id": "191isnEV6SC5-Pe1QCmDQAa0-uQNTlnly",
+        "url": "https://drive.google.com/file/d/191isnEV6SC5-Pe1QCmDQAa0-uQNTlnly/view"
+      }
+    }
+  },
+  "status": "ready_for_manual_upload"
+}

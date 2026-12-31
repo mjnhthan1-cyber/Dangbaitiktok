@@ -1,0 +1,14 @@
+# CÁCH KIỂM TRA MÀN HÌNH iPHONE ZIN HAY MÀN LÔ (LINH KIỆN) BẰNG MẸO GÕ MẶT KÍNH
+
+## 1. Bảo toàn 100% cốt lõi từ video mẫu
+- Nguồn tham khảo: https://www.tiktok.com/@iphone_da_nang_tao_247/video/7611387224436837653
+- Hệ điều hành & sản phẩm bảo toàn 100%: iPhone (iOS).
+- Thao tác kiểm tra cốt lõi bảo toàn 100%: Gõ nhẹ đầu ngón tay trực tiếp lên mặt kính màn hình iPhone để phân biệt âm thanh giữa màn hình zin nguyên bản và màn hình linh kiện đã thay thế.
+
+## 2. Phân biệt chi tiết khi gõ nhẹ vào màn hình iPhone
+- **Màn hình zin (nguyên bản Apple):** Khi gõ nhẹ ngón tay vào mặt kính, âm thanh phát ra kêu **"cộp cộp"** đanh, thanh, vang và dứt khoát hơn. Nguyên nhân là kính màn hình zin và khung máy được ép theo tiêu chuẩn nhà máy với độ mỏng, độ cứng kính và độ kín âm học đồng nhất.
+- **Màn hình linh kiện / màn lô đã thay:** Khi gõ nhẹ lên mặt kính, tiếng kêu nghe **đầm, trầm và đục hơn**, không có tiếng "cộp cộp" vang thanh như màn zin (do cấu tạo tấm nền linh kiện, lớp kính ngoài và lớp keo ép thay thế dày hơn hoặc khác vật liệu).
+
+## 3. Lưu ý kiểm chứng bổ sung để chắc chắn hơn (trên iPhone)
+- Mẹo gõ mặt kính cực kỳ tiện khi cầm hai chiếc iPhone cạnh nhau hoặc test nhanh trong 10 giây.
+- Để chắc ăn tuyệt đối khi mua máy cũ, nên kết hợp kiểm tra thêm trong **Cài đặt → Cài đặt chung → Giới thiệu** để xem mục *Lịch sử linh kiện và dịch vụ* (có từ iOS 15.2 trở lên) xem có cảnh báo *Linh kiện không xác định* cho Màn hình hay không.

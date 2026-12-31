@@ -1,0 +1,62 @@
+STORYBOARD VIDEO: Cách kiểm tra màn hình iPhone zin hay lô trong 10 giây
+NỀN TẢNG THIẾT BỊ: IOS
+============================================================
+
+Cảnh 01 | HOOK 3 GIÂY MỚI | Loại: quick_settings
+  - Lời thoại: Đừng vội tin lời người bán là iPhone zin keng! Gõ nhẹ đúng hai cái lên màn hình là lộ ngay màn zin hay màn lô!
+  - Hình ảnh: Cận cảnh 2 chiếc iPhone đặt cạnh nhau trên nền đen studio tông Đỏ-Trắng-Đen với nhãn MÀN ZIN vs MÀN LÔ.
+
+Cảnh 02 | TEST MÀN ZIN | Loại: radar_map
+  - Lời thoại: Đầu tiên, bạn gõ nhẹ đầu ngón tay lên mặt kính. Nếu là màn hình zin nguyên bản, tiếng kêu sẽ 'cộp cộp' rất đanh, thanh và chắc tay.
+  - Hình ảnh: Sóng âm thanh sắc gọn, biên độ thanh trên chiếc iPhone bên phải gắn thẻ xanh MÀN ZIN.
+
+Cảnh 03 | TEST MÀN LINH KIỆN | Loại: radar_map
+  - Lời thoại: Ngược lại, nếu là màn linh kiện đã qua thay thế, khi gõ vào tiếng sẽ nghe đầm, trầm và đục hơn hẳn, không còn tiếng cộp cộp thanh như màn zin nữa.
+  - Hình ảnh: Sóng âm trầm đục trên chiếc iPhone bên trái gắn thẻ đỏ MÀN LINH KIỆN, so sánh trực tiếp 2 dạng sóng âm.
+
+Cảnh 04 | KIỂM CHỨNG BỔ SUNG TRÊN iOS | Loại: settings_list
+  - Lời thoại: Mẹo gõ này test cực nhanh trong 10 giây. Còn muốn chắc ăn tuyệt đối, nhớ vào Cài đặt chung, chọn Giới thiệu để kiểm tra thêm Lịch sử linh kiện và dịch vụ nha!
+  - Hình ảnh: Màn hình Cài đặt > Cài đặt chung > Giới thiệu trên iPhone hiển thị mục Lịch sử linh kiện và dịch vụ.
+
+Cảnh 05 | KẾT + CTA KÊNH BẤM BỪA MÀ HAY | Loại: summary_cta
+  - Lời thoại: Cầm iPhone lên gõ thử ngay xem máy bạn kêu thế nào rồi bình luận bên dưới nhé. Theo dõi Bấm Bừa Mà Hay để mai bấm tiếp nhé!
+  - Hình ảnh: Thẻ kết tông Đỏ-Trắng-Đen tổng kết Màn Zin (Cộp cộp thanh) vs Màn Lô (Đầm đục) + nút Theo dõi Bấm Bừa Mà Hay.
+
+--- STORYBOARD_JSON ---
+[
+  {
+    "id": "s01_hook",
+    "beat": "HOOK 3 GIÂY MỚI",
+    "type": "quick_settings",
+    "narration": "Đừng vội tin lời người bán là iPhone zin keng! Gõ nhẹ đúng hai cái lên màn hình là lộ ngay màn zin hay màn lô!",
+    "visual_note": "Cận cảnh 2 chiếc iPhone đặt cạnh nhau trên nền đen studio tông Đỏ-Trắng-Đen với nhãn MÀN ZIN vs MÀN LÔ."
+  },
+  {
+    "id": "s02_tap_zin",
+    "beat": "TEST MÀN ZIN",
+    "type": "radar_map",
+    "narration": "Đầu tiên, bạn gõ nhẹ đầu ngón tay lên mặt kính. Nếu là màn hình zin nguyên bản, tiếng kêu sẽ 'cộp cộp' rất đanh, thanh và chắc tay.",
+    "visual_note": "Sóng âm thanh sắc gọn, biên độ thanh trên chiếc iPhone bên phải gắn thẻ xanh MÀN ZIN."
+  },
+  {
+    "id": "s03_tap_lo",
+    "beat": "TEST MÀN LINH KIỆN",
+    "type": "radar_map",
+    "narration": "Ngược lại, nếu là màn linh kiện đã qua thay thế, khi gõ vào tiếng sẽ nghe đầm, trầm và đục hơn hẳn, không còn tiếng cộp cộp thanh như màn zin nữa.",
+    "visual_note": "Sóng âm trầm đục trên chiếc iPhone bên trái gắn thẻ đỏ MÀN LINH KIỆN, so sánh trực tiếp 2 dạng sóng âm."
+  },
+  {
+    "id": "s04_extra_check",
+    "beat": "KIỂM CHỨNG BỔ SUNG TRÊN iOS",
+    "type": "settings_list",
+    "narration": "Mẹo gõ này test cực nhanh trong 10 giây. Còn muốn chắc ăn tuyệt đối, nhớ vào Cài đặt chung, chọn Giới thiệu để kiểm tra thêm Lịch sử linh kiện và dịch vụ nha!",
+    "visual_note": "Màn hình Cài đặt > Cài đặt chung > Giới thiệu trên iPhone hiển thị mục Lịch sử linh kiện và dịch vụ."
+  },
+  {
+    "id": "s05_cta",
+    "beat": "KẾT + CTA KÊNH BẤM BỪA MÀ HAY",
+    "type": "summary_cta",
+    "narration": "Cầm iPhone lên gõ thử ngay xem máy bạn kêu thế nào rồi bình luận bên dưới nhé. Theo dõi Bấm Bừa Mà Hay để mai bấm tiếp nhé!",
+    "visual_note": "Thẻ kết tông Đỏ-Trắng-Đen tổng kết Màn Zin (Cộp cộp thanh) vs Màn Lô (Đầm đục) + nút Theo dõi Bấm Bừa Mà Hay."
+  }
+]
