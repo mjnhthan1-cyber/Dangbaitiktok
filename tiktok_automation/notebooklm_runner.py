@@ -25,13 +25,40 @@ def _extract_nested_id(payload: Any, keys: tuple[str, ...]) -> str:
     return ""
 
 
+def _prepare_nlm_env() -> tuple[dict[str, str], bool]:
+    """Bootstrap durable master_token.json from NOTEBOOKLM_MASTER_TOKEN_JSON if present.
+
+    When NOTEBOOKLM_MASTER_TOKEN_JSON is set, we materialize it with 0600 permissions under
+    the default profile and drop inline NOTEBOOKLM_AUTH_JSON in the child env so notebooklm
+    uses file-backed cookie storage with automatic master-token refresh.
+    """
+    env = dict(os.environ)
+    master_raw = env.get("NOTEBOOKLM_MASTER_TOKEN_JSON", "").strip()
+    if master_raw:
+        base = Path(env.get("NOTEBOOKLM_HOME") or (Path.home() / ".notebooklm"))
+        profile = env.get("NOTEBOOKLM_PROFILE") or "default"
+        token_path = base / "profiles" / profile / "master_token.json"
+        token_path.parent.mkdir(parents=True, exist_ok=True)
+        # Only write if missing or changed
+        if not token_path.exists() or token_path.read_text(encoding="utf-8").strip() != master_raw:
+            token_path.write_text(master_raw + "\n", encoding="utf-8")
+            os.chmod(token_path, 0o600)
+        # Drop both env vars from child process so file-backed profile + auto-refresh take precedence
+        env.pop("NOTEBOOKLM_MASTER_TOKEN_JSON", None)
+        env.pop("NOTEBOOKLM_AUTH_JSON", None)
+        return env, True
+    return env, False
+
+
 def _run_nlm(args: list[str], check: bool = True) -> dict[str, Any]:
     """Invoke `notebooklm` CLI with JSON output without ever echoing credentials."""
+    env, _ = _prepare_nlm_env()
     cmd = ["notebooklm", *args]
     res = subprocess.run(
         cmd,
         capture_output=True,
         text=True,
+        env=env,
         check=False,
     )
     stdout = res.stdout.strip()
@@ -52,17 +79,26 @@ def _run_nlm(args: list[str], check: bool = True) -> dict[str, Any]:
     }
 
 
-def check_notebooklm_auth(test_network: bool = True) -> dict[str, Any]:
-    """Check whether NOTEBOOKLM_AUTH_JSON or local storage_state.json is configured and valid."""
-    has_env = bool(os.environ.get("NOTEBOOKLM_AUTH_JSON", "").strip())
+def check_notebooklm_auth(test_network: bool = True, auto_refresh: bool = True) -> dict[str, Any]:
+    """Check whether NotebookLM auth is valid; auto-refresh from durable master_token if available."""
+    _, has_master = _prepare_nlm_env()
+    has_env = bool(os.environ.get("NOTEBOOKLM_AUTH_JSON", "").strip()) or has_master
     args = ["auth", "check", "--json"]
     if test_network:
         args.extend(["--test", "--passive"])
     res = _run_nlm(args, check=False)
     ok = res["returncode"] == 0
+
+    if not ok and auto_refresh and has_master and test_network:
+        # Automatically mint fresh web cookies from the durable master_token.json
+        _run_nlm(["auth", "refresh", "--verify", "--json"], check=False)
+        res = _run_nlm(args, check=False)
+        ok = res["returncode"] == 0
+
     return {
         "authenticated": ok,
         "has_env_secret": has_env,
+        "has_master_token": has_master,
         "details": res["data"],
         "error": "" if ok else (res["stderr"] or "Not authenticated"),
     }

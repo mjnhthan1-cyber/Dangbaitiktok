@@ -188,3 +188,18 @@ def test_config_rules_and_outro_trim(tmp_path: Path):
     res = detect_and_trim_notebooklm_outro(sample, trimmed, tmp_path / "work")
     assert res["outro_trimmed"] is True
     assert 6.5 <= probe_video(trimmed)["duration"] <= 7.8
+
+
+def test_master_token_bootstrap(tmp_path: Path, monkeypatch):
+    from tiktok_automation.notebooklm_runner import _prepare_nlm_env
+
+    monkeypatch.setenv("NOTEBOOKLM_HOME", str(tmp_path / "nlm_home"))
+    monkeypatch.setenv("NOTEBOOKLM_MASTER_TOKEN_JSON", '{"token":"dummy"}')
+    monkeypatch.setenv("NOTEBOOKLM_AUTH_JSON", '{"cookies":[]}')
+    env, has_master = _prepare_nlm_env()
+    assert has_master is True
+    assert "NOTEBOOKLM_AUTH_JSON" not in env
+    assert "NOTEBOOKLM_MASTER_TOKEN_JSON" not in env
+    token_file = tmp_path / "nlm_home" / "profiles" / "default" / "master_token.json"
+    assert token_file.exists()
+    assert (token_file.stat().st_mode & 0o777) == 0o600
