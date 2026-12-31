@@ -1,0 +1,62 @@
+STORYBOARD VIDEO: 3 bước test iPhone cũ trước khi mua để tránh mất tiền oan
+NỀN TẢNG THIẾT BỊ: IOS
+============================================================
+
+Cảnh 01 | HOOK 3 GIÂY MỚI | Loại: quick_settings
+  - Lời thoại: Đi mua iPhone cũ mà quên kiểm tra đúng ba chỗ này là cực dễ mất tiền oan vì máy Lock, lỗi nguồn hay iCloud ẩn!
+  - Hình ảnh: Màn hình iPhone trên nền đen studio tông Đỏ-Trắng-Đen với 3 thẻ cảnh báo: Máy Lock, Lỗi Panic-Full, iCloud ẩn.
+
+Cảnh 02 | BƯỚC 1 - KIỂM TRA KHÓA MẠNG | Loại: settings_list
+  - Lời thoại: Bước một, vào Cài đặt chung, chọn Giới thiệu rồi kéo xuống mục Khóa mạng. Hiện Không giới hạn SIM là máy Quốc tế, còn hiện SIM bị khóa là máy Lock.
+  - Hình ảnh: Giao diện Giới thiệu trên iPhone, highlight đỏ mục Khóa mạng: Không giới hạn SIM vs SIM bị khóa.
+
+Cảnh 03 | BƯỚC 2 - SOI PANIC FULL & RESET COUNTER | Loại: settings_list
+  - Lời thoại: Bước hai, vào Quyền riêng tư và Bảo mật, chọn Phân tích và Cải tiến, mở Dữ liệu phân tích. Nếu không thấy hai dòng panic-full và ResetCounter thì phần cứng đang ổn.
+  - Hình ảnh: Giao diện Dữ liệu phân tích trên iOS có thanh tìm kiếm kiểm tra log panic-full và ResetCounter.
+
+Cảnh 04 | BƯỚC 3 - RESET DÒNG 2 CHECK ICLOUD ẨN | Loại: settings_list
+  - Lời thoại: Bước ba quan trọng nhất: vào Chuyển hoặc đặt lại iPhone, bấm Xóa tất cả nội dung và cài đặt. Khi máy kích hoạt lên mà không dính iCloud ẩn hay khóa SIM thì mới yên tâm chốt, còn dính là đổi máy khác ngay!
+  - Hình ảnh: Giao diện Chuyển hoặc đặt lại iPhone > Xóa tất cả nội dung và cài đặt và màn hình kích hoạt sạch không iCloud ẩn.
+
+Cảnh 05 | KẾT + CTA KÊNH BẤM BỪA MÀ HAY | Loại: summary_cta
+  - Lời thoại: Lưu ngay lại để lúc đi mua iPhone cũ mở ra test theo nhé. Theo dõi Bấm Bừa Mà Hay để mai bấm tiếp nhé!
+  - Hình ảnh: Thẻ tổng kết 3 dấu tích đỏ trên nền đen + nút Theo dõi Bấm Bừa Mà Hay.
+
+--- STORYBOARD_JSON ---
+[
+  {
+    "id": "s01_hook",
+    "beat": "HOOK 3 GIÂY MỚI",
+    "type": "quick_settings",
+    "narration": "Đi mua iPhone cũ mà quên kiểm tra đúng ba chỗ này là cực dễ mất tiền oan vì máy Lock, lỗi nguồn hay iCloud ẩn!",
+    "visual_note": "Màn hình iPhone trên nền đen studio tông Đỏ-Trắng-Đen với 3 thẻ cảnh báo: Máy Lock, Lỗi Panic-Full, iCloud ẩn."
+  },
+  {
+    "id": "s02_step1_simlock",
+    "beat": "BƯỚC 1 - KIỂM TRA KHÓA MẠNG",
+    "type": "settings_list",
+    "narration": "Bước một, vào Cài đặt chung, chọn Giới thiệu rồi kéo xuống mục Khóa mạng. Hiện Không giới hạn SIM là máy Quốc tế, còn hiện SIM bị khóa là máy Lock.",
+    "visual_note": "Giao diện Giới thiệu trên iPhone, highlight đỏ mục Khóa mạng: Không giới hạn SIM vs SIM bị khóa."
+  },
+  {
+    "id": "s03_step2_analytics",
+    "beat": "BƯỚC 2 - SOI PANIC FULL & RESET COUNTER",
+    "type": "settings_list",
+    "narration": "Bước hai, vào Quyền riêng tư và Bảo mật, chọn Phân tích và Cải tiến, mở Dữ liệu phân tích. Nếu không thấy hai dòng panic-full và ResetCounter thì phần cứng đang ổn.",
+    "visual_note": "Giao diện Dữ liệu phân tích trên iOS có thanh tìm kiếm kiểm tra log panic-full và ResetCounter."
+  },
+  {
+    "id": "s04_step3_reset",
+    "beat": "BƯỚC 3 - RESET DÒNG 2 CHECK ICLOUD ẨN",
+    "type": "settings_list",
+    "narration": "Bước ba quan trọng nhất: vào Chuyển hoặc đặt lại iPhone, bấm Xóa tất cả nội dung và cài đặt. Khi máy kích hoạt lên mà không dính iCloud ẩn hay khóa SIM thì mới yên tâm chốt, còn dính là đổi máy khác ngay!",
+    "visual_note": "Giao diện Chuyển hoặc đặt lại iPhone > Xóa tất cả nội dung và cài đặt và màn hình kích hoạt sạch không iCloud ẩn."
+  },
+  {
+    "id": "s05_cta",
+    "beat": "KẾT + CTA KÊNH BẤM BỪA MÀ HAY",
+    "type": "summary_cta",
+    "narration": "Lưu ngay lại để lúc đi mua iPhone cũ mở ra test theo nhé. Theo dõi Bấm Bừa Mà Hay để mai bấm tiếp nhé!",
+    "visual_note": "Thẻ tổng kết 3 dấu tích đỏ trên nền đen + nút Theo dõi Bấm Bừa Mà Hay."
+  }
+]

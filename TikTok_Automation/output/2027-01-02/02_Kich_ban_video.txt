@@ -1,0 +1,18 @@
+TIÊU ĐỀ: 3 bước test iPhone cũ trước khi mua để tránh mất tiền oan
+THỜI LƯỢNG MỤC TIÊU: 42–52 giây
+GIỌNG ĐỌC: Nữ tiếng Việt (nhanh gọn, tự nhiên)
+
+[01 - HOOK 3 GIÂY MỚI]
+Đi mua iPhone cũ mà quên kiểm tra đúng ba chỗ này là cực dễ mất tiền oan vì máy Lock, lỗi nguồn hay iCloud ẩn!
+
+[02 - BƯỚC 1 - KIỂM TRA KHÓA MẠNG]
+Bước một, vào Cài đặt chung, chọn Giới thiệu rồi kéo xuống mục Khóa mạng. Hiện Không giới hạn SIM là máy Quốc tế, còn hiện SIM bị khóa là máy Lock.
+
+[03 - BƯỚC 2 - SOI PANIC FULL & RESET COUNTER]
+Bước hai, vào Quyền riêng tư và Bảo mật, chọn Phân tích và Cải tiến, mở Dữ liệu phân tích. Nếu không thấy hai dòng panic-full và ResetCounter thì phần cứng đang ổn.
+
+[04 - BƯỚC 3 - RESET DÒNG 2 CHECK ICLOUD ẨN]
+Bước ba quan trọng nhất: vào Chuyển hoặc đặt lại iPhone, bấm Xóa tất cả nội dung và cài đặt. Khi máy kích hoạt lên mà không dính iCloud ẩn hay khóa SIM thì mới yên tâm chốt, còn dính là đổi máy khác ngay!
+
+[05 - KẾT + CTA KÊNH BẤM BỪA MÀ HAY]
+Lưu ngay lại để lúc đi mua iPhone cũ mở ra test theo nhé. Theo dõi Bấm Bừa Mà Hay để mai bấm tiếp nhé!

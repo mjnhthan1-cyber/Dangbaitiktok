@@ -1,0 +1,22 @@
+# 3 BƯỚC KIỂM TRA iPHONE CŨ TRƯỚC KHI XUỐNG TIỀN ĐỂ TRÁNH MẤT TIỀN OAN
+
+## 1. Bảo toàn 100% cốt lõi từ video mẫu
+- Nguồn tham khảo: https://www.tiktok.com/@zaidepbaniphone/video/7624465161360821524
+- Hệ điều hành & sản phẩm bảo toàn 100%: iPhone (iOS).
+- 3 bước kiểm tra cốt lõi bảo toàn 100%:
+  1. Kiểm tra mục **Khóa mạng** (Quốc tế vs Lock).
+  2. Kiểm tra **Dữ liệu phân tích** tìm `panic-full` và `ResetCounter` (lỗi sập nguồn / phần cứng).
+  3. Thực hiện **Xóa tất cả nội dung và cài đặt** (Reset dòng 2) và kích hoạt lại để phát hiện iCloud ẩn hoặc máy Lock giả Quốc tế.
+
+## 2. Đường dẫn chuẩn tiếng Việt trên iOS & ý nghĩa từng bước
+- **Bước 1 — Kiểm tra máy Quốc tế hay Lock:**
+  - Vào `Cài đặt → Cài đặt chung → Giới thiệu` → kéo xuống mục **`Khóa mạng`**.
+  - Nếu hiện **`Không giới hạn SIM`**: máy Quốc tế.
+  - Nếu hiện **`SIM bị khóa`**: máy Lock (bị khóa nhà mạng).
+- **Bước 2 — Kiểm tra lịch sử lỗi phần cứng ẩn (`panic-full` & `ResetCounter`):**
+  - Vào `Cài đặt → Quyền riêng tư & Bảo mật → Phân tích & Cải tiến → Dữ liệu phân tích`.
+  - Gõ tìm hoặc lướt kiểm tra xem có file log bắt đầu bằng **`panic-full`** hoặc **`ResetCounter`** hay không.
+  - Không xuất hiện 2 dòng log lỗi này → phần cứng hoạt động ổn định, không có dấu hiệu tự sập nguồn/khởi động lại bất thường.
+- **Bước 3 — Xóa tất cả nội dung và cài đặt (Reset dòng 2) tại chỗ:**
+  - Vào `Cài đặt → Cài đặt chung → Chuyển hoặc đặt lại iPhone → Xóa tất cả nội dung và cài đặt`.
+  - Sau khi máy reset và kích hoạt (active) lại màn hình chính mà **không yêu cầu đăng nhập iCloud ẩn** và **không hiện khóa SIM**, máy sạch và an toàn để mua. Nếu dính iCloud ẩn hoặc báo khóa SIM, yêu cầu đổi máy khác ngay lập tức.
