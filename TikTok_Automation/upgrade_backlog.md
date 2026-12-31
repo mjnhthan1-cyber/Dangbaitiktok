@@ -1,15 +1,14 @@
-# DANH SÁCH NÂNG CẤP ĐÃ CHỐT (CHỜ TRIỂN KHAI)
+# DANH SÁCH NÂNG CẤP DỰ ÁN `@bambuamahay`
 
-> Ghi nhận theo yêu cầu của chủ kênh `Bấm Bừa Mà Hay` (`@bambuamahay`) ngày `2026-12-31`.
-> Trạng thái: **Đã lưu ý tưởng — Chưa code triển khai** (chờ chốt thêm các nâng cấp khác rồi triển khai đồng bộ).
+## Đã hoàn thành triển khai (Sẵn sàng từ video `2027-01-03`)
+- [x] **Tính năng A — Skill `viral-video-decomposer`**: Bóc tách cấu trúc Hook 3s, nhịp cắt cảnh, điểm cao trào và câu kéo bình luận từ video mẫu trước khi viết kịch bản.
+- [x] **Tính năng B — `Pre-Render Validator` (`validator.py` + `validate-spec`)**: Kiểm tra tên thương hiệu cá nhân, câu CTA cố định, hệ điều hành và giới hạn `actions` trước khi render.
+- [x] **Tính năng C — Phụ đề Karaoke Highlight từng từ đang đọc (`postprod.py`)**: Bật khung đỏ `#E11D2E` chữ trắng theo đúng từng từ giọng NotebookLM đang phát âm.
+- [x] **Tính năng D — Watermark thương hiệu mờ `@bambuamahay` (`phone_simulator.py`)**: Đặt tại góc trên phải (vùng an toàn TikTok).
+- [x] **Hạng mục #1 — Lớp âm thanh UI SFX (`tap`, `toggle`, `whoosh`) + Chuẩn hóa âm lượng `-14 LUFS`** (`tts_sfx.py` + `hybrid_composer.py`).
+- [x] **Hạng mục #2 — Cảnh mở đầu 3s Hook chuyển động Zoom (`hook_visual`)** (`phone_simulator.py`).
+- [x] **Mở rộng Component Library — Cảnh so sánh trực quan (`split_compare`)** (`phone_simulator.py`).
+- [x] **Hạng mục #4 — Nạp dồn nhiều link vào hàng đợi (`queue add-batch`)** (`cli.py`).
 
-## Các hạng mục đã chọn áp dụng
-
-1. **Hạng mục #1 — Lớp âm thanh thao tác UI (`UI SFX` khớp từng hành động `at`):**
-   - Trộn thêm SFX tinh tế (`-18dB` đến `-14dB`, không lấn giọng đọc NotebookLM): tiếng chạm (`tap`), tiếng gạt công tắc iOS/Android (`toggle click`), tiếng trượt trang (`whoosh`) đúng tại từng mốc `at` của `actions` trong bản Hybrid V4.
-
-2. **Hạng mục #2 — Nâng cấp 3 giây Hook mở đầu bằng ảnh 3D/Studio có chuyển động Zoom:**
-   - Thay màn hình khóa tĩnh ở Cảnh 01 (Hook 3–5 giây đầu) bằng ảnh công nghệ Đỏ–Trắng–Đen cực bắt mắt (do AI Visual Agent tạo hoặc tận dụng layout `thumbnail.jpg`) chạy hiệu ứng zoom-in mượt + chữ tiêu đề cảnh báo nổi bật, sau đó trượt mượt vào màn hình Cài đặt điện thoại thật.
-
-3. **Hạng mục #4 — Quy trình gửi dồn link vào Hàng đợi (`queue`) & lịch tự động (`/schedule`):**
-   - Hỗ trợ gửi dồn nhiều link TikTok mẫu một lúc vào hàng đợi, tự động sản xuất tối đa 1 video/ngày (đủ MP4 + Thumbnail + Caption trên Google Drive), sẵn sàng kết hợp `/schedule` khi chủ kênh muốn chạy tự động theo khung giờ cố định.
+## Hạng mục dài hạn (Triển khai sau khi đăng 10–15 video thật lên TikTok)
+- [ ] **Analytics Feedback Loop**: Ghi nhận lượt xem, tỷ lệ xem hết và bình luận thực tế từ TikTok để AI tự ưu tiên kiểu Hook kéo view tốt nhất cho kênh `@bambuamahay`.

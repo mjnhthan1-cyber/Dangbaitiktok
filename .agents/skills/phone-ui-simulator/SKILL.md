@@ -25,6 +25,8 @@ Default production engine for **all phone & mobile app tutorial videos** because
    - `{"at": <sec>, "type": "scroll_to", "offset": <px>}` — Smoothly scrolls the list down when narration says *"kéo xuống..."*.
    - `{"at": <sec>, "type": "spotlight", "row": <idx>}` — Gently dims non-target rows and elevates/focuses the key target row.
    - `"transition": "push" | "pop" | "fade"` — Authentic horizontal iOS/Android slide-in/slide-back page transition.
-3. `power_twist` — PIN lock pad + pulsing red side-button rings
-4. `radar_map` — Dark studio map grid with expanding red radar waves & location pin
-5. `summary_cta` — Dark Red–White–Black recap checklist + branded channel CTA pill + avatar
+3. `hook_visual` — 3–5s animated Ken Burns zoom-in 3D/Studio image hook (`image_path` + Red–White–Black alert headline card)
+4. `split_compare` — 2-card visual comparison (`bad_title`/`bad_points` red `✗` vs `good_title`/`good_points` green `✓`)
+5. `power_twist` — PIN lock pad + pulsing red side-button rings
+6. `radar_map` — Dark studio map grid with expanding red radar waves & location pin
+7. `summary_cta` — Dark Red–White–Black recap checklist + branded channel CTA pill + avatar

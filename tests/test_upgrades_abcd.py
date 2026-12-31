@@ -85,3 +85,29 @@ def test_karaoke_word_highlight_pills(tmp_path: Path) -> None:
 def test_safe_zone_brand_watermark_present_in_simulator() -> None:
     assert "brand-watermark" in HTML_TEMPLATE
     assert "watermark_handle" in HTML_TEMPLATE
+
+
+def test_sfx_whoosh_and_action_event_collector(tmp_path: Path) -> None:
+    from tiktok_automation.hybrid_composer import _collect_action_sfx_events
+    from tiktok_automation.tts_sfx import generate_sfx
+
+    w = tmp_path / "whoosh.wav"
+    generate_sfx("whoosh", w)
+    assert w.exists() and w.stat().st_size > 1000
+
+    scenes = [
+        {"id": "s1", "transition": "fade", "actions": [{"at": 1.0, "type": "tap", "row": 0}]},
+        {"id": "s2", "transition": "push", "actions": [{"at": 0.5, "type": "toggle", "row": 1}]},
+    ]
+    timings = [{"start": 0.0, "end": 3.0}, {"start": 3.0, "end": 6.0}]
+    ev = _collect_action_sfx_events(scenes, timings)
+    assert (1.0, "tap") in ev
+    assert (3.02, "whoosh") in ev
+    assert (3.5, "toggle") in ev
+
+
+def test_hook_visual_and_split_compare_scenes_registered() -> None:
+    assert "renderHookVisualScene" in HTML_TEMPLATE
+    assert "renderSplitCompareScene" in HTML_TEMPLATE
+    assert "hook-visual-card" in HTML_TEMPLATE
+    assert "split-compare-body" in HTML_TEMPLATE

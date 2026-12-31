@@ -1412,10 +1412,56 @@ function renderSummaryScene(scene, p) {
   `;
 }
 
+function renderHookVisualScene(scene, p) {
+  const enter = easeOutCubic(p / 0.22);
+  const zoom = lerp(1.0, 1.13, p);
+  const imgHtml = scene.image_data_uri
+    ? `<img class="hook-visual-img" src="${scene.image_data_uri}" style="transform:scale(${zoom.toFixed(4)})" />`
+    : `<div class="hook-visual-img" style="background:radial-gradient(circle at 50% 35%, rgba(225,29,46,0.45), #0b0d12 72%);transform:scale(${zoom.toFixed(4)})"></div>`;
+  return `
+    ${renderStatusBar(scene.platform || "ios", true)}
+    <div class="hook-visual-wrap">
+      ${imgHtml}
+      <div class="hook-visual-vignette"></div>
+      <div class="hook-visual-card" style="opacity:${enter.toFixed(2)};transform:translateY(${lerp(28, 0, enter).toFixed(1)}px)">
+        ${scene.kicker ? `<div class="hook-visual-kicker">${scene.kicker}</div>` : ''}
+        <div class="hook-visual-title">${scene.headline || scene.banner_title || "MẸO CÔNG NGHỆ"}</div>
+        ${scene.subline ? `<div class="hook-visual-sub">${scene.subline}</div>` : ''}
+      </div>
+    </div>
+  `;
+}
+
+function renderSplitCompareScene(scene, p) {
+  const enter1 = easeOutCubic(p / 0.28);
+  const enter2 = easeOutCubic((p - 0.18) / 0.30);
+  const badPts = (scene.bad_points || []).map(pt => `<div class="compare-point">• ${pt}</div>`).join("");
+  const goodPts = (scene.good_points || []).map(pt => `<div class="compare-point">• ${pt}</div>`).join("");
+  return `
+    ${renderStatusBar(scene.platform || "ios", true)}
+    <div class="split-compare-body">
+      <div class="compare-card bad" style="opacity:${enter1.toFixed(2)};transform:translateX(${lerp(-40, 0, enter1).toFixed(1)}px)">
+        <div class="compare-head">
+          <div class="compare-badge" style="background:#e11d2e">✗</div>
+          <div>${scene.bad_title || "TRÁNH / CŨ"}</div>
+        </div>
+        ${badPts}
+      </div>
+      <div class="compare-card good" style="opacity:${enter2.toFixed(2)};transform:translateX(${lerp(40, 0, enter2).toFixed(1)}px)">
+        <div class="compare-head">
+          <div class="compare-badge" style="background:#22c55e">✓</div>
+          <div>${scene.good_title || "CHUẨN / MỚI"}</div>
+        </div>
+        ${goodPts}
+      </div>
+    </div>
+  `;
+}
+
 window.renderScene = function(scene, progress, elapsedSec) {
   const p = Math.max(0, Math.min(1, progress));
   const mood = scene.mood || "";
-  const isDark = ["quick_settings", "power_twist", "radar_map", "summary_cta", "app_home", "tiktok_share_popup"].includes(scene.type);
+  const isDark = ["quick_settings", "power_twist", "radar_map", "summary_cta", "app_home", "tiktok_share_popup", "hook_visual", "split_compare"].includes(scene.type);
   let inner = "";
   if (scene.type === "quick_settings") inner = renderQuickSettingsScene(scene, p);
   else if (scene.type === "power_twist") inner = renderPowerTwistScene(scene, p);
@@ -1425,6 +1471,8 @@ window.renderScene = function(scene, progress, elapsedSec) {
   else if (scene.type === "tiktok_share_popup") inner = renderTikTokSharePopupScene(scene, p);
   else if (scene.type === "app_switch_compare") inner = renderAppSwitchCompareScene(scene, p);
   else if (scene.type === "ios_update_screen") inner = renderIosUpdateScene(scene, p);
+  else if (scene.type === "hook_visual") inner = renderHookVisualScene(scene, p);
+  else if (scene.type === "split_compare") inner = renderSplitCompareScene(scene, p);
   else inner = renderSettingsScene(scene, p, elapsedSec);
 
   let sidePulses = "";
@@ -1465,6 +1513,20 @@ def _is_continuous_scene(scene_type: str) -> bool:
     return scene_type in {"radar_map", "power_twist", "quick_settings"}
 
 
+def _load_image_data_uri(path_str: str) -> str:
+    import base64
+    from .config import REPO_ROOT
+
+    if not path_str:
+        return ""
+    p = (REPO_ROOT / path_str) if not Path(path_str).is_absolute() else Path(path_str)
+    if not p.exists():
+        return ""
+    b64 = base64.b64encode(p.read_bytes()).decode("ascii")
+    mime = "image/png" if p.suffix.lower() == ".png" else "image/jpeg"
+    return f"data:{mime};base64,{b64}"
+
+
 def _is_frame_in_action_motion(actions: list[dict[str, Any]], elapsed_sec: float) -> bool:
     """Return True if elapsed_sec falls inside scene entrance or any live micro-interaction window."""
     if elapsed_sec <= 0.34:
@@ -1478,18 +1540,8 @@ def _is_frame_in_action_motion(actions: list[dict[str, Any]], elapsed_sec: float
 
 
 def _load_avatar_data_uri(cfg: dict[str, Any]) -> str:
-    import base64
-    from .config import REPO_ROOT
-
     rel = cfg.get("channel", {}).get("avatar_path", "")
-    if not rel:
-        return ""
-    p = (REPO_ROOT / rel) if not Path(rel).is_absolute() else Path(rel)
-    if not p.exists():
-        return ""
-    b64 = base64.b64encode(p.read_bytes()).decode("ascii")
-    mime = "image/png" if p.suffix.lower() == ".png" else "image/jpeg"
-    return f"data:{mime};base64,{b64}"
+    return _load_image_data_uri(rel)
 
 
 def render_phone_video(
@@ -1569,6 +1621,8 @@ def render_phone_video(
             sc.setdefault("platform", platform)
             if watermark_enabled and channel_handle and "watermark_handle" not in sc:
                 sc["watermark_handle"] = channel_handle
+            if sc.get("type") == "hook_visual" and sc.get("image_path") and "image_data_uri" not in sc:
+                sc["image_data_uri"] = _load_image_data_uri(str(sc["image_path"]))
             if sc.get("type") == "summary_cta":
                 if avatar_uri and "avatar_data_uri" not in sc:
                     sc["avatar_data_uri"] = avatar_uri
@@ -1586,6 +1640,12 @@ def render_phone_video(
                     loop_bufs.append(page.screenshot(type="jpeg", quality=92))
                 for f in range(n_frames):
                     proc.stdin.write(loop_bufs[f % loop_frames])
+            elif sc.get("type") == "hook_visual":
+                # Smooth Ken Burns zoom across the full 3-5s hook
+                for f in range(n_frames):
+                    prog = f / max(1, n_frames - 1)
+                    page.evaluate("([s, p, e]) => window.renderScene(s, p, e)", [sc, prog, f / fps])
+                    proc.stdin.write(page.screenshot(type="jpeg", quality=92))
             else:
                 last_buf: bytes | None = None
                 for f in range(n_frames):

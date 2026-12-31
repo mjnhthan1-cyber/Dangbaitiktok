@@ -9,7 +9,89 @@ from typing import Any
 
 from .phone_simulator import render_phone_video
 from .postprod import detect_and_trim_notebooklm_outro, probe_video, run_postprod
+from .tts_sfx import generate_sfx
 from .validator import assert_spec_valid
+
+
+def _collect_action_sfx_events(
+    scenes: list[dict[str, Any]],
+    scene_timings: list[dict[str, Any]],
+) -> list[tuple[float, str]]:
+    """Collect (absolute_sec, sfx_kind) pairs from Kiểu A actions and slide transitions."""
+    events: list[tuple[float, str]] = []
+    for idx, (sc, timing) in enumerate(zip(scenes, scene_timings)):
+        base_t = float(timing["start"])
+        if idx > 0 and sc.get("transition") in {"push", "pop"}:
+            events.append((round(base_t + 0.02, 3), "whoosh"))
+        for act in sc.get("actions") or []:
+            atype = act.get("type")
+            at_abs = round(base_t + float(act.get("at", 0.0)), 3)
+            if atype == "tap":
+                events.append((at_abs, "tap"))
+            elif atype == "toggle":
+                events.append((at_abs, "toggle"))
+    return events
+
+
+def _mix_sfx_and_loudnorm(
+    base_audio: Path,
+    sfx_events: list[tuple[float, str]],
+    out_audio: Path,
+    work_dir: Path,
+    sfx_gain_db: float = -16.0,
+    apply_loudnorm: bool = True,
+) -> Path:
+    """Mix subtle procedural UI SFX at exact timestamps and normalize to TikTok -14 LUFS."""
+    sfx_dir = work_dir / "sfx_cache"
+    sfx_dir.mkdir(parents=True, exist_ok=True)
+
+    inputs = ["-i", str(base_audio)]
+    filter_parts: list[str] = ["[0:a]aresample=44100[base]"]
+    mix_labels = ["[base]"]
+
+    cached_wavs: dict[str, Path] = {}
+    for i, (ts, kind) in enumerate(sfx_events, start=1):
+        if kind not in cached_wavs:
+            wp = sfx_dir / f"{kind}.wav"
+            generate_sfx(kind, wp)
+            cached_wavs[kind] = wp
+        inputs.extend(["-i", str(cached_wavs[kind])])
+        delay_ms = max(0, int(round(ts * 1000)))
+        lbl = f"s{i}"
+        filter_parts.append(
+            f"[{i}:a]volume={sfx_gain_db}dB,adelay={delay_ms}|{delay_ms}[{lbl}]"
+        )
+        mix_labels.append(f"[{lbl}]")
+
+    if len(mix_labels) > 1:
+        amix = f"{''.join(mix_labels)}amix=inputs={len(mix_labels)}:duration=first:normalize=0[mixed]"
+        filter_parts.append(amix)
+        last_lbl = "[mixed]"
+    else:
+        last_lbl = "[base]"
+
+    if apply_loudnorm:
+        filter_parts.append(f"{last_lbl}loudnorm=I=-14:TP=-1.5:LRA=11[aout]")
+        final_map = "[aout]"
+    else:
+        final_map = last_lbl
+
+    cmd = [
+        "ffmpeg",
+        "-y",
+        *inputs,
+        "-filter_complex",
+        ";".join(filter_parts),
+        "-map",
+        final_map,
+        "-c:a",
+        "aac",
+        "-b:a",
+        "192k",
+        str(out_audio),
+    ]
+    subprocess.run(cmd, check=True, capture_output=True)
+    return out_audio
 
 
 def build_hybrid_video(
@@ -22,6 +104,8 @@ def build_hybrid_video(
     reference_script: str | None = None,
     trim_outro: bool = True,
     spec: dict[str, Any] | None = None,
+    mix_ui_sfx: bool = True,
+    apply_loudnorm: bool = True,
 ) -> dict[str, Any]:
     """Compose a 1080x1920 TikTok video using NotebookLM's real voice/BGM synced 1:1 to exact Phone UI scenes.
 
@@ -35,6 +119,8 @@ def build_hybrid_video(
         reference_script: Clean Vietnamese script matching NotebookLM's spoken words for typo-free pill subtitles.
         trim_outro: Whether to auto-trim NotebookLM's trailing logo outro before extracting audio.
         spec: Optional full spec dict; if provided, runs Pre-Render Validator against `scene_windows` before rendering.
+        mix_ui_sfx: Whether to layer subtle -16dB tap/toggle/whoosh SFX at exact Kiểu A action timestamps.
+        apply_loudnorm: Whether to apply TikTok -14 LUFS loudness normalization.
     """
     if spec is not None:
         assert_spec_valid(spec, scene_windows=scene_windows)
@@ -55,7 +141,7 @@ def build_hybrid_video(
     total_dur = float(meta["duration"])
 
     # Extract NotebookLM's natural voice + BGM audio cleanly
-    nlm_audio = work_dir / "nlm_master_audio.m4a"
+    nlm_raw_audio = work_dir / "nlm_raw_audio.m4a"
     subprocess.run(
         [
             "ffmpeg",
@@ -67,7 +153,7 @@ def build_hybrid_video(
             "aac",
             "-b:a",
             "192k",
-            str(nlm_audio),
+            str(nlm_raw_audio),
         ],
         check=True,
         capture_output=True,
@@ -87,11 +173,24 @@ def build_hybrid_video(
             }
         )
 
+    sfx_events = _collect_action_sfx_events(scenes, scene_timings) if mix_ui_sfx else []
+    master_audio = work_dir / "nlm_master_audio.m4a"
+    if sfx_events or apply_loudnorm:
+        _mix_sfx_and_loudnorm(
+            base_audio=nlm_raw_audio,
+            sfx_events=sfx_events,
+            out_audio=master_audio,
+            work_dir=work_dir,
+            apply_loudnorm=apply_loudnorm,
+        )
+    else:
+        master_audio = nlm_raw_audio
+
     raw_hybrid = work_dir / "hybrid_ui_raw.mp4"
     render_phone_video(
         scenes=scenes,
         scene_timings=scene_timings,
-        master_audio=nlm_audio,
+        master_audio=master_audio,
         out_mp4=raw_hybrid,
         work_dir=work_dir,
         platform=platform,

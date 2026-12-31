@@ -299,6 +299,12 @@ def cmd_queue(args: argparse.Namespace) -> None:
         if not args.source:
             sys.exit("Pass --source for queue add")
         print(json.dumps(enqueue_item(args.source, note=args.note or ""), ensure_ascii=False, indent=2))
+    elif args.action == "add-batch":
+        sources = args.sources or []
+        if not sources:
+            sys.exit("Pass --sources <url1> <url2> ... for queue add-batch")
+        added = [enqueue_item(src, note=args.note or "Batch queued") for src in sources]
+        print(json.dumps({"added_count": len(added), "items": added}, ensure_ascii=False, indent=2))
     elif args.action == "pop":
         print(json.dumps(pop_next_queued() or {}, ensure_ascii=False, indent=2))
 
@@ -375,8 +381,9 @@ def main() -> None:
     p_st.set_defaults(func=cmd_status)
 
     p_q = sub.add_parser("queue", help="Manage overflow queue")
-    p_q.add_argument("action", choices=["list", "add", "pop"])
+    p_q.add_argument("action", choices=["list", "add", "add-batch", "pop"])
     p_q.add_argument("--source")
+    p_q.add_argument("--sources", nargs="+", help="Multiple TikTok/YouTube URLs for add-batch")
     p_q.add_argument("--note")
     p_q.set_defaults(func=cmd_queue)
 

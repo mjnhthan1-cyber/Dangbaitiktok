@@ -145,6 +145,17 @@ def generate_sfx(kind: str, out_wav: Path, sample_rate: int = 44100) -> Path:
             local_t = t if t < 0.12 else (t - 0.12)
             env = math.exp(-local_t * 14) * min(1.0, local_t / 0.008)
             samples.append(0.30 * env * math.sin(2 * math.pi * freq * t))
+    elif kind == "whoosh":
+        dur = 0.16
+        n = int(sample_rate * dur)
+        samples = []
+        for i in range(n):
+            t = i / sample_rate
+            norm = t / dur
+            env = math.sin(math.pi * norm) * 0.22
+            # Soft airy pitch sweep for iOS/Android page slide
+            freq = 320 + 520 * (1.0 - norm)
+            samples.append(env * math.sin(2 * math.pi * freq * t))
     else:
         dur = 0.06
         n = int(sample_rate * dur)
