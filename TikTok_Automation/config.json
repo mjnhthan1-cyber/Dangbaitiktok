@@ -1,13 +1,35 @@
 {
   "channel": {
-    "name": "Mẹo Điện Thoại Nhanh",
-    "niche": "Mẹo vặt iPhone, Android và điện thoại di động",
+    "name": "FPT Shop",
+    "niche": "Mẹo vặt iPhone, Android, điện thoại di động, tư vấn công nghệ & GD&ĐM",
+    "persona": "Nhân viên tư vấn FPT Shop (tự nhiên, ngắn gọn, chuyên nghiệp, thân thiện)",
     "language": "vi",
-    "target_duration_sec": [
-      35,
-      55
-    ],
+    "target_duration_sec": [35, 55],
     "max_videos_per_day": 1
+  },
+  "brand_style": {
+    "palette": {
+      "primary_red": "#E11D2E",
+      "accent_red": "#FF4D57",
+      "white": "#FFFFFF",
+      "black": "#0B0D12"
+    },
+    "visual_policy": "Phong cách công nghệ cao cấp thực tế (Đỏ - Trắng - Đen), giống giao diện iPhone/Android và ứng dụng thật nhất có thể. Tuyệt đối KHÔNG dùng hoạt hình, vẽ tay hay chibi."
+  },
+  "remix_rules": {
+    "preserve_topic_100pct": true,
+    "preserve_os_strict": true,
+    "preserve_product_and_core_steps": true,
+    "refresh_only": [
+      "3 giây mở đầu (hook)",
+      "Cách thoại tự nhiên ngắn gọn theo giọng nhân viên FPT Shop",
+      "Hình ảnh minh họa thực tế hơn",
+      "CTA gắn tên kênh"
+    ]
+  },
+  "routing": {
+    "phone_or_app_tips": "mode_b_phone_ui_simulator",
+    "news_comparison_advice_home_appliances": "mode_a_notebooklm"
   },
   "voice": {
     "provider": "edge-tts",
@@ -29,35 +51,12 @@
   "subtitles": {
     "engine": "faster-whisper",
     "whisper_model": "small",
-    "words_per_chunk": [
-      2,
-      4
-    ],
+    "words_per_chunk": [2, 4],
     "position_y_ratio": 0.095,
-    "box_bg_rgba": [
-      10,
-      25,
-      47,
-      232
-    ],
-    "box_border_rgba": [
-      76,
-      175,
-      255,
-      220
-    ],
-    "text_color_rgba": [
-      255,
-      255,
-      255,
-      255
-    ],
-    "highlight_color_rgba": [
-      56,
-      200,
-      255,
-      255
-    ],
+    "box_bg_rgba": [11, 13, 18, 240],
+    "box_border_rgba": [225, 29, 46, 235],
+    "text_color_rgba": [255, 255, 255, 255],
+    "highlight_color_rgba": [255, 77, 87, 255],
     "font_size": 50,
     "padding_x": 34,
     "padding_y": 18,
@@ -67,6 +66,8 @@
     "preferred_format": "Short",
     "fallback_format": "Explainer",
     "language": "Tiếng Việt",
+    "auto_trim_outro": true,
+    "forbid_cartoon_handdrawn_chibi": true,
     "keep_ai_watermark": true
   },
   "google_drive": {

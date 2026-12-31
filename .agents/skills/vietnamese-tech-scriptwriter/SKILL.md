@@ -1,23 +1,30 @@
 ---
 name: vietnamese-tech-scriptwriter
-description: Writes high-retention 35–55 second Vietnamese iPhone/Android tech-tip scripts modeled after @tombietne's 5-beat structure, verified Vietnamese OS menu names, NotebookLM Short/Explainer prompts, and TikTok caption packs. Use when drafting 01..05, 08, and 09 deliverables.
+description: Writes 35–55 second Vietnamese tech-tip and product-advice scripts in FPT Shop staff tone, strictly preserving sample video OS/product/core steps while refreshing the 3s hook, dialogue, realistic Red-White-Black visuals, and channel CTA.
 ---
-# Vietnamese Tech-Tip Scriptwriter (35–55s)
+# Vietnamese Tech-Tip Scriptwriter (FPT Shop Style, 35–55s)
 
-## 5-Beat Formula (Zero Fluff)
+## Strict Remix ("Xào video") Rules
 
-1. **Beat 1 — Hook tình huống (0–6s):** Open immediately with a vivid real-world risk or pain point ("Ai đó giật điện thoại của bạn...", "Pin tụt không phanh chỉ vì một công tắc..."). Never start with "Xin chào các bạn hôm nay mình sẽ...".
-2. **Beat 2 — Giải pháp 1 (7–17s):** Give exact verified Vietnamese menu path (`Cài đặt → ... → bật/tắt ...`) and immediately state the direct benefit.
-3. **Beat 3 — Cú ngoặt / Lỗ hổng (18–22s):** Introduce a surprising twist starting with *"Nhưng..."* (e.g., hard reboot, hidden setting, common mistake) to lock viewer retention past the midpoint.
-4. **Beat 4 — Giải pháp 2 + Cơ chế + Chú thích kỹ thuật (23–36s):** Give the second crucial setting, explain *how it works* in one vivid plain-Vietnamese sentence, and include a concise `footnote` stating OS/device compatibility limits.
-5. **Beat 5 — Kết gọn + CTA chia sẻ tự nhiên (37–46s):** 1-sentence wrap-up + natural share trigger ("Gửi ngay cho người hay dùng [iPhone/Samsung] nha!").
+When adapting a sample TikTok video:
+- **KEEP 100% IDENTICAL:** Topic, OS (`iOS` stays `iOS`, `Android` stays `Android`), exact product/device model, and every core technical step/setting from the sample video.
+- **NEVER:** Switch iPhone ↔ Android, invent fake menus, or change the featured product.
+- **REFRESH ONLY THESE 4 ELEMENTS:**
+  1. **3-second Hook:** Punchy, fresh real-life opener ("Đừng để...", "Dùng iPhone mà chưa bật...", "Mất máy trong 3 giây nếu bạn quên..."). Never start with "Xin chào các bạn...".
+  2. **FPT Shop Consultant Voice:** Natural, concise, friendly, trustworthy Vietnamese spoken rhythm (like an experienced FPT Shop staff member giving a quick pro tip at the counter).
+  3. **Visual Direction:** Photorealistic iPhone/Android/app UI or high-end studio tech product visuals in **Red – White – Black (`#E11D2E`, `#FFFFFF`, `#0B0D12`)**. **STRICTLY FORBID cartoon, hand-drawn sketch, watercolor, anime, or chibi styles.**
+  4. **Channel-Branded CTA:** Always close with a natural CTA referencing the channel name/handle from `TikTok_Automation/config.json`.
 
-## Verification & Originality Rules
+## 5-Beat Pacing (~115–155 words → 38–50s)
 
-- **Verify exact Vietnamese OS labels** (via web search / official Apple, Samsung, Google docs) before writing — never invent menu names.
-- **No plagiarism:** Rewrite structure, angle, and examples completely; save real reference URLs to `09_Nguon_tham_khao.txt`.
-- **Target length:** ~115–155 Vietnamese words total so female `edge-tts` (`+8%` rate) finishes comfortably in **38–50 seconds**.
-- **NotebookLM Prompts:**
-  - `04_Prompt_hinh_anh.txt`: For `Explainer` (16:9) custom visual style — high-contrast modern tech cards, large legible Vietnamese text, clean center composition safe for 9:16 framing.
-  - `05_Prompt_chu_de.txt`: For `Short` (9:16, ~60s, Vietnamese) steering prompt — emphasize fast pacing, 5-beat flow, zero filler, natural Vietnamese narration, and closing CTA.
-- **Caption Pack (`08_Caption.txt`):** Short title, engaging caption, 3–5 relevant niche hashtags only, comment-prompting question, cover title, and AI content disclosure reminder.
+1. **0–3s Fresh Hook** (immediate pain point / curiosity)
+2. **4–16s Core Step 1** (verified Vietnamese OS/app menu path)
+3. **17–22s Twist / Important Edge Case** (*"Nhưng..."* / real-world caveat)
+4. **23–36s Core Step 2 + Plain-Language Explanation + Device Compatibility Footnote**
+5. **37–46s Crisp Wrap-up + Channel CTA**
+
+## NotebookLM Prompt Rules (Mode A — News / Comparisons / Advice / GD&ĐM)
+
+- Both `04_Prompt_hinh_anh.txt` and `05_Prompt_chu_de.txt` MUST explicitly instruct:
+  - *"Phong cách đồ họa công nghệ cao cấp, hiện đại, thực tế (photorealistic product & UI mockup), tông màu chủ đạo Đỏ (#E11D2E) – Trắng (#FFFFFF) – Đen (#0B0D12). Tuyệt đối KHÔNG dùng phong cách hoạt hình, vẽ tay, màu nước hay chibi."*
+  - *"Lời dẫn tiếng Việt tự nhiên, ngắn gọn, chuyên nghiệp như nhân viên tư vấn công nghệ FPT Shop, tiết tấu nhanh, giữ nguyên sản phẩm/hệ điều hành gốc và kết bằng CTA gắn tên kênh."*

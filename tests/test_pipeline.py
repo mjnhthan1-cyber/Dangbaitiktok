@@ -156,3 +156,35 @@ def test_notebooklm_arg_builder_and_id_extraction(tmp_path: Path):
 
     assert _extract_nested_id({"notebook": {"id": "uuid-abc"}}, ("notebook", "id")) == "uuid-abc"
     assert _extract_nested_id({"task_id": "task-999"}, ("task_id", "artifact_id")) == "task-999"
+
+
+def test_config_rules_and_outro_trim(tmp_path: Path):
+    import subprocess
+    from tiktok_automation.postprod import detect_and_trim_notebooklm_outro, probe_video
+
+    cfg = load_config()
+    assert cfg["remix_rules"]["preserve_os_strict"] is True
+    assert cfg["routing"]["phone_or_app_tips"] == "mode_b_phone_ui_simulator"
+    assert cfg["routing"]["news_comparison_advice_home_appliances"] == "mode_a_notebooklm"
+    assert cfg["notebooklm"]["auto_trim_outro"] is True
+
+    # Synthesize a 10s test clip: 7.5s dark content + 2.5s pure-white outro splash
+    sample = tmp_path / "with_outro.mp4"
+    subprocess.run(
+        [
+            "ffmpeg", "-y",
+            "-f", "lavfi", "-i", "color=c=#111318:s=360x640:d=7.5:r=24",
+            "-f", "lavfi", "-i", "color=c=white:s=360x640:d=2.5:r=24",
+            "-f", "lavfi", "-i", "anullsrc=r=44100:cl=mono",
+            "-filter_complex", "[0:v][1:v]concat=n=2:v=1:a=0[v]",
+            "-map", "[v]", "-map", "2:a",
+            "-t", "10", "-c:v", "libx264", "-pix_fmt", "yuv420p", "-c:a", "aac",
+            str(sample),
+        ],
+        capture_output=True,
+        check=True,
+    )
+    trimmed = tmp_path / "trimmed.mp4"
+    res = detect_and_trim_notebooklm_outro(sample, trimmed, tmp_path / "work")
+    assert res["outro_trimmed"] is True
+    assert 6.5 <= probe_video(trimmed)["duration"] <= 7.8

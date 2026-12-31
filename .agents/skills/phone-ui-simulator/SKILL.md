@@ -1,23 +1,24 @@
 ---
 name: phone-ui-simulator
-description: Builds Mode B storyboard JSON specs and renders crisp 1080x1920 30fps iOS/Android Vietnamese Settings UI videos with orange highlight boxes, smooth toggle switches, procedural SFX, and female Vietnamese TTS. Use when producing Mode B videos without waiting on NotebookLM.
+description: Builds Mode B storyboard JSON specs and renders realistic 1080x1920 30fps iOS/Android Vietnamese Settings UI videos in the Red-White-Black premium tech theme with red highlight boxes, authentic OS toggles, procedural SFX, and female Vietnamese TTS.
 ---
-# Phone UI Simulator (Mode B)
+# Phone UI Simulator (Mode B — Preferred for Phone & App Tips)
 
-Use `tiktok_automation/phone_simulator.py` + `tiktok_automation/tts_sfx.py` via `python3 -m tiktok_automation.cli build-mode-b <spec.json>`.
+Default production engine for **all phone & mobile app tutorial videos** because it renders crisp, accurate, logo-free real iOS/Android UI screens automatically.
+
+## Visual Standards
+
+- **Theme:** Premium Red – White – Black studio palette (`#E11D2E` primary red, `#FF4D57` accent red, `#FFFFFF` crisp white, `#0B0D12` obsidian black). Zero cartoon, sketch, or chibi elements.
+- **OS Fidelity (Strict):**
+  - If the sample video is **iPhone / iOS** → MUST set `"platform": "ios"` (Dynamic Island, authentic iOS light settings cards, green `#22c55e` switches, exact Vietnamese iOS labels).
+  - If the sample video is **Android / Samsung / Xiaomi** → MUST set `"platform": "android"` (punch-hole camera, authentic One UI / Android labels, blue `#2563eb` switches).
+- **Highlight & Focus:** Glowing tech-red (`#E11D2E`) highlight box + tap ripple around each tapped menu row or switch.
+- **Top Safe Zone:** Top `22%` reserved cleanly for obsidian-and-red pill subtitles (`position_y_ratio: 0.095`).
 
 ## Supported Scene Types (`spec["scenes"][i]["type"]`)
 
-1. **`quick_settings`**: Dark lock-screen quick settings tile grid (`tiles`: `[{icon, label, state: "orange"|"blue"|"locked"|""}]`, `highlight_index`, `banner_title`, `banner_body`, `banner_ok`). Ideal for hooks and post-lock confirmation.
-2. **`settings_list`**: Authentic light-mode iOS or Android Settings list (`header`, `section_label`, `show_back`, `rows`: `[{icon, color, title, desc, kind: "nav"|"toggle", from_on, to_on, value}]`, `highlight_index`). Smoothly animates entrance, glowing orange border (`#FF7A1A`), tap ripple, and toggle switch transition.
-3. **`power_twist`**: PIN lock screen with animated concentric orange pulse rings over the physical side volume/power buttons (`prompt_title`, `banner_title`, `banner_body`).
-4. **`radar_map`**: Dark map grid with expanding cyan radar waves and pulsing pin (`card_title`, `card_desc`). Ideal for explaining offline tracking / wireless mechanics.
-5. **`summary_cta`**: Clean green-accented recap checklist (`heading`, `items`: list of strings, `cta_text`).
-
-## Scene Design Rules
-
-- Set `platform` to `"ios"` (Dynamic Island, green toggles) or `"android"` (punch-hole camera, blue One UI toggles).
-- Keep `mood` as `""` (studio slate), `"danger"` (warm red/amber for threat/twist scenes), or `"success"` (teal/green for resolution/CTA).
-- Use `sfx`: `"alert"`, `"tap"`, `"toggle"`, `"radar"`, or `"success"` matched to the scene action.
-- Add `footnote` on technical-limit scenes (rendered cleanly in a dark rounded disclaimer bar at the bottom).
-- Keep the top `22%` of the frame clear — reserved for `tiktok-postprod-subtitles` pill captions.
+1. `quick_settings` — Dark lock-screen quick settings / Control Center grid + red warning banner
+2. `settings_list` — Authentic light-mode iOS/Android Settings screen with red highlight box & animated toggles
+3. `power_twist` — PIN lock pad + pulsing red side-button rings
+4. `radar_map` — Dark studio map grid with expanding red radar waves & location pin
+5. `summary_cta` — Dark Red–White–Black recap checklist + branded channel CTA pill

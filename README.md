@@ -1,10 +1,12 @@
-# Dangbaitiktok — TikTok Automation (iPhone / Android Tips < 60s)
+# Dangbaitiktok — TikTok Automation (FPT Shop Tech & GD&ĐM < 60s)
 
-Quy trình tự động hóa sản xuất video ngắn TikTok (< 60 giây, dày thông tin) cho ngách **mẹo vặt iPhone, Android và điện thoại di động**, hỗ trợ song song **2 chế độ**:
+Quy trình tự động hóa sản xuất video ngắn TikTok (< 60 giây) theo phong cách công nghệ cao cấp (**tông Đỏ – Trắng – Đen**, tuyệt đối không hoạt hình/vẽ tay/chibi), áp dụng quy tắc **"Xào video" chuẩn gốc** (giữ 100% chủ đề, hệ điều hành iOS/Android, sản phẩm và các bước cốt lõi; chỉ làm mới 3s hook, giọng thoại nhân viên tư vấn FPT Shop, hình ảnh thực tế và CTA gắn tên kênh).
 
-- **Chế độ A (NotebookLM qua Google Drive):** Tạo bộ nguồn kiểm chứng (`01`–`05`), đẩy 3 tài liệu nguồn lên Google Drive để bạn chọn trong NotebookLM (`Short` 9:16 tiếng Việt hoặc `Explainer` 16:9), sau đó tải `06_Video_NotebookLM.mp4` về chuẩn hóa `1080×1920`, `9:16`, `H.264/AAC` và gắn phụ đề hộp bo góc highlight bằng `faster-whisper`.
-- **Chế độ B (Tự động 100% — Mô phỏng màn hình iOS/Android):** Dựng trực tiếp màn hình Cài đặt iPhone/Android tiếng Việt sắc nét 30fps bằng Playwright + FFmpeg, kết hợp giọng nữ tiếng Việt (`edge-tts` `vi-VN-HoaiMyNeural`), hiệu ứng SFX chạm nút và phụ đề hộp bo góc highlight kiểu `@tombietne`.
-- **Bàn giao đăng thủ công an toàn:** Không tự động hóa TikTok Studio (tránh CAPTCHA/rủi ro kênh); hệ thống xuất `07_Video_TikTok.mp4` + `08_Caption.txt` lên Google Drive để tải thẳng về điện thoại đăng.
+## Phân luồng tự động theo chủ đề
+
+- **Video mẹo thao tác điện thoại / ứng dụng → Chế độ B (Mô phỏng giao diện UI thật):** Dựng trực tiếp màn hình iOS/Android tiếng Việt sắc nét 30fps bằng Playwright + FFmpeg, giọng nữ tiếng Việt (`edge-tts` `vi-VN-HoaiMyNeural`), SFX chạm nút, phụ đề hộp bo góc Đỏ – Trắng – Đen (`faster-whisper`), sạch hoàn toàn logo bên thứ ba.
+- **Video tin tức, so sánh, tư vấn, Gia dụng & Điện máy (GD&ĐM) → Chế độ A (NotebookLM tự động):** Dùng `notebooklm-py` kèm prompt ép phong cách công nghệ thực tế Đỏ – Trắng – Đen (không hoạt hình/vẽ tay/chibi) + tự động cắt outro/logo cuối video bằng FFmpeg (`detect_and_trim_notebooklm_outro`).
+- **Đầu vào & Bàn giao:** Nạp trực tiếp từ link TikTok mẫu (fallback Google Drive/transcript nếu bị chặn khu vực), xuất `07_Video_TikTok.mp4` + `08_Caption.txt` lên Google Drive để tải về đăng thủ công an toàn.
 
 ## Cấu trúc thư mục
 

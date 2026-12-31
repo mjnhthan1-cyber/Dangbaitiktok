@@ -133,6 +133,7 @@ def cmd_postprod_notebooklm(args: argparse.Namespace) -> None:
         work_dir=work_dir,
         reference_script=None,  # NotebookLM paraphrases narration; trust faster-whisper directly
         add_subtitles=not args.no_subtitles,
+        trim_outro=not args.keep_outro,
     )
 
     drive_info = {}
@@ -199,6 +200,7 @@ def cmd_build_mode_a(args: argparse.Namespace) -> None:
         work_dir=work_dir,
         reference_script=None,
         add_subtitles=should_burn_subs,
+        trim_outro=not args.keep_outro,
     )
 
     drive_info = {}
@@ -277,6 +279,7 @@ def main() -> None:
     p_ma.add_argument("--no-wait", action="store_true", help="Start generation and exit without waiting")
     p_ma.add_argument("--no-subtitles", action="store_true", help="Skip burning pill subtitles")
     p_ma.add_argument("--force-subtitles", action="store_true", help="Burn pill subtitles even for NotebookLM Short")
+    p_ma.add_argument("--keep-outro", action="store_true", help="Do not auto-trim trailing NotebookLM logo outro")
     p_ma.add_argument("--push-drive", action="store_true", help="Upload deliverables to Google Drive")
     p_ma.set_defaults(func=cmd_build_mode_a)
 
@@ -295,6 +298,7 @@ def main() -> None:
     p_a.add_argument("--input-file", help="Local path to 06_Video_NotebookLM.mp4")
     p_a.add_argument("--date", help="Override YYYY-MM-DD")
     p_a.add_argument("--no-subtitles", action="store_true", help="Skip burning pill subtitles")
+    p_a.add_argument("--keep-outro", action="store_true", help="Do not auto-trim trailing NotebookLM logo outro")
     p_a.add_argument("--push-drive", action="store_true", help="Upload final MP4 & caption to Google Drive")
     p_a.set_defaults(func=cmd_postprod_notebooklm)
 

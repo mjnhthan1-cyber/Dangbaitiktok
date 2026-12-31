@@ -461,20 +461,133 @@ def burn_pill_subtitles(
     return out_mp4
 
 
+def detect_and_trim_notebooklm_outro(
+    input_mp4: Path,
+    out_mp4: Path,
+    work_dir: Path,
+    scan_tail_sec: float = 5.0,
+) -> dict[str, Any]:
+    """Detect NotebookLM's trailing white logo outro card (last ~2-3.5s) and trim it cleanly via FFmpeg.
+
+    Falls back to keeping the original video untouched if no clean white outro is detected.
+    """
+    meta = probe_video(input_mp4)
+    duration = meta["duration"]
+    if duration < 8.0:
+        return {"outro_trimmed": False, "reason": "video_too_short", "output_path": str(input_mp4)}
+
+    tail_start = max(0.0, duration - scan_tail_sec)
+    tail_dir = work_dir / "outro_scan"
+    tail_dir.mkdir(parents=True, exist_ok=True)
+    for old in tail_dir.glob("frame_*.jpg"):
+        old.unlink()
+
+    sample_fps = 4
+    subprocess.run(
+        [
+            "ffmpeg",
+            "-y",
+            "-ss",
+            f"{tail_start:.3f}",
+            "-i",
+            str(input_mp4),
+            "-vf",
+            f"fps={sample_fps},scale=180:-2",
+            str(tail_dir / "frame_%03d.jpg"),
+        ],
+        capture_output=True,
+        check=True,
+    )
+    frames = sorted(tail_dir.glob("frame_*.jpg"))
+    if not frames:
+        return {"outro_trimmed": False, "reason": "no_tail_frames", "output_path": str(input_mp4)}
+
+    def is_white_outro_frame(img_path: Path) -> bool:
+        im = Image.open(img_path).convert("RGB")
+        pixels = list(im.getdata())
+        total = len(pixels)
+        near_white = sum(1 for r, g, b in pixels if r >= 242 and g >= 242 and b >= 242)
+        return (near_white / max(1, total)) >= 0.88
+
+    # Walk backwards from the end to find contiguous pure-white outro splash
+    flags = [is_white_outro_frame(f) for f in frames]
+    trailing_white = 0
+    for fl in reversed(flags):
+        if fl:
+            trailing_white += 1
+        else:
+            break
+
+    trimmed_sec = trailing_white / sample_fps
+    if trimmed_sec < 1.0 or trimmed_sec > 4.5:
+        return {
+            "outro_trimmed": False,
+            "reason": f"no_clean_white_outro_detected (tail_white={trimmed_sec:.2f}s)",
+            "output_path": str(input_mp4),
+        }
+
+    # Cut slightly before the white outro starts (0.15s safety margin)
+    cut_at = max(1.0, round(duration - trimmed_sec - 0.15, 2))
+    out_mp4.parent.mkdir(parents=True, exist_ok=True)
+    subprocess.run(
+        [
+            "ffmpeg",
+            "-y",
+            "-i",
+            str(input_mp4),
+            "-t",
+            f"{cut_at:.2f}",
+            "-c:v",
+            "libx264",
+            "-preset",
+            "fast",
+            "-crf",
+            "18",
+            "-pix_fmt",
+            "yuv420p",
+            "-c:a",
+            "aac",
+            "-b:a",
+            "192k",
+            "-movflags",
+            "+faststart",
+            str(out_mp4),
+        ],
+        capture_output=True,
+        check=True,
+    )
+    return {
+        "outro_trimmed": True,
+        "original_duration": duration,
+        "new_duration": cut_at,
+        "trimmed_seconds": round(duration - cut_at, 2),
+        "output_path": str(out_mp4),
+    }
+
+
 def run_postprod(
     input_mp4: Path,
     out_mp4: Path,
     work_dir: Path,
     reference_script: str | None = None,
     add_subtitles: bool = True,
+    trim_outro: bool = False,
 ) -> dict[str, Any]:
     """Full post-production pipeline for Mode A (NotebookLM) or Mode B (Phone Simulator)."""
     cfg = load_config()
     sub_cfg = cfg["subtitles"]
     work_dir.mkdir(parents=True, exist_ok=True)
 
+    source_for_norm = input_mp4
+    outro_info: dict[str, Any] = {"outro_trimmed": False, "reason": "disabled"}
+    if trim_outro:
+        trimmed_mp4 = work_dir / "trimmed_no_outro.mp4"
+        outro_info = detect_and_trim_notebooklm_outro(input_mp4, trimmed_mp4, work_dir)
+        if outro_info.get("outro_trimmed"):
+            source_for_norm = trimmed_mp4
+
     norm_mp4 = work_dir / "normalized_9x16.mp4"
-    normalize_to_tiktok_9x16(input_mp4, norm_mp4)
+    normalize_to_tiktok_9x16(source_for_norm, norm_mp4)
 
     chunks: list[dict[str, Any]] = []
     if add_subtitles:
@@ -509,6 +622,7 @@ def run_postprod(
     return {
         "output_video": str(out_mp4),
         "probe": final_meta,
+        "outro_trim": outro_info,
         "subtitle_chunks": len(chunks),
         "quality_checks": checks,
         "passed": all(checks.values()),
