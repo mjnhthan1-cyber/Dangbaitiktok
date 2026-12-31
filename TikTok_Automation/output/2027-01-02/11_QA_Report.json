@@ -138,8 +138,77 @@
       "root_cause": "",
       "action_taken": "Đã kiểm duyệt Attempt 2 (mode_b_phone_ui): xác nhận toàn bộ 6 lỗi của L001 đã được khắc phục triệt để, 100% khớp 1:1 giữa voice tiếng Việt và màn hình iOS Settings, đạt chuẩn PASS.",
       "preventive_rule": ""
+    },
+    {
+      "attempt": 3,
+      "timestamp": "2026-12-31T19:00:50.904260+07:00",
+      "engine": "hybrid_notebooklm_voice_plus_exact_ui",
+      "verdict": "PASS",
+      "total_checks": 8,
+      "failed_count": 0,
+      "checks": [
+        {
+          "time": "0.0s-6.9s",
+          "voice": "Đi mua iPhone cũ mà quên kiểm tra đúng ba chỗ này là cực dễ mất tiền oan vì máy Lock, lỗi nguồn hay iCloud ẩn!",
+          "screen": "Màn hình cảnh báo iOS (9:41) hiển thị 3 lỗi: Máy Lock, Panic-Full, iCloud ẩn + thẻ '3 LỖI CHẾT NGƯỜI KHI MUA IPHONE CŨ'. Phụ đề pill sạch, đúng chính tả.",
+          "status": "PASS",
+          "issue": ""
+        },
+        {
+          "time": "6.9s-11.8s",
+          "voice": "Bước một, vào Cài đặt chung, chọn Giới thiệu rồi kéo xuống mục Khóa mạng.",
+          "screen": "Khung 8.25s hiển thị 'Cài đặt' với mục 'Cài đặt chung'; khung 10.54s chuyển sang '< Cài đặt chung' hiển thị dòng đầu 'Giới thiệu (Xem thông tin máy & Khóa mạng)'. Khớp 1:1.",
+          "status": "PASS",
+          "issue": ""
+        },
+        {
+          "time": "11.8s-16.6s",
+          "voice": "Hiện Không giới hạn SIM là máy Quốc tế, còn hiện SIM bị khóa là máy Lock.",
+          "screen": "Màn hình '< Giới thiệu' hiển thị rõ mục 'Khóa mạng' giá trị 'Không giới hạn SIM' và chú thích 'Không giới hạn SIM = Quốc tế | SIM bị khóa = Lock'.",
+          "status": "PASS",
+          "issue": ""
+        },
+        {
+          "time": "16.6s-23.0s",
+          "voice": "Bước hai, vào Quyền riêng tư và Bảo mật, chọn Phân tích và Cải tiến, mở Dữ liệu phân tích.",
+          "screen": "Khung 18.43s hiển thị 'Cài đặt' với 'Quyền riêng tư & Bảo mật'; khung 21.44s chuyển sang '< Quyền riêng tư & Bảo mật' hiển thị 'Phân tích & Cải tiến (Bấm vào rồi mở mục Dữ liệu phân tích)'.",
+          "status": "PASS",
+          "issue": ""
+        },
+        {
+          "time": "23.0s-27.5s",
+          "voice": "Nếu không thấy hai dòng panic-full và ResetCounter thì phần cứng đang ổn.",
+          "screen": "Màn hình '< Dữ liệu phân tích' hiển thị đúng 2 dòng 'panic-full (0 dòng ✓)' và 'ResetCounter (0 dòng ✓)' cùng file log chuẩn iOS (.ips).",
+          "status": "PASS",
+          "issue": ""
+        },
+        {
+          "time": "27.9s-34.0s",
+          "voice": "Bước ba quan trọng nhất: vào Chuyển hoặc đặt lại iPhone, bấm Xóa tất cả nội dung và cài đặt.",
+          "screen": "Khung 29.61s hiển thị '< Cài đặt chung' với 'Chuyển hoặc đặt lại iPhone'; khung 32.45s chuyển sang '< Chuyển hoặc đặt lại iPhone' hiển thị rõ 'Xóa tất cả nội dung và cài đặt'.",
+          "status": "PASS",
+          "issue": ""
+        },
+        {
+          "time": "34.0s-40.3s",
+          "voice": "Khi máy kích hoạt lên mà không dính iCloud ẩn hay khóa SIM thì mới yên tâm chốt, còn dính là đổi máy khác ngay!",
+          "screen": "Màn hình '< Chuyển hoặc đặt lại iPhone' với phụ đề hướng dẫn sạch iCloud & không khóa SIM = CHỐT! và thanh đáy 'Dính iCloud ẩn hoặc khóa SIM → Đổi máy khác ngay!'.",
+          "status": "PASS",
+          "issue": ""
+        },
+        {
+          "time": "40.3s-46.9s",
+          "voice": "Lưu ngay lại để lúc đi mua iPhone cũ mở ra test theo nhé. Theo dõi Bấm Bừa Mà Hay để mai bấm tiếp nhé!",
+          "screen": "Thẻ kết thương hiệu Đỏ-Trắng-Đen có avatar kênh, '@bambuamahay', checklist 3 bước và nút CTA 'Theo dõi Bấm Bừa Mà Hay!'. Phụ đề kết thúc trọn vẹn lúc 46.64s/46.90s, không cắt chữ.",
+          "status": "PASS",
+          "issue": ""
+        }
+      ],
+      "root_cause": "",
+      "action_taken": "Đã kiểm duyệt Attempt 3 (hybrid_notebooklm_voice_plus_exact_ui): giọng NotebookLM tự nhiên + nhạc nền khớp 1:1 với 10 cảnh giao diện iPhone Settings tiếng Việt thật, phụ đề pill đúng chính tả 100%, thẻ kết Bấm Bừa Mà Hay trọn vẹn 46.9s, đạt chuẩn PASS.",
+      "preventive_rule": ""
     }
   ],
   "final_verdict": "PASS",
-  "updated_at": "2026-12-31T18:42:49.063239+07:00"
+  "updated_at": "2026-12-31T19:00:50.904309+07:00"
 }

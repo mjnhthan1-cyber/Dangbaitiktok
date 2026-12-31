@@ -24,9 +24,10 @@ Produce 1 verified, ready-to-upload Vietnamese TikTok video (< 60s) per day. Nev
    - **Preserve 100% of the sample video's topic, OS (`iOS` stays `iOS`, `Android` stays `Android`), product model, and core steps.** NEVER swap iOS ↔ Android or change the product line.
    - **Refresh ONLY:** 3-second hook, natural dialogue in `Bấm Bừa Mà Hay` personal style, realistic Red–White–Black tech visuals, and the fixed channel CTA.
 
-4. **Smart Engine Routing (Enforced by Lesson `L001`):**
+4. **Smart Engine Routing (Enforced by Lesson `L001` + Hướng A Hybrid):**
    - **Settings / App Step-by-Step UI Tutorials** (videos where voice walks through exact phone menus like *Cài đặt → Cài đặt chung → Giới thiệu → Khóa mạng*):
-     - **MUST use Mode B (`build-mode-b` / `phone_simulator.py`)** with **1 tap = 1 dedicated Vietnamese screen** synced 1:1 with each spoken cue, red tap ripple, female Vietnamese TTS (`vi-VN-HoaiMyNeural`), procedural UI SFX, and `@bambuamahay` avatar CTA card.
+     - **MUST use Hướng A — Hybrid (`hybrid_composer.py`):** Generate `06_Video_NotebookLM.mp4` in the monthly notebook `Bấm Bừa Mà Hay - YYYY-MM` to get NotebookLM's natural Vietnamese voice + BGM → auto-trim trailing outro → extract word-level timestamps with `faster-whisper` → sync **1 tap = 1 dedicated Vietnamese screen** via `phone_simulator.py` + burn typo-free Vietnamese pill subtitles using `reference_script`.
+     - Fallback to pure Mode B (`build-mode-b`) only if NotebookLM is unavailable.
    - **Conceptual / Physical / Comparison / Tech News Tips** (e.g., tapping screen to hear sound, battery science, news):
      - **Use Mode A (`build-mode-a` / Google NotebookLM `short`)** inside the single monthly notebook `Bấm Bừa Mà Hay - YYYY-MM` (1 merged date-prefixed source per video, `-s <source_id>` isolation, auto-trim trailing light/dark outro via FFmpeg).
 
