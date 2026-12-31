@@ -18,7 +18,13 @@ Default production engine for **all phone & mobile app tutorial videos** because
 ## Supported Scene Types (`spec["scenes"][i]["type"]`)
 
 1. `quick_settings` — Dark lock-screen quick settings / Control Center grid + red warning banner
-2. `settings_list` — Authentic light-mode iOS/Android Settings screen with red highlight box & animated toggles
+2. `settings_list` — Authentic light-mode iOS/Android Settings screen supporting **Kiểu A Live Micro-Interactions** (`actions` array synced to exact Whisper word timestamps):
+   - `{"at": <sec>, "type": "circle", "row": <idx>}` — Animated red SVG stroke draws around the exact row when spoken.
+   - `{"at": <sec>, "type": "tap", "row": <idx>}` — Glowing red touch dot + expanding ripple + physical row press-down.
+   - `{"at": <sec>, "type": "toggle", "row": <idx>, "from": false, "to": true}` — Touch dot taps the switch and smoothly slides it OFF↔ON (or ON↔OFF) with authentic OS color transition.
+   - `{"at": <sec>, "type": "scroll_to", "offset": <px>}` — Smoothly scrolls the list down when narration says *"kéo xuống..."*.
+   - `{"at": <sec>, "type": "spotlight", "row": <idx>}` — Gently dims non-target rows and elevates/focuses the key target row.
+   - `"transition": "push" | "pop" | "fade"` — Authentic horizontal iOS/Android slide-in/slide-back page transition.
 3. `power_twist` — PIN lock pad + pulsing red side-button rings
 4. `radar_map` — Dark studio map grid with expanding red radar waves & location pin
-5. `summary_cta` — Dark Red–White–Black recap checklist + branded channel CTA pill
+5. `summary_cta` — Dark Red–White–Black recap checklist + branded channel CTA pill + avatar

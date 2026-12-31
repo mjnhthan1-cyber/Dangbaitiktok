@@ -266,8 +266,20 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
   }
 
   /* Highlight box (Premium tech-red border) */
+  .settings-row {
+    transition: transform 0.08s, opacity 0.08s, background-color 0.08s;
+  }
   .settings-row.highlighted {
     background: rgba(225, 29, 46, 0.09);
+  }
+  .settings-row.pressed {
+    background: rgba(225, 29, 46, 0.18);
+  }
+  .settings-row.spotlight-focus {
+    background: #ffffff;
+    box-shadow: 0 14px 36px rgba(225, 29, 46, 0.24), 0 0 0 2px rgba(225, 29, 46, 0.35);
+    border-radius: 22px;
+    z-index: 12;
   }
   .highlight-ring {
     position: absolute;
@@ -276,6 +288,15 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     border-radius: 22px;
     box-shadow: 0 0 22px rgba(225, 29, 46, 0.55);
     pointer-events: none;
+  }
+  .svg-circle-overlay {
+    position: absolute;
+    inset: 2px 6px;
+    width: calc(100% - 12px);
+    height: calc(100% - 4px);
+    pointer-events: none;
+    z-index: 15;
+    overflow: visible;
   }
 
   /* Toggle switch */
@@ -298,16 +319,28 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     box-shadow: 0 3px 8px rgba(0, 0, 0, 0.22);
   }
 
-  /* Tap ripple indicator */
+  /* Kiểu A: Glowing touch dot + expanding ripple */
   .tap-ripple {
     position: absolute;
-    width: 84px;
-    height: 84px;
+    width: 86px;
+    height: 86px;
     border-radius: 50%;
     border: 6px solid #e11d2e;
-    background: rgba(225, 29, 46, 0.25);
+    background: rgba(225, 29, 46, 0.22);
     pointer-events: none;
     z-index: 20;
+    transform: translate(-50%, -50%);
+  }
+  .touch-dot {
+    position: absolute;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: #e11d2e;
+    border: 4px solid #ffffff;
+    box-shadow: 0 0 20px rgba(225, 29, 46, 0.95), 0 4px 12px rgba(0, 0, 0, 0.4);
+    pointer-events: none;
+    z-index: 24;
     transform: translate(-50%, -50%);
   }
 
@@ -865,64 +898,198 @@ function renderStatusBar(platform, dark) {
   `;
 }
 
-function renderSettingsScene(scene, p) {
-  const enter = easeOutCubic(p / 0.22);
-  const toggleP = easeOutCubic((p - 0.42) / 0.26);
-  const rippleP = (p >= 0.36 && p <= 0.62) ? (p - 0.36) / 0.26 : -1;
+function mixHexColor(hexA, hexB, t) {
+  const k = Math.max(0, Math.min(1, t));
+  const a = [parseInt(hexA.slice(1, 3), 16), parseInt(hexA.slice(3, 5), 16), parseInt(hexA.slice(5, 7), 16)];
+  const b = [parseInt(hexB.slice(1, 3), 16), parseInt(hexB.slice(3, 5), 16), parseInt(hexB.slice(5, 7), 16)];
+  const r = Math.round(a[0] + (b[0] - a[0]) * k);
+  const g = Math.round(a[1] + (b[1] - a[1]) * k);
+  const bl = Math.round(a[2] + (b[2] - a[2]) * k);
+  return `rgb(${r},${g},${bl})`;
+}
+
+function renderSvgCircleStroke(drawProgress) {
+  const d = Math.max(0, Math.min(1, drawProgress));
+  if (d <= 0.01) return "";
+  // Perimeter of 1000x160 rounded rect (rx=26) ~ 2280
+  const perim = 2280;
+  const dashOffset = (perim * (1 - d)).toFixed(1);
+  return `
+    <svg class="svg-circle-overlay" viewBox="0 0 1000 160" preserveAspectRatio="none">
+      <rect x="4" y="4" width="992" height="152" rx="28" ry="28"
+            fill="none" stroke="#e11d2e" stroke-width="11"
+            stroke-linecap="round"
+            stroke-dasharray="${perim}" stroke-dashoffset="${dashOffset}"
+            style="filter:drop-shadow(0 0 10px rgba(225,29,46,0.75))" />
+    </svg>
+  `;
+}
+
+function renderSettingsScene(scene, p, elapsedSec) {
+  const t = typeof elapsedSec === "number" ? elapsedSec : p * 4.0;
+  const enterDur = 0.26;
+  const enter = easeOutCubic(t / enterDur);
+  const actions = Array.isArray(scene.actions) ? scene.actions : [];
+
+  // Fallback highlight index supports both scene.highlight_index and row.highlight === true
+  const fallbackHiIdx = typeof scene.highlight_index === "number"
+    ? scene.highlight_index
+    : (scene.rows || []).findIndex(r => !!r.highlight);
+
+  // Compute smooth scroll offset from any scroll_to actions
+  let scrollY = 0;
+  for (const act of actions) {
+    if (act.type === "scroll_to") {
+      const aDur = act.duration || 0.48;
+      const sp = easeOutCubic((t - act.at) / aDur);
+      scrollY += lerp(0, act.offset || 180, sp);
+    }
+  }
+
+  // Determine active spotlight row (if any spotlight action has started)
+  let spotlightRow = -1;
+  let spotlightStrength = 0;
+  for (const act of actions) {
+    if (act.type === "spotlight" && t >= act.at) {
+      spotlightRow = act.row;
+      spotlightStrength = Math.max(spotlightStrength, easeOutCubic((t - act.at) / (act.duration || 0.35)));
+    }
+  }
 
   const rowsHtml = (scene.rows || []).map((row, idx) => {
-    const isHi = idx === scene.highlight_index;
-    const bgColor = ICON_COLORS[row.color || "blue"] || ICON_COLORS.blue;
-    let rightHtml = '<span class="row-chevron">›</span>';
-    if (row.kind === "toggle") {
-      const fromOn = !!row.from_on;
-      const toOn = row.to_on !== undefined ? !!row.to_on : fromOn;
-      const stateVal = isHi ? lerp(fromOn ? 1 : 0, toOn ? 1 : 0, toggleP) : (fromOn ? 1 : 0);
+    const bgColor = row.bg || ICON_COLORS[row.color || "blue"] || ICON_COLORS.blue;
+
+    // 1. Circle / Highlight state (action-driven OR legacy fallback)
+    let circleDraw = 0;
+    let isCircled = false;
+    const circleActs = actions.filter(a => a.type === "circle" && a.row === idx);
+    if (circleActs.length > 0) {
+      for (const ca of circleActs) {
+        if (t >= ca.at) {
+          isCircled = true;
+          circleDraw = Math.max(circleDraw, easeOutCubic((t - ca.at) / (ca.duration || 0.38)));
+        }
+      }
+    } else if (actions.length === 0 && idx === fallbackHiIdx && p >= 0.14) {
+      isCircled = true;
+      circleDraw = easeOutCubic((p - 0.14) / 0.20);
+    }
+
+    // 2. Tap press-down + Kiểu A glowing touch dot + expanding ripple
+    let tapP = -1;
+    let isPressed = false;
+    let tapIsToggle = false;
+    const tapActs = actions.filter(a => (a.type === "tap" || a.type === "toggle") && a.row === idx);
+    for (const ta of tapActs) {
+      const aDur = ta.duration || 0.44;
+      if (t >= ta.at && t <= ta.at + aDur) {
+        tapP = (t - ta.at) / aDur;
+        isPressed = tapP < 0.42;
+        if (ta.type === "toggle") tapIsToggle = true;
+      }
+    }
+    if (actions.length === 0 && idx === fallbackHiIdx && p >= 0.36 && p <= 0.62) {
+      tapP = (p - 0.36) / 0.26;
+      isPressed = tapP < 0.38;
+    }
+
+    // 3. Toggle switch (supports both kind:"toggle" and boolean row.toggle, animated by toggle actions)
+    const isToggleRow = row.kind === "toggle" || typeof row.toggle === "boolean";
+    let rightHtml = row.chevron === false ? "" : '<span class="row-chevron">›</span>';
+    if (isToggleRow) {
+      let stateVal = (row.from_on !== undefined ? !!row.from_on : !!row.toggle) ? 1 : 0;
+      const togActs = actions.filter(a => a.type === "toggle" && a.row === idx);
+      if (togActs.length > 0) {
+        for (const tg of togActs) {
+          const fromV = (tg.from !== undefined ? !!tg.from : stateVal > 0.5) ? 1 : 0;
+          const toV = (tg.to !== undefined ? !!tg.to : !fromV) ? 1 : 0;
+          if (t >= tg.at) {
+            const tp = easeOutCubic((t - tg.at) / (tg.duration || 0.34));
+            stateVal = lerp(fromV, toV, tp);
+          } else {
+            stateVal = fromV;
+          }
+        }
+      } else if (actions.length === 0 && idx === fallbackHiIdx && row.to_on !== undefined) {
+        const fromV = row.from_on ? 1 : 0;
+        const toV = row.to_on ? 1 : 0;
+        stateVal = lerp(fromV, toV, easeOutCubic((p - 0.42) / 0.26));
+      }
       const knobX = lerp(5, 49, stateVal);
-      const trackBg = stateVal > 0.5
-        ? (scene.platform === "ios" ? "#22c55e" : "#2563eb")
-        : "#cbd5e1";
+      const onHex = scene.platform === "ios" ? "#22c55e" : "#2563eb";
+      const trackBg = mixHexColor("#cbd5e1", onHex, stateVal);
       rightHtml = `
         <div class="toggle-track" style="background:${trackBg}">
           <div class="toggle-knob" style="left:${knobX.toFixed(1)}px"></div>
         </div>
       `;
     } else if (row.value) {
-      rightHtml = `<span style="font-size:25px;color:#64748b;font-weight:600;margin-right:8px">${row.value}</span><span class="row-chevron">›</span>`;
+      const valColor = (isCircled || spotlightRow === idx) ? "#e11d2e" : "#64748b";
+      const chev = row.chevron === false ? "" : '<span class="row-chevron">›</span>';
+      rightHtml = `<span style="font-size:25px;color:${valColor};font-weight:700;margin-right:8px">${row.value}</span>${chev}`;
     }
 
-    const hiRing = (isHi && p >= 0.16)
-      ? `<div class="highlight-ring" style="opacity:${easeOutCubic((p - 0.16) / 0.18).toFixed(2)}"></div>`
-      : "";
-    const ripple = (isHi && rippleP >= 0)
-      ? `<div class="tap-ripple" style="right:${row.kind === 'toggle' ? '26px' : '110px'};top:50%;transform:translate(0,-50%) scale(${lerp(0.55, 1.55, rippleP).toFixed(2)});opacity:${(1 - rippleP).toFixed(2)}"></div>`
-      : "";
+    // 4. Spotlight & press transforms
+    let rowOpacity = 1;
+    let rowScale = 1;
+    let extraClass = isCircled ? "highlighted" : "";
+    if (spotlightRow >= 0 && spotlightStrength > 0) {
+      if (spotlightRow === idx) {
+        rowScale = lerp(1.0, 1.035, spotlightStrength);
+        extraClass += " spotlight-focus";
+      } else {
+        rowOpacity = lerp(1.0, 0.38, spotlightStrength);
+      }
+    }
+    if (isPressed) {
+      rowScale *= 0.972;
+      extraClass += " pressed";
+    }
+
+    const svgCircle = circleDraw > 0.01 ? renderSvgCircleStroke(circleDraw) : "";
+    let touchEffects = "";
+    if (tapP >= 0) {
+      const posRight = (isToggleRow || tapIsToggle) ? "76px" : "120px";
+      const rippleScale = lerp(0.5, 1.75, tapP).toFixed(2);
+      const rippleOp = Math.max(0, 1 - tapP).toFixed(2);
+      const dotScale = tapP < 0.35 ? lerp(1.15, 0.82, tapP / 0.35) : lerp(0.82, 1.0, (tapP - 0.35) / 0.65);
+      const dotOp = tapP > 0.72 ? Math.max(0, 1 - (tapP - 0.72) / 0.28) : 1;
+      touchEffects = `
+        <div class="tap-ripple" style="right:${posRight};top:50%;transform:translate(50%,-50%) scale(${rippleScale});opacity:${rippleOp}"></div>
+        <div class="touch-dot" style="right:${posRight};top:50%;transform:translate(50%,-50%) scale(${dotScale.toFixed(2)});opacity:${dotOp.toFixed(2)}"></div>
+      `;
+    }
 
     return `
-      <div class="settings-row ${isHi ? 'highlighted' : ''}">
+      <div class="settings-row ${extraClass}" style="opacity:${rowOpacity.toFixed(2)};transform:scale(${rowScale.toFixed(3)})">
         <div class="row-icon" style="background:${bgColor}">${row.icon || '⚙'}</div>
         <div class="row-text">
           <div class="row-title">${row.title}</div>
           ${row.desc ? `<div class="row-desc">${row.desc}</div>` : ''}
         </div>
         ${rightHtml}
-        ${hiRing}
-        ${ripple}
+        ${svgCircle}
+        ${touchEffects}
       </div>
     `;
   }).join("");
 
-  const translateY = lerp(42, 0, enter);
+  // Authentic iOS/Android page transition (push from right, pop from left, or subtle slide-up)
+  const trans = scene.transition || "push";
+  let enterTransform = `translateY(${lerp(36, 0, enter).toFixed(1)}px)`;
+  if (trans === "push") enterTransform = `translateX(${lerp(130, 0, enter).toFixed(1)}px)`;
+  else if (trans === "pop") enterTransform = `translateX(${lerp(-100, 0, enter).toFixed(1)}px)`;
+
   return `
     ${renderStatusBar(scene.platform || "android", false)}
-    <div style="transform:translateY(${translateY.toFixed(1)}px);opacity:${enter.toFixed(2)};display:flex;flex-direction:column;flex:1">
+    <div style="transform:${enterTransform};opacity:${enter.toFixed(2)};display:flex;flex-direction:column;flex:1;overflow:hidden">
       <div class="nav-header">
         ${scene.show_back !== false ? '<span class="nav-back">‹</span>' : ''}
         <div class="nav-title">${scene.header || "Cài đặt"}</div>
       </div>
       ${scene.section_label ? `<div class="nav-sub">${scene.section_label}</div>` : ''}
-      <div class="settings-body">
-        <div class="settings-card">${rowsHtml}</div>
+      <div class="settings-body" style="overflow:hidden">
+        <div class="settings-card" style="transform:translateY(${(-scrollY).toFixed(1)}px)">${rowsHtml}</div>
       </div>
     </div>
   `;
@@ -1218,7 +1385,7 @@ function renderSummaryScene(scene, p) {
   `;
 }
 
-window.renderScene = function(scene, progress) {
+window.renderScene = function(scene, progress, elapsedSec) {
   const p = Math.max(0, Math.min(1, progress));
   const mood = scene.mood || "";
   const isDark = ["quick_settings", "power_twist", "radar_map", "summary_cta", "app_home", "tiktok_share_popup"].includes(scene.type);
@@ -1231,7 +1398,7 @@ window.renderScene = function(scene, progress) {
   else if (scene.type === "tiktok_share_popup") inner = renderTikTokSharePopupScene(scene, p);
   else if (scene.type === "app_switch_compare") inner = renderAppSwitchCompareScene(scene, p);
   else if (scene.type === "ios_update_screen") inner = renderIosUpdateScene(scene, p);
-  else inner = renderSettingsScene(scene, p);
+  else inner = renderSettingsScene(scene, p, elapsedSec);
 
   let sidePulses = "";
   if (scene.type === "power_twist") {
@@ -1268,6 +1435,18 @@ window.renderScene = function(scene, progress) {
 
 def _is_continuous_scene(scene_type: str) -> bool:
     return scene_type in {"radar_map", "power_twist", "quick_settings"}
+
+
+def _is_frame_in_action_motion(actions: list[dict[str, Any]], elapsed_sec: float) -> bool:
+    """Return True if elapsed_sec falls inside scene entrance or any live micro-interaction window."""
+    if elapsed_sec <= 0.34:
+        return True
+    for act in actions:
+        at = float(act.get("at", 0.0))
+        dur = float(act.get("duration", 0.55))
+        if (at - 0.05) <= elapsed_sec <= (at + dur + 0.08):
+            return True
+    return False
 
 
 def _load_avatar_data_uri(cfg: dict[str, Any]) -> str:
@@ -1364,13 +1543,14 @@ def render_phone_video(
                 if channel_handle and "channel_handle" not in sc:
                     sc["channel_handle"] = channel_handle
             n_frames = max(1, int(round(timing["duration"] * fps)))
+            actions = sc.get("actions") or []
 
             if _is_continuous_scene(sc.get("type", "")):
                 loop_frames = min(n_frames, int(fps * 1.5))
                 loop_bufs: list[bytes] = []
                 for lf in range(loop_frames):
                     prog = lf / max(1, loop_frames - 1)
-                    page.evaluate("([s, p]) => window.renderScene(s, p)", [sc, prog])
+                    page.evaluate("([s, p, e]) => window.renderScene(s, p, e)", [sc, prog, lf / fps])
                     loop_bufs.append(page.screenshot(type="jpeg", quality=92))
                 for f in range(n_frames):
                     proc.stdin.write(loop_bufs[f % loop_frames])
@@ -1378,9 +1558,13 @@ def render_phone_video(
                 last_buf: bytes | None = None
                 for f in range(n_frames):
                     prog = f / max(1, n_frames - 1)
-                    in_motion = (prog <= 0.30) or (0.35 <= prog <= 0.80) or (f == 0) or (f == n_frames - 1)
+                    elapsed_sec = f / fps
+                    if actions:
+                        in_motion = _is_frame_in_action_motion(actions, elapsed_sec) or (f == 0) or (f == n_frames - 1)
+                    else:
+                        in_motion = (prog <= 0.30) or (0.35 <= prog <= 0.80) or (f == 0) or (f == n_frames - 1)
                     if in_motion or last_buf is None:
-                        page.evaluate("([s, p]) => window.renderScene(s, p)", [sc, prog])
+                        page.evaluate("([s, p, e]) => window.renderScene(s, p, e)", [sc, prog, elapsed_sec])
                         last_buf = page.screenshot(type="jpeg", quality=92)
                     proc.stdin.write(last_buf)
 

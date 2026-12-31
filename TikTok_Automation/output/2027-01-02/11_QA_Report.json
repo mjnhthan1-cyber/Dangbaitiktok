@@ -207,8 +207,77 @@
       "root_cause": "",
       "action_taken": "Đã kiểm duyệt Attempt 3 (hybrid_notebooklm_voice_plus_exact_ui): giọng NotebookLM tự nhiên + nhạc nền khớp 1:1 với 10 cảnh giao diện iPhone Settings tiếng Việt thật, phụ đề pill đúng chính tả 100%, thẻ kết Bấm Bừa Mà Hay trọn vẹn 46.9s, đạt chuẩn PASS.",
       "preventive_rule": ""
+    },
+    {
+      "attempt": 4,
+      "timestamp": "2026-12-31T19:25:09.972008+07:00",
+      "engine": "hybrid_v4_live_kieu_a",
+      "verdict": "PASS",
+      "total_checks": 8,
+      "failed_count": 0,
+      "checks": [
+        {
+          "time": "0.0s-6.9s",
+          "voice": "Đi mua iPhone cũ mà quên kiểm tra đúng ba chỗ này là cực dễ mất tiền oan vì máy Lock, lỗi nguồn hay iCloud ẩn!",
+          "screen": "Màn hình cảnh báo iOS (9:41) với 3 thẻ lỗi (Máy Lock, Panic-Full, iCloud ẩn) + thẻ cảnh báo Đỏ-Trắng-Đen. Phụ đề pill rõ nét.",
+          "status": "PASS",
+          "issue": ""
+        },
+        {
+          "time": "6.9s-11.8s",
+          "voice": "Bước một, vào Cài đặt chung, chọn Giới thiệu rồi kéo xuống mục Khóa mạng.",
+          "screen": "8.25s: Màn hình Cài đặt có icon iOS chuẩn màu + công tắc toggle + viền SVG đỏ phát sáng khoanh đúng 'Cài đặt chung'. 10.54s: '< Cài đặt chung' có viền SVG đỏ khoanh đúng 'Giới thiệu'.",
+          "status": "PASS",
+          "issue": ""
+        },
+        {
+          "time": "11.8s-16.6s",
+          "voice": "Hiện Không giới hạn SIM là máy Quốc tế, còn hiện SIM bị khóa là máy Lock.",
+          "screen": "Màn hình '< Giới thiệu' áp dụng spotlight làm mờ các dòng khác, khoanh viền SVG đỏ phát sáng đúng mục 'Khóa mạng — Không giới hạn SIM', không cắt mép hay tràn khung.",
+          "status": "PASS",
+          "issue": ""
+        },
+        {
+          "time": "16.6s-23.0s",
+          "voice": "Bước hai, vào Quyền riêng tư và Bảo mật, chọn Phân tích và Cải tiến, mở Dữ liệu phân tích.",
+          "screen": "18.43s: Màn hình Cài đặt khoanh đỏ đúng 'Quyền riêng tư & Bảo mật'. 21.44s: '< Quyền riêng tư & Bảo mật' hiển thị viền SVG đỏ + điểm chạm phát sáng (touch dot) ngay trên 'Phân tích & Cải tiến'.",
+          "status": "PASS",
+          "issue": ""
+        },
+        {
+          "time": "23.0s-27.5s",
+          "voice": "Nếu không thấy hai dòng panic-full và ResetCounter thì phần cứng đang ổn.",
+          "screen": "Màn hình '< Dữ liệu phân tích' khoanh viền SVG đỏ sắc nét đồng thời cả 2 dòng 'panic-full (0 dòng ✓)' và 'ResetCounter (0 dòng ✓)', log .ips phía dưới rõ ràng, không lệch khung.",
+          "status": "PASS",
+          "issue": ""
+        },
+        {
+          "time": "27.9s-34.0s",
+          "voice": "Bước ba quan trọng nhất: vào Chuyển hoặc đặt lại iPhone, bấm Xóa tất cả nội dung và cài đặt.",
+          "screen": "29.61s: '< Cài đặt chung' khoanh đỏ đúng 'Chuyển hoặc đặt lại iPhone'. 32.45s: '< Chuyển hoặc đặt lại iPhone' khoanh đỏ đúng 'Xóa tất cả nội dung và cài đặt'.",
+          "status": "PASS",
+          "issue": ""
+        },
+        {
+          "time": "34.0s-40.3s",
+          "voice": "Khi máy kích hoạt lên mà không dính iCloud ẩn hay khóa SIM thì mới yên tâm chốt, còn dính là đổi máy khác ngay!",
+          "screen": "Màn hình '< Chuyển hoặc đặt lại iPhone' bật spotlight làm mờ dòng 'Đặt lại', làm nổi bật + khoanh đỏ 'Xóa tất cả nội dung và cài đặt', thanh đáy cảnh báo đổi máy ngay.",
+          "status": "PASS",
+          "issue": ""
+        },
+        {
+          "time": "40.3s-46.9s",
+          "voice": "Lưu ngay lại để lúc đi mua iPhone cũ mở ra test theo nhé. Theo dõi Bấm Bừa Mà Hay để mai bấm tiếp nhé!",
+          "screen": "Thẻ kết thương hiệu Đỏ-Trắng-Đen có avatar kênh, '@bambuamahay', checklist 3 bước và nút CTA 'Theo dõi Bấm Bừa Mà Hay!', kết trọn vẹn 46.9s không cắt chữ.",
+          "status": "PASS",
+          "issue": ""
+        }
+      ],
+      "root_cause": "",
+      "action_taken": "Đã kiểm duyệt Attempt 4 (hybrid_v4_live_kieu_a): đạt 100% C1-C5 và xác nhận đầy đủ hiệu ứng Kiểu A (viền SVG đỏ phát sáng khoanh đúng từng mục, touch dot phát sáng, spotlight focus làm mờ các dòng phụ, icon iOS chuẩn màu, không cắt mép/tràn khung), đạt chuẩn PASS.",
+      "preventive_rule": ""
     }
   ],
   "final_verdict": "PASS",
-  "updated_at": "2026-12-31T19:00:50.904309+07:00"
+  "updated_at": "2026-12-31T19:25:09.972039+07:00"
 }
