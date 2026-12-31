@@ -502,27 +502,37 @@ def detect_and_trim_notebooklm_outro(
     if not frames:
         return {"outro_trimmed": False, "reason": "no_tail_frames", "output_path": str(input_mp4)}
 
-    def is_white_outro_frame(img_path: Path) -> bool:
+    def classify_outro_frame(img_path: Path) -> str:
         im = Image.open(img_path).convert("RGB")
-        pixels = list(im.getdata())
-        total = len(pixels)
-        near_white = sum(1 for r, g, b in pixels if r >= 242 and g >= 242 and b >= 242)
-        return (near_white / max(1, total)) >= 0.88
+        pixels = list(im.get_flattened_data() if hasattr(im, "get_flattened_data") else im.getdata())
+        total = max(1, len(pixels))
+        near_white = sum(1 for r, g, b in pixels if r >= 240 and g >= 240 and b >= 240)
+        if (near_white / total) >= 0.88:
+            return "light"
+        near_dark_bg = sum(
+            1 for r, g, b in pixels
+            if (15 <= r <= 50 and 15 <= g <= 52 and 18 <= b <= 58 and max(r, g, b) - min(r, g, b) <= 14)
+        )
+        if (near_dark_bg / total) >= 0.88:
+            return "dark"
+        return "content"
 
-    # Walk backwards from the end to find contiguous pure-white outro splash
-    flags = [is_white_outro_frame(f) for f in frames]
-    trailing_white = 0
-    for fl in reversed(flags):
-        if fl:
-            trailing_white += 1
-        else:
-            break
+    # Walk backwards from the end matching only the final frame's outro polarity (light or dark)
+    kinds = [classify_outro_frame(f) for f in frames]
+    tail_kind = kinds[-1]
+    trailing_outro = 0
+    if tail_kind in {"light", "dark"}:
+        for k in reversed(kinds):
+            if k == tail_kind:
+                trailing_outro += 1
+            else:
+                break
 
-    trimmed_sec = trailing_white / sample_fps
+    trimmed_sec = trailing_outro / sample_fps
     if trimmed_sec < 1.0 or trimmed_sec > 4.5:
         return {
             "outro_trimmed": False,
-            "reason": f"no_clean_white_outro_detected (tail_white={trimmed_sec:.2f}s)",
+            "reason": f"no_clean_outro_detected (tail_kind={tail_kind}, dur={trimmed_sec:.2f}s)",
             "output_path": str(input_mp4),
         }
 
