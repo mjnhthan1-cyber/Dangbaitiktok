@@ -1,0 +1,12 @@
+# CÁCH KIỂM TRA BẢN iOS HIỆN TẠI TRÊN iPHONE CÓ MƯỢT VÀ PHÙ HỢP CHƯA
+
+## 1. Nguồn tham khảo & Quy tắc bảo toàn
+- Link mẫu: https://www.tiktok.com/@hphone_tragop/video/7655679238485396754
+- Hệ điều hành & sản phẩm bảo toàn 100%: iOS trên iPhone.
+- Các bước cốt lõi bảo toàn 100%: Mở TikTok → chọn 1 video bất kỳ → bấm Chia sẻ → chọn Facebook → bấm Mở trên hộp thoại hệ thống iOS → kiểm tra độ mượt chuyển ứng dụng → mở rộng sang Cài đặt chung → Cập nhật phần mềm và nhắc 3 tiêu chí trước khi lên iOS mới ở clip sau.
+
+## 2. Cơ chế kỹ thuật thực tế
+- Khi nhấn Chia sẻ từ TikTok sang Facebook trên iOS, hệ điều hành thực hiện cơ chế chuyển đổi ứng dụng nhanh (Universal Link / URL Scheme app-switching) đồng thời phân bổ lại RAM và gọi tiến trình Facebook từ nền.
+- Nếu bản iOS hiện tại tương thích tốt với phần cứng chiếc iPhone đó, thao tác bật hộp thoại "TikTok muốn mở Facebook" và trượt sang giao diện Facebook diễn ra tức thì, mượt mà.
+- Ngược lại, nếu xảy ra hiện tượng khựng khung hình, giật lag kéo dài hoặc treo không chuyển qua được, đây là dấu hiệu thực tế cho thấy bản iOS hiện tại đang gây quá tải RAM/hiệu năng hoặc có xung đột phần mềm trên máy.
+- Lưu ý khách quan từ góc độ kỹ thuật: Mẹo này giúp cảm nhận nhanh độ mượt chuyển app; để đánh giá toàn diện một bản iOS nên kết hợp theo dõi thêm tình trạng pin, nhiệt độ máy sau 2–3 ngày sử dụng và kiểm tra mục Cài đặt → Cài đặt chung → Cập nhật phần mềm trước khi nâng cấp.

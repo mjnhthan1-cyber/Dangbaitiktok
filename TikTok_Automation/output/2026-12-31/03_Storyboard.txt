@@ -1,0 +1,124 @@
+STORYBOARD VIDEO: Cách kiểm tra bản iOS trên iPhone có thật sự mượt và phù hợp chưa
+NỀN TẢNG THIẾT BỊ: IOS
+============================================================
+
+Cảnh 01 | HOOK 3 GIÂY MỚI | Loại: app_home
+  - Lời thoại: Dùng iPhone lâu rồi, bạn có chắc bản iOS hiện tại đang thật sự mượt với máy mình không? Thử ngay mẹo 10 giây này nha!
+  - Hình ảnh: Màn hình chính iPhone thực tế (tông Đỏ-Trắng-Đen), khung đỏ highlight biểu tượng TikTok.
+  - SFX: tap
+
+Cảnh 02 | BƯỚC 1 - CHIA SẺ SANG FACEBOOK | Loại: tiktok_share_popup
+  - Lời thoại: Đầu tiên bạn mở TikTok, chọn một video bất kỳ, bấm vào nút Chia sẻ rồi chọn biểu tượng Facebook.
+  - Hình ảnh: Giao diện TikTok trên iPhone, highlight nút Chia sẻ và trượt bảng Share sheet lên chọn Facebook.
+  - SFX: tap
+
+Cảnh 03 | BƯỚC 2 - BẤM MỞ TRÊN HỘP THOẠI iOS | Loại: tiktok_share_popup
+  - Lời thoại: Khi iPhone hiện thông báo TikTok muốn mở Facebook, bạn bấm ngay nút Mở.
+  - Hình ảnh: Hộp thoại hệ thống iOS thực tế '"TikTok" muốn mở "Facebook"', highlight đỏ nút Mở kèm hiệu ứng chạm.
+  - SFX: toggle
+
+Cảnh 04 | ĐỌC KẾT QUẢ MƯỢT HAY KHỰNG | Loại: app_switch_compare
+  - Lời thoại: Nếu máy trượt sang Facebook mượt ngay không trễ, bản iOS này đang cực kỳ hợp máy. Còn nếu bị khựng, giật hay đứng không qua nổi, thì bản iOS đó chưa thật sự tối ưu đâu nha!
+  - Hình ảnh: Giao diện Facebook trượt mượt trên iPhone kèm 2 thẻ so sánh trực quan Mượt ngay vs Bị khựng giật và chú thích kỹ thuật.
+  - SFX: alert
+  - Chú thích đáy màn hình: Mẹo kiểm tra nhanh phản hồi chuyển app & RAM trên iOS. Nên theo dõi thêm pin và nhiệt độ máy.
+
+Cảnh 05 | LƯU Ý CẬP NHẬT iOS & HẸN CLIP SAU | Loại: ios_update_screen
+  - Lời thoại: Còn bạn nào đang định vào Cập nhật phần mềm để lên iOS mới, nhớ kiểm tra đủ 3 tiêu chí vàng mình sẽ bật mí ở clip sau nhé!
+  - Hình ảnh: Màn hình Cài đặt chung > Cập nhật phần mềm trên iPhone kèm thẻ cảnh báo đỏ Đừng vội bấm.
+  - SFX: tap
+
+Cảnh 06 | KẾT + CTA KÊNH BẤM BỪA MÀ HAY | Loại: summary_cta
+  - Lời thoại: Thử ngay trên iPhone của bạn xem có mượt không rồi bình luận bên dưới. Theo dõi Bấm Bừa Mà Hay để mai bấm tiếp nhé!
+  - Hình ảnh: Thẻ kết tông Đỏ-Trắng-Đen gắn Avatar thật của kênh @bambuamahay, tóm tắt 2 bước và nút CTA cố định.
+  - SFX: success
+
+--- STORYBOARD_JSON ---
+[
+  {
+    "id": "s01_hook",
+    "beat": "HOOK 3 GIÂY MỚI",
+    "type": "app_home",
+    "mood": "danger",
+    "step_badge": "TEST NHANH iOS TRÊN iPHONE",
+    "narration": "Dùng iPhone lâu rồi, bạn có chắc bản iOS hiện tại đang thật sự mượt với máy mình không? Thử ngay mẹo 10 giây này nha!",
+    "visual_note": "Màn hình chính iPhone thực tế (tông Đỏ-Trắng-Đen), khung đỏ highlight biểu tượng TikTok.",
+    "sfx": "tap",
+    "sfx_at_ratio": 0.65,
+    "pause_after": 0.16,
+    "highlight_index": 4
+  },
+  {
+    "id": "s02_tiktok_share",
+    "beat": "BƯỚC 1 - CHIA SẺ SANG FACEBOOK",
+    "type": "tiktok_share_popup",
+    "stage": "share_sheet",
+    "mood": "",
+    "step_badge": "BƯỚC 1 / 2",
+    "narration": "Đầu tiên bạn mở TikTok, chọn một video bất kỳ, bấm vào nút Chia sẻ rồi chọn biểu tượng Facebook.",
+    "visual_note": "Giao diện TikTok trên iPhone, highlight nút Chia sẻ và trượt bảng Share sheet lên chọn Facebook.",
+    "sfx": "tap",
+    "sfx_at_ratio": 0.55,
+    "pause_after": 0.14
+  },
+  {
+    "id": "s03_ios_open_popup",
+    "beat": "BƯỚC 2 - BẤM MỞ TRÊN HỘP THOẠI iOS",
+    "type": "tiktok_share_popup",
+    "stage": "ios_alert",
+    "mood": "",
+    "step_badge": "BƯỚC 2 / 2",
+    "narration": "Khi iPhone hiện thông báo TikTok muốn mở Facebook, bạn bấm ngay nút Mở.",
+    "visual_note": "Hộp thoại hệ thống iOS thực tế '\"TikTok\" muốn mở \"Facebook\"', highlight đỏ nút Mở kèm hiệu ứng chạm.",
+    "sfx": "toggle",
+    "sfx_at_ratio": 0.55,
+    "pause_after": 0.14
+  },
+  {
+    "id": "s04_compare_result",
+    "beat": "ĐỌC KẾT QUẢ MƯỢT HAY KHỰNG",
+    "type": "app_switch_compare",
+    "mood": "",
+    "step_badge": "KIỂM TRA ĐỘ MƯỢT iOS",
+    "narration": "Nếu máy trượt sang Facebook mượt ngay không trễ, bản iOS này đang cực kỳ hợp máy. Còn nếu bị khựng, giật hay đứng không qua nổi, thì bản iOS đó chưa thật sự tối ưu đâu nha!",
+    "visual_note": "Giao diện Facebook trượt mượt trên iPhone kèm 2 thẻ so sánh trực quan Mượt ngay vs Bị khựng giật và chú thích kỹ thuật.",
+    "sfx": "alert",
+    "sfx_at_ratio": 0.58,
+    "pause_after": 0.18,
+    "good_desc": "Phản hồi chuyển ứng dụng nhanh, iOS đang chạy ổn định với phần cứng iPhone.",
+    "bad_desc": "Khựng, giật hoặc treo không chuyển qua được → iOS chưa tối ưu cho máy.",
+    "footnote": "Mẹo kiểm tra nhanh phản hồi chuyển app & RAM trên iOS. Nên theo dõi thêm pin và nhiệt độ máy."
+  },
+  {
+    "id": "s05_ios_update_teaser",
+    "beat": "LƯU Ý CẬP NHẬT iOS & HẸN CLIP SAU",
+    "type": "ios_update_screen",
+    "mood": "",
+    "step_badge": "LƯU Ý CẬP NHẬT iOS",
+    "narration": "Còn bạn nào đang định vào Cập nhật phần mềm để lên iOS mới, nhớ kiểm tra đủ 3 tiêu chí vàng mình sẽ bật mí ở clip sau nhé!",
+    "visual_note": "Màn hình Cài đặt chung > Cập nhật phần mềm trên iPhone kèm thẻ cảnh báo đỏ Đừng vội bấm.",
+    "sfx": "tap",
+    "sfx_at_ratio": 0.45,
+    "pause_after": 0.16,
+    "ios_version": "iOS 26.5",
+    "teaser_text": "⚠ Đừng vội lên iOS mới! Đón xem 3 tiêu chí vàng ở clip kế tiếp."
+  },
+  {
+    "id": "s06_cta",
+    "beat": "KẾT + CTA KÊNH BẤM BỪA MÀ HAY",
+    "type": "summary_cta",
+    "mood": "success",
+    "step_badge": "BẤM THÌ BỪA, MẸO THÌ CHUẨN!",
+    "narration": "Thử ngay trên iPhone của bạn xem có mượt không rồi bình luận bên dưới. Theo dõi Bấm Bừa Mà Hay để mai bấm tiếp nhé!",
+    "visual_note": "Thẻ kết tông Đỏ-Trắng-Đen gắn Avatar thật của kênh @bambuamahay, tóm tắt 2 bước và nút CTA cố định.",
+    "sfx": "success",
+    "sfx_at_ratio": 0.25,
+    "pause_after": 0.45,
+    "heading": "Bấm Bừa Mà Hay",
+    "items": [
+      "TikTok → Chia sẻ → Facebook → Mở",
+      "Mượt ngay = iOS hợp máy"
+    ],
+    "cta_text": "Theo dõi Bấm Bừa Mà Hay để mai bấm tiếp nhé!"
+  }
+]

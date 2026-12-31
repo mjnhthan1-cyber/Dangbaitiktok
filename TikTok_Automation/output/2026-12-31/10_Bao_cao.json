@@ -1,0 +1,81 @@
+{
+  "date": "2026-12-31",
+  "mode": "hybrid_mode_b_with_notebooklm_pack",
+  "title": "Cách kiểm tra bản iOS trên iPhone có thật sự mượt và phù hợp chưa",
+  "source": "https://www.tiktok.com/@hphone_tragop/video/7655679238485396754",
+  "voice": "vi-VN-HoaiMyNeural",
+  "files_written": {
+    "01_Noi_dung_chuyen_sau.txt": "/home/antigravity/mjnhthan1-cyber/Dangbaitiktok/TikTok_Automation/output/2026-12-31/01_Noi_dung_chuyen_sau.txt",
+    "02_Kich_ban_video.txt": "/home/antigravity/mjnhthan1-cyber/Dangbaitiktok/TikTok_Automation/output/2026-12-31/02_Kich_ban_video.txt",
+    "03_Storyboard.txt": "/home/antigravity/mjnhthan1-cyber/Dangbaitiktok/TikTok_Automation/output/2026-12-31/03_Storyboard.txt",
+    "04_Prompt_hinh_anh.txt": "/home/antigravity/mjnhthan1-cyber/Dangbaitiktok/TikTok_Automation/output/2026-12-31/04_Prompt_hinh_anh.txt",
+    "05_Prompt_chu_de.txt": "/home/antigravity/mjnhthan1-cyber/Dangbaitiktok/TikTok_Automation/output/2026-12-31/05_Prompt_chu_de.txt",
+    "08_Caption.txt": "/home/antigravity/mjnhthan1-cyber/Dangbaitiktok/TikTok_Automation/output/2026-12-31/08_Caption.txt",
+    "09_Nguon_tham_khao.txt": "/home/antigravity/mjnhthan1-cyber/Dangbaitiktok/TikTok_Automation/output/2026-12-31/09_Nguon_tham_khao.txt"
+  },
+  "audio_duration_sec": 45.342,
+  "postprod": {
+    "output_video": "/home/antigravity/mjnhthan1-cyber/Dangbaitiktok/TikTok_Automation/output/2026-12-31/07_Video_TikTok.mp4",
+    "probe": {
+      "path": "/home/antigravity/mjnhthan1-cyber/Dangbaitiktok/TikTok_Automation/output/2026-12-31/07_Video_TikTok.mp4",
+      "duration": 45.33,
+      "size_bytes": 3718877,
+      "width": 1080,
+      "height": 1920,
+      "aspect_ratio": 0.5625,
+      "video_codec": "h264",
+      "audio_codec": "aac",
+      "has_audio": true
+    },
+    "outro_trim": {
+      "outro_trimmed": false,
+      "reason": "disabled"
+    },
+    "subtitle_chunks": 43,
+    "quality_checks": {
+      "resolution_1080x1920": true,
+      "codec_h264": true,
+      "audio_aac": true,
+      "duration_under_60s": true,
+      "subtitles_burned": true
+    },
+    "passed": true
+  },
+  "google_drive": {
+    "folder_id": "1xElKgIV8ISHDkyHkXhugmlgL2Ij3yUlM",
+    "folder_url": "https://drive.google.com/drive/folders/1xElKgIV8ISHDkyHkXhugmlgL2Ij3yUlM",
+    "files": {
+      "01_Noi_dung_chuyen_sau.txt": {
+        "name": "01_Noi_dung_chuyen_sau.txt",
+        "file_id": "1mSJ8c5sFaqBEoMlCSeZFBoLIHOX7pA98",
+        "url": "https://drive.google.com/file/d/1mSJ8c5sFaqBEoMlCSeZFBoLIHOX7pA98/view"
+      },
+      "02_Kich_ban_video.txt": {
+        "name": "02_Kich_ban_video.txt",
+        "file_id": "1z3ZIHbJ1rCQ4nDiUhoDQtAO_7glynMTc",
+        "url": "https://drive.google.com/file/d/1z3ZIHbJ1rCQ4nDiUhoDQtAO_7glynMTc/view"
+      },
+      "03_Storyboard.txt": {
+        "name": "03_Storyboard.txt",
+        "file_id": "1VdSov3pXWbBlyt_udFJtTeIYDGnCkRvs",
+        "url": "https://drive.google.com/file/d/1VdSov3pXWbBlyt_udFJtTeIYDGnCkRvs/view"
+      },
+      "05_Prompt_chu_de.txt": {
+        "name": "05_Prompt_chu_de.txt",
+        "file_id": "1Rxvb1fMT0yCd3z1uUujVUqlFmx_SMt0m",
+        "url": "https://drive.google.com/file/d/1Rxvb1fMT0yCd3z1uUujVUqlFmx_SMt0m/view"
+      },
+      "07_Video_TikTok.mp4": {
+        "name": "07_Video_TikTok.mp4",
+        "file_id": "1dYjRHe3yuCggwJYF_6MOfkdQH4zBIML9",
+        "url": "https://drive.google.com/file/d/1dYjRHe3yuCggwJYF_6MOfkdQH4zBIML9/view"
+      },
+      "08_Caption.txt": {
+        "name": "08_Caption.txt",
+        "file_id": "1O2vjIFbWGjfbJyBc-WS5AwiIeCOZ4qtw",
+        "url": "https://drive.google.com/file/d/1O2vjIFbWGjfbJyBc-WS5AwiIeCOZ4qtw/view"
+      }
+    }
+  },
+  "status": "ready_for_manual_upload"
+}

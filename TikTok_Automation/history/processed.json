@@ -12,6 +12,19 @@
       "tiktok_url": "",
       "created_at": "2026-12-30T22:19:21.826312+07:00",
       "updated_at": "2026-12-30T22:22:19.932402+07:00"
+    },
+    {
+      "source": "https://www.tiktok.com/@hphone_tragop/video/7655679238485396754",
+      "source_key": "tiktok:7655679238485396754",
+      "title": "Cách kiểm tra bản iOS trên iPhone có thật sự mượt và phù hợp chưa",
+      "date": "2026-12-31",
+      "mode": "mode_b_phone_sim",
+      "status": "ready_for_manual_upload",
+      "output_dir": "TikTok_Automation/output/2026-12-31",
+      "drive_video_url": "https://drive.google.com/file/d/1dYjRHe3yuCggwJYF_6MOfkdQH4zBIML9/view",
+      "tiktok_url": "",
+      "created_at": "2026-12-31T11:19:59.145287+07:00",
+      "updated_at": "2026-12-31T11:22:15.840865+07:00"
     }
   ]
 }

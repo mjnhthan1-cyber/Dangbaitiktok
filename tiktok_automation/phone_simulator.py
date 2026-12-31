@@ -524,17 +524,304 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     left: 50%;
     transform: translateX(-50%);
     width: 920px;
-    background: rgba(8, 15, 28, 0.88);
-    border: 2px solid rgba(148, 163, 184, 0.45);
+    background: rgba(8, 10, 14, 0.90);
+    border: 2px solid rgba(225, 29, 46, 0.55);
     border-radius: 22px;
     padding: 18px 28px;
     text-align: center;
     font-size: 26px;
     font-weight: 600;
     line-height: 1.38;
-    color: #f1f5f9;
+    color: #f8fafc;
     z-index: 40;
-    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65);
+  }
+
+  /* Realistic iOS Home / App Grid */
+  .ios-home {
+    flex: 1;
+    background: linear-gradient(160deg, #171923 0%, #241218 52%, #0d0f15 100%);
+    padding: 36px 34px 28px 34px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .ios-search-pill {
+    background: rgba(255,255,255,0.14);
+    border-radius: 24px;
+    padding: 16px 26px;
+    font-size: 25px;
+    color: rgba(255,255,255,0.82);
+    text-align: center;
+    font-weight: 600;
+  }
+  .app-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 28px 18px;
+    margin-top: 26px;
+  }
+  .app-item {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 4px;
+    border-radius: 24px;
+  }
+  .app-icon {
+    width: 112px;
+    height: 112px;
+    border-radius: 26px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 46px;
+    font-weight: 900;
+    color: #fff;
+    box-shadow: 0 10px 24px rgba(0,0,0,0.4);
+  }
+  .app-name { font-size: 22px; color: #f8fafc; font-weight: 600; text-align: center; }
+  .ios-dock {
+    background: rgba(255,255,255,0.14);
+    border-radius: 40px;
+    padding: 20px 24px;
+    display: flex;
+    justify-content: space-around;
+  }
+  .dock-icon {
+    width: 96px; height: 96px; border-radius: 24px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 42px; color: #fff; font-weight: 800;
+  }
+
+  /* Realistic TikTok Player + Share Sheet + Native iOS Alert */
+  .tt-player {
+    flex: 1;
+    position: relative;
+    background: linear-gradient(180deg, #16181f 0%, #242733 48%, #0e1015 100%);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .tt-top-tabs {
+    display: flex;
+    justify-content: center;
+    gap: 32px;
+    padding: 18px 0;
+    font-size: 26px;
+    font-weight: 700;
+    color: rgba(255,255,255,0.65);
+  }
+  .tt-top-tabs .active { color: #fff; border-bottom: 4px solid #fff; padding-bottom: 6px; }
+  .tt-sidebar {
+    position: absolute;
+    right: 22px;
+    bottom: 240px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 26px;
+    z-index: 4;
+  }
+  .tt-action {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    font-size: 20px;
+    font-weight: 700;
+    color: #fff;
+    padding: 8px;
+    border-radius: 18px;
+  }
+  .tt-action-icon {
+    width: 66px; height: 66px; border-radius: 50%;
+    background: rgba(255,255,255,0.14);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 32px;
+  }
+  .tt-video-card {
+    margin: 24px 36px auto 36px;
+    background: rgba(255,255,255,0.06);
+    border: 1.5px solid rgba(255,255,255,0.12);
+    border-radius: 28px;
+    padding: 36px 28px;
+    text-align: center;
+  }
+  .tt-share-sheet {
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    background: #ffffff;
+    color: #111827;
+    border-radius: 34px 34px 0 0;
+    padding: 24px 26px 38px 26px;
+    box-shadow: 0 -16px 50px rgba(0,0,0,0.55);
+    z-index: 12;
+  }
+  .sheet-title { text-align: center; font-size: 27px; font-weight: 800; color: #111827; margin-bottom: 22px; }
+  .sheet-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
+  .sheet-app {
+    position: relative;
+    display: flex; flex-direction: column; align-items: center; gap: 10px;
+    padding: 10px 4px; border-radius: 20px;
+  }
+  .sheet-circle {
+    width: 86px; height: 86px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 38px; font-weight: 900; color: #fff;
+  }
+  .sheet-name { font-size: 20px; font-weight: 700; color: #1f2937; text-align: center; }
+
+  /* Native iOS System Alert Dialog */
+  .ios-alert-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.55);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 25;
+  }
+  .ios-alert-box {
+    width: 540px;
+    background: rgba(248, 249, 252, 0.97);
+    color: #09090b;
+    border-radius: 30px;
+    overflow: hidden;
+    box-shadow: 0 24px 60px rgba(0,0,0,0.55);
+  }
+  .ios-alert-body {
+    padding: 36px 28px 30px 28px;
+    text-align: center;
+    font-size: 30px;
+    font-weight: 700;
+    line-height: 1.35;
+  }
+  .ios-alert-btns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border-top: 1.5px solid #d1d5db;
+  }
+  .ios-alert-btn {
+    position: relative;
+    padding: 24px 12px;
+    text-align: center;
+    font-size: 30px;
+    font-weight: 600;
+    color: #007aff;
+  }
+  .ios-alert-btn:first-child { border-right: 1.5px solid #d1d5db; }
+  .ios-alert-btn.primary { font-weight: 800; }
+
+  /* Realistic Facebook App Switch & Performance Evaluation */
+  .fb-screen {
+    flex: 1;
+    background: #f0f2f5;
+    color: #050505;
+    display: flex;
+    flex-direction: column;
+  }
+  .fb-topbar {
+    background: #ffffff;
+    padding: 18px 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1.5px solid #e4e6eb;
+  }
+  .fb-logo { font-size: 44px; font-weight: 900; color: #1877f2; letter-spacing: -1.2px; }
+  .fb-composer {
+    background: #ffffff;
+    margin-top: 12px;
+    padding: 20px 26px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    font-size: 24px;
+    color: #65676b;
+  }
+  .fb-avatar-dot { width: 58px; height: 58px; border-radius: 50%; background: #e4e6eb; }
+  .eval-stack {
+    padding: 26px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    margin-top: 10px;
+  }
+  .eval-card {
+    background: #ffffff;
+    border-radius: 26px;
+    padding: 26px;
+    border-left: 10px solid #22c55e;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+  }
+  .eval-card.bad { border-left-color: #e11d2e; }
+  .eval-head { font-size: 31px; font-weight: 800; color: #09090b; margin-bottom: 8px; }
+  .eval-body { font-size: 24px; color: #374151; line-height: 1.38; }
+
+  /* Authentic iOS Software Update Screen */
+  .ios-update-card {
+    background: #ffffff;
+    border-radius: 28px;
+    padding: 28px;
+    box-shadow: 0 4px 18px rgba(0,0,0,0.06);
+  }
+  .ios-ver-head { display: flex; align-items: center; gap: 20px; margin-bottom: 18px; }
+  .ios-ver-badge {
+    width: 82px; height: 82px; border-radius: 20px;
+    background: linear-gradient(135deg, #111827, #374151);
+    color: #fff; font-size: 28px; font-weight: 900;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .ios-btn-primary {
+    margin-top: 22px;
+    background: #007aff;
+    color: #ffffff;
+    font-size: 28px;
+    font-weight: 700;
+    text-align: center;
+    padding: 20px;
+    border-radius: 18px;
+  }
+  .ios-teaser-banner {
+    margin-top: 20px;
+    background: rgba(225, 29, 46, 0.10);
+    border: 2.5px solid #e11d2e;
+    border-radius: 22px;
+    padding: 20px 24px;
+    color: #991b1b;
+    font-size: 25px;
+    font-weight: 800;
+    text-align: center;
+    line-height: 1.35;
+  }
+
+  /* Real channel avatar in summary CTA */
+  .channel-avatar-ring {
+    width: 176px;
+    height: 176px;
+    border-radius: 50%;
+    padding: 6px;
+    background: linear-gradient(135deg, #e11d2e, #facc15);
+    box-shadow: 0 16px 44px rgba(225, 29, 46, 0.52);
+  }
+  .channel-avatar-img {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    display: block;
+    background: #000;
+  }
+  .channel-handle {
+    font-size: 27px;
+    font-weight: 800;
+    color: #ff4d57;
+    letter-spacing: 0.5px;
   }
 </style>
 </head>
@@ -721,16 +1008,210 @@ function renderRadarScene(scene, p) {
   `;
 }
 
+function renderAppHomeScene(scene, p) {
+  const enter = easeOutCubic(p / 0.24);
+  const rippleP = (p >= 0.42 && p <= 0.72) ? (p - 0.42) / 0.30 : -1;
+  const apps = scene.apps || [
+    { name: "Cài đặt", icon: "⚙", bg: "linear-gradient(135deg,#6b7280,#374151)" },
+    { name: "Ảnh", icon: "🖼", bg: "linear-gradient(135deg,#f59e0b,#ef4444)" },
+    { name: "Zalo", icon: "Z", bg: "linear-gradient(135deg,#0068ff,#0052cc)" },
+    { name: "Facebook", icon: "f", bg: "linear-gradient(135deg,#1877f2,#0d5bd9)" },
+    { name: "TikTok", icon: "♪", bg: "linear-gradient(135deg,#09090b,#18181b)" },
+    { name: "YouTube", icon: "▶", bg: "linear-gradient(135deg,#ef4444,#b91c1c)" },
+    { name: "Safari", icon: "🧭", bg: "linear-gradient(135deg,#38bdf8,#2563eb)" },
+    { name: "App Store", icon: "A", bg: "linear-gradient(135deg,#0ea5e9,#1d4ed8)" },
+  ];
+  const gridHtml = apps.map((app, idx) => {
+    const isHi = idx === (scene.highlight_index ?? 4);
+    const ring = (isHi && p >= 0.18)
+      ? `<div class="highlight-ring" style="inset:-2px;border-radius:26px;opacity:${easeOutCubic((p - 0.18) / 0.2).toFixed(2)}"></div>`
+      : "";
+    const ripple = (isHi && rippleP >= 0)
+      ? `<div class="tap-ripple" style="left:50%;top:42%;transform:translate(-50%,-50%) scale(${lerp(0.55, 1.55, rippleP).toFixed(2)});opacity:${(1 - rippleP).toFixed(2)}"></div>`
+      : "";
+    return `
+      <div class="app-item">
+        <div class="app-icon" style="background:${app.bg}">${app.icon}</div>
+        <div class="app-name">${app.name}</div>
+        ${ring}
+        ${ripple}
+      </div>
+    `;
+  }).join("");
+
+  return `
+    ${renderStatusBar(scene.platform || "ios", true)}
+    <div class="ios-home" style="opacity:${enter.toFixed(2)}">
+      <div>
+        <div class="ios-search-pill">🔍 Thư viện ứng dụng</div>
+        <div class="app-grid">${gridHtml}</div>
+      </div>
+      <div class="ios-dock">
+        <div class="dock-icon" style="background:#22c55e">📞</div>
+        <div class="dock-icon" style="background:#38bdf8">🧭</div>
+        <div class="dock-icon" style="background:#10b981">💬</div>
+        <div class="dock-icon" style="background:#e11d2e">🎵</div>
+      </div>
+    </div>
+  `;
+}
+
+function renderTikTokSharePopupScene(scene, p) {
+  const stage = scene.stage || "share_sheet"; // "share_sheet" | "ios_alert"
+  const sheetY = stage === "share_sheet" ? lerp(420, 0, easeOutCubic(p / 0.30)) : 0;
+  const rippleP = (p >= 0.45 && p <= 0.78) ? (p - 0.45) / 0.33 : -1;
+
+  const shareApps = [
+    { name: "Đăng lại", icon: "↻", bg: "#facc15" },
+    { name: "Sao chép", icon: "🔗", bg: "#3b82f6" },
+    { name: "Zalo", icon: "Z", bg: "#0068ff" },
+    { name: "Facebook", icon: "f", bg: "#1877f2" },
+    { name: "Messenger", icon: "⚡", bg: "#8b5cf6" },
+  ];
+  const sheetHtml = shareApps.map((a, idx) => {
+    const isHi = stage === "share_sheet" && idx === 3;
+    const ring = (isHi && p >= 0.25)
+      ? `<div class="highlight-ring" style="inset:-2px;border-radius:22px;opacity:${easeOutCubic((p - 0.25) / 0.2).toFixed(2)}"></div>`
+      : "";
+    const ripple = (isHi && rippleP >= 0)
+      ? `<div class="tap-ripple" style="left:50%;top:42%;transform:translate(-50%,-50%) scale(${lerp(0.55, 1.55, rippleP).toFixed(2)});opacity:${(1 - rippleP).toFixed(2)}"></div>`
+      : "";
+    return `
+      <div class="sheet-app">
+        <div class="sheet-circle" style="background:${a.bg}">${a.icon}</div>
+        <div class="sheet-name">${a.name}</div>
+        ${ring}
+        ${ripple}
+      </div>
+    `;
+  }).join("");
+
+  const alertHtml = stage === "ios_alert" ? `
+    <div class="ios-alert-backdrop" style="opacity:${easeOutCubic(p / 0.25).toFixed(2)}">
+      <div class="ios-alert-box">
+        <div class="ios-alert-body">"TikTok" muốn mở<br/>"Facebook"</div>
+        <div class="ios-alert-btns">
+          <div class="ios-alert-btn">Hủy</div>
+          <div class="ios-alert-btn primary">
+            Mở
+            <div class="highlight-ring" style="inset:4px;border-radius:16px"></div>
+            ${rippleP >= 0 ? `<div class="tap-ripple" style="left:50%;top:50%;transform:translate(-50%,-50%) scale(${lerp(0.55, 1.55, rippleP).toFixed(2)});opacity:${(1 - rippleP).toFixed(2)}"></div>` : ''}
+          </div>
+        </div>
+      </div>
+    </div>
+  ` : "";
+
+  return `
+    ${renderStatusBar(scene.platform || "ios", true)}
+    <div class="tt-player">
+      <div class="tt-top-tabs">
+        <span>Đang follow</span>
+        <span class="active">Dành cho bạn</span>
+      </div>
+      <div class="tt-video-card">
+        <div style="font-size:62px;margin-bottom:16px">🎬</div>
+        <div style="font-size:32px;font-weight:800;color:#fff">Video TikTok bất kỳ</div>
+        <div style="font-size:24px;color:#d1d5db;margin-top:10px">Nhấn nút Chia sẻ để test độ mượt chuyển ứng dụng trên iOS</div>
+      </div>
+      <div class="tt-sidebar">
+        <div class="tt-action"><div class="tt-action-icon">♥</div><span>24.5K</span></div>
+        <div class="tt-action"><div class="tt-action-icon">💬</div><span>412</span></div>
+        <div class="tt-action">
+          <div class="tt-action-icon" style="background:#e11d2e">↗</div>
+          <span>Chia sẻ</span>
+          ${stage === "share_sheet" ? '<div class="highlight-ring" style="inset:-2px;border-radius:18px"></div>' : ''}
+        </div>
+      </div>
+      <div class="tt-share-sheet" style="transform:translateY(${sheetY.toFixed(1)}px)">
+        <div class="sheet-title">Gửi đến</div>
+        <div class="sheet-row">${sheetHtml}</div>
+      </div>
+      ${alertHtml}
+    </div>
+  `;
+}
+
+function renderAppSwitchCompareScene(scene, p) {
+  const slideX = lerp(380, 0, easeOutCubic(p / 0.28));
+  const card2Op = easeOutCubic((p - 0.35) / 0.25);
+  return `
+    ${renderStatusBar(scene.platform || "ios", false)}
+    <div class="fb-screen" style="transform:translateX(${slideX.toFixed(1)}px)">
+      <div class="fb-topbar">
+        <div class="fb-logo">facebook</div>
+        <div style="display:flex;gap:14px;font-size:30px"><span>🔍</span><span>💬</span></div>
+      </div>
+      <div class="fb-composer">
+        <div class="fb-avatar-dot"></div>
+        <span>Bạn đang nghĩ gì?</span>
+      </div>
+      <div class="eval-stack">
+        <div class="eval-card">
+          <div class="eval-head" style="color:#15803d">✔ Chuyển app mượt ngay lập tức</div>
+          <div class="eval-body">${scene.good_desc || "Bản iOS hiện tại đang chạy ổn định, phản hồi RAM tốt và phù hợp với máy."}</div>
+        </div>
+        <div class="eval-card bad" style="opacity:${card2Op.toFixed(2)};transform:translateY(${lerp(24, 0, card2Op).toFixed(1)}px)">
+          <div class="eval-head" style="color:#e11d2e">✖ Bị khựng, giật hoặc không mở qua</div>
+          <div class="eval-body">${scene.bad_desc || "Bản iOS hiện tại chưa thật sự tối ưu cho chiếc iPhone của bạn."}</div>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function renderIosUpdateScene(scene, p) {
+  const enter = easeOutCubic(p / 0.24);
+  return `
+    ${renderStatusBar("ios", false)}
+    <div style="opacity:${enter.toFixed(2)};transform:translateY(${lerp(36, 0, enter).toFixed(1)}px);display:flex;flex-direction:column;flex:1">
+      <div class="nav-header">
+        <span class="nav-back">‹</span>
+        <div class="nav-title">Cập nhật phần mềm</div>
+      </div>
+      <div class="settings-body">
+        <div class="settings-card">
+          <div class="settings-row">
+            <div class="row-text"><div class="row-title">Tự động cập nhật</div></div>
+            <span style="font-size:25px;color:#6b7280;font-weight:600;margin-right:8px">Bật</span>
+            <span class="row-chevron">›</span>
+          </div>
+        </div>
+        <div class="ios-update-card">
+          <div class="ios-ver-head">
+            <div class="ios-ver-badge">iOS</div>
+            <div>
+              <div style="font-size:34px;font-weight:800;color:#09090b">${scene.ios_version || "iOS Mới Nhất"}</div>
+              <div style="font-size:22px;color:#6b7280">Apple Inc. • Đã xác minh</div>
+            </div>
+          </div>
+          <div style="font-size:23px;color:#374151;line-height:1.4">
+            Bản cập nhật mang lại các cải tiến hiệu năng, sửa lỗi và bản vá bảo mật quan trọng cho iPhone.
+          </div>
+          <div class="ios-btn-primary">Cập nhật bây giờ</div>
+          <div class="ios-teaser-banner">
+            ${scene.teaser_text || "⚠ Đừng vội bấm! Kiểm tra đủ 3 tiêu chí vàng trước khi lên iOS mới (xem clip sau)."}
+          </div>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
 function renderSummaryScene(scene, p) {
   const enter = easeOutCubic(p / 0.28);
   const items = (scene.items || []).map(it => `
-    <div class="summary-item"><span style="color:#4ade80;font-size:34px">✔</span><span>${it}</span></div>
+    <div class="summary-item"><span style="color:#ff4d57;font-size:34px">✔</span><span>${it}</span></div>
   `).join("");
+  const badgeHtml = scene.avatar_data_uri
+    ? `<div class="channel-avatar-ring"><img class="channel-avatar-img" src="${scene.avatar_data_uri}" /></div>`
+    : `<div class="check-circle">✓</div>`;
   return `
     ${renderStatusBar(scene.platform || "android", true)}
     <div class="summary-screen" style="opacity:${enter.toFixed(2)};transform:translateY(${lerp(28, 0, enter).toFixed(1)}px)">
-      <div class="check-circle">✓</div>
-      <div class="summary-heading">${scene.heading || "Bảo vệ máy hoàn tất!"}</div>
+      ${badgeHtml}
+      ${scene.channel_handle ? `<div class="channel-handle">${scene.channel_handle}</div>` : ''}
+      <div class="summary-heading">${scene.heading || "Hoàn tất!"}</div>
       <div class="summary-list">${items}</div>
       ${scene.cta_text ? `<div class="cta-pill">${scene.cta_text}</div>` : ''}
     </div>
@@ -740,12 +1221,16 @@ function renderSummaryScene(scene, p) {
 window.renderScene = function(scene, progress) {
   const p = Math.max(0, Math.min(1, progress));
   const mood = scene.mood || "";
-  const isDark = ["quick_settings", "power_twist", "radar_map", "summary_cta"].includes(scene.type);
+  const isDark = ["quick_settings", "power_twist", "radar_map", "summary_cta", "app_home", "tiktok_share_popup"].includes(scene.type);
   let inner = "";
   if (scene.type === "quick_settings") inner = renderQuickSettingsScene(scene, p);
   else if (scene.type === "power_twist") inner = renderPowerTwistScene(scene, p);
   else if (scene.type === "radar_map") inner = renderRadarScene(scene, p);
   else if (scene.type === "summary_cta") inner = renderSummaryScene(scene, p);
+  else if (scene.type === "app_home") inner = renderAppHomeScene(scene, p);
+  else if (scene.type === "tiktok_share_popup") inner = renderTikTokSharePopupScene(scene, p);
+  else if (scene.type === "app_switch_compare") inner = renderAppSwitchCompareScene(scene, p);
+  else if (scene.type === "ios_update_screen") inner = renderIosUpdateScene(scene, p);
   else inner = renderSettingsScene(scene, p);
 
   let sidePulses = "";
@@ -785,6 +1270,21 @@ def _is_continuous_scene(scene_type: str) -> bool:
     return scene_type in {"radar_map", "power_twist", "quick_settings"}
 
 
+def _load_avatar_data_uri(cfg: dict[str, Any]) -> str:
+    import base64
+    from .config import REPO_ROOT
+
+    rel = cfg.get("channel", {}).get("avatar_path", "")
+    if not rel:
+        return ""
+    p = (REPO_ROOT / rel) if not Path(rel).is_absolute() else Path(rel)
+    if not p.exists():
+        return ""
+    b64 = base64.b64encode(p.read_bytes()).decode("ascii")
+    mime = "image/png" if p.suffix.lower() == ".png" else "image/jpeg"
+    return f"data:{mime};base64,{b64}"
+
+
 def render_phone_video(
     scenes: list[dict[str, Any]],
     scene_timings: list[dict[str, Any]],
@@ -794,10 +1294,13 @@ def render_phone_video(
     platform: str = "android",
 ) -> Path:
     """Render deterministic 1080x1920 30fps video of phone UI scenes + master audio."""
-    cfg = load_config()["video"]
+    full_cfg = load_config()
+    cfg = full_cfg["video"]
     width = int(cfg["width"])
     height = int(cfg["height"])
     fps = int(cfg["fps"])
+    avatar_uri = _load_avatar_data_uri(full_cfg)
+    channel_handle = full_cfg.get("channel", {}).get("tiktok_id", "")
 
     html_path = work_dir / "phone_stage.html"
     html_path.parent.mkdir(parents=True, exist_ok=True)
@@ -855,10 +1358,14 @@ def render_phone_video(
         for idx, (scene, timing) in enumerate(zip(scenes, scene_timings)):
             sc = dict(scene)
             sc.setdefault("platform", platform)
+            if sc.get("type") == "summary_cta":
+                if avatar_uri and "avatar_data_uri" not in sc:
+                    sc["avatar_data_uri"] = avatar_uri
+                if channel_handle and "channel_handle" not in sc:
+                    sc["channel_handle"] = channel_handle
             n_frames = max(1, int(round(timing["duration"] * fps)))
 
             if _is_continuous_scene(sc.get("type", "")):
-                # Render a crisp 1.5s loop (30 unique frames @ 20fps cadence, or 45 frames @ 30fps)
                 loop_frames = min(n_frames, int(fps * 1.5))
                 loop_bufs: list[bytes] = []
                 for lf in range(loop_frames):
@@ -868,11 +1375,10 @@ def render_phone_video(
                 for f in range(n_frames):
                     proc.stdin.write(loop_bufs[f % loop_frames])
             else:
-                # Active motion bursts (enter: 0..0.24, tap/toggle: 0.35..0.70), reuse static buffers in holds
                 last_buf: bytes | None = None
                 for f in range(n_frames):
                     prog = f / max(1, n_frames - 1)
-                    in_motion = (prog <= 0.25) or (0.35 <= prog <= 0.72) or (f == 0) or (f == n_frames - 1)
+                    in_motion = (prog <= 0.30) or (0.35 <= prog <= 0.80) or (f == 0) or (f == n_frames - 1)
                     if in_motion or last_buf is None:
                         page.evaluate("([s, p]) => window.renderScene(s, p)", [sc, prog])
                         last_buf = page.screenshot(type="jpeg", quality=92)

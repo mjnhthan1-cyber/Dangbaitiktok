@@ -1,8 +1,13 @@
 {
   "channel": {
-    "name": "FPT Shop",
+    "name": "Bấm Bừa Mà Hay",
+    "tiktok_id": "@bambuamahay",
+    "slogan": "Bấm thì bừa, mẹo thì chuẩn!",
+    "bio": "📱 Mỗi ngày 1 mẹo điện thoại | Bấm bừa có chủ đích | Biết rồi đừng giấu!",
+    "avatar_path": "TikTok_Automation/assets/avatar.png",
+    "closing_cta": "Theo dõi Bấm Bừa Mà Hay để mai bấm tiếp nhé!",
     "niche": "Mẹo vặt iPhone, Android, điện thoại di động, tư vấn công nghệ & GD&ĐM",
-    "persona": "Nhân viên tư vấn FPT Shop (tự nhiên, ngắn gọn, chuyên nghiệp, thân thiện)",
+    "persona": "Nhân viên tư vấn công nghệ FPT Shop (tự nhiên, ngắn gọn, chuyên nghiệp, thân thiện)",
     "language": "vi",
     "target_duration_sec": [35, 55],
     "max_videos_per_day": 1
