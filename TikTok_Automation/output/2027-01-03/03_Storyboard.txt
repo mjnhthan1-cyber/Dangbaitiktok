@@ -1,0 +1,346 @@
+STORYBOARD VIDEO: Cách check mã nước iPhone và cập nhật mới: iPhone 17, 18 hết mã VN/A
+NỀN TẢNG THIẾT BỊ: IOS
+============================================================
+
+Cảnh 01 | HOOK 3 GIÂY (ZOOM 3D) | Loại: hook_visual
+  - Lời thoại: Cầm iPhone 17 hay 18 thấy mã ZP/A với X/A đừng vội tưởng máy xách tay nhé! Xem ngay cách check mã nước iPhone chuẩn mới nhất!
+  - Hình ảnh: Ảnh 3D studio Đỏ-Trắng-Đen zoom-in mượt với tiêu đề iPhone 17 & 18 hết mã VN/A.
+
+Cảnh 02 | BƯỚC 1 - MỞ CÀI ĐẶT → CÀI ĐẶT CHUNG | Loại: settings_list
+  - Lời thoại: Đầu tiên, bạn mở Cài đặt, bấm vào Cài đặt chung.
+  - Hình ảnh: Màn hình Cài đặt iOS khoanh đỏ & chạm vào mục Cài đặt chung.
+  - Chú thích đáy màn hình: Cài đặt → Cài đặt chung
+
+Cảnh 03 | BƯỚC 2 - CÀI ĐẶT CHUNG → GIỚI THIỆU | Loại: settings_list
+  - Lời thoại: Rồi chọn mục Giới thiệu.
+  - Hình ảnh: Màn hình Cài đặt chung trượt push, khoanh đỏ & chạm mục Giới thiệu.
+  - Chú thích đáy màn hình: Cài đặt chung → Giới thiệu
+
+Cảnh 04 | BƯỚC 3 - SOI 2 CHỮ CUỐI TRƯỚC /A Ở SỐ MÁY | Loại: settings_list
+  - Lời thoại: Nhìn vào dòng Số máy, để ý hai chữ cái ngay trước dấu gạch chéo A.
+  - Hình ảnh: Màn hình Giới thiệu iPhone 17 Pro Max khoanh đỏ & spotlight dòng Số máy MFYM4ZP/A.
+  - Chú thích đáy màn hình: Ví dụ: MFYM4ZP/A → Mã thị trường là ZP/A
+
+Cảnh 05 | CÁC MÃ THỊ TRƯỜNG QUEN THUỘC | Loại: settings_list
+  - Lời thoại: Trước đây, VN/A là Việt Nam, LL/A là Mỹ, J/A là Nhật Bản, còn ZA/A là Singapore.
+  - Hình ảnh: Bảng mã iPhone phổ biến khoanh đỏ lần lượt VN/A, LL/A, J/A, ZA/A khớp từng từ voice.
+  - Chú thích đáy màn hình: VN/A: Việt Nam • LL/A: Mỹ • J/A: Nhật • ZA/A: Singapore
+
+Cảnh 06 | CẬP NHẬT MỚI: iPHONE 17 (ZP/A) & iPHONE 18 (X/A) | Loại: split_compare
+  - Lời thoại: Nhưng lưu ý mới nhất: từ iPhone 17 và 18 sẽ không còn mã VN/A nữa! Cụ thể, iPhone 17 series và iPhone Air chuyển sang mã ZP/A, vẫn là máy chính hãng bán tại đại lý Việt Nam, có tem tiếng Việt và bảo hành chuẩn Apple. Còn iPhone 18 series như 18 Pro, 18 Pro Max chuyển tiếp sang mã X/A, dùng chung nhóm phân phối với Singapore, Malaysia, Úc và New Zealand.
+  - Hình ảnh: Thẻ so sánh trực quan 2 khối lớn: iPhone 17/Air -> ZP/A chính hãng VN và iPhone 18 Series -> X/A.
+  - Chú thích đáy màn hình: iPhone 17/Air: ZP/A chính hãng VN • iPhone 18: X/A
+
+Cảnh 07 | KẾT + CTA BẤM BỪA MÀ HAY | Loại: summary_cta
+  - Lời thoại: Lưu ngay lại để đi mua iPhone khỏi bị nhầm nhé. Theo dõi Bấm Bừa Mà Hay để mai bấm tiếp nhé!
+  - Hình ảnh: Thẻ tổng kết có avatar Bấm Bừa Mà Hay, @bambuamahay, 3 dòng tóm tắt và nút Theo dõi.
+
+--- STORYBOARD_JSON ---
+[
+  {
+    "id": "s01_hook",
+    "beat": "HOOK 3 GIÂY (ZOOM 3D)",
+    "type": "hook_visual",
+    "platform": "ios",
+    "mood": "danger",
+    "step_badge": "CẬP NHẬT MÃ iPHONE MỚI NHẤT",
+    "image_path": "TikTok_Automation/output/2027-01-03/thumbnail.jpg",
+    "kicker": "ĐỪNG TƯỞNG NHẦM MÁY XÁCH TAY!",
+    "headline": "iPHONE 17 & 18 HẾT MÃ VN/A!",
+    "subline": "Xem ngay cách check mã thị trường iPhone chuẩn mới nhất",
+    "narration": "Cầm iPhone 17 hay 18 thấy mã ZP/A với X/A đừng vội tưởng máy xách tay nhé! Xem ngay cách check mã nước iPhone chuẩn mới nhất!",
+    "visual_note": "Ảnh 3D studio Đỏ-Trắng-Đen zoom-in mượt với tiêu đề iPhone 17 & 18 hết mã VN/A."
+  },
+  {
+    "id": "s02_settings_to_general",
+    "beat": "BƯỚC 1 - MỞ CÀI ĐẶT → CÀI ĐẶT CHUNG",
+    "type": "settings_list",
+    "platform": "ios",
+    "show_back": false,
+    "transition": "fade",
+    "step_badge": "BƯỚC 1: VÀO CÀI ĐẶT CHUNG",
+    "header": "Cài đặt",
+    "section_label": "iOS — CHECK MÃ THỊ TRƯỜNG iPHONE",
+    "rows": [
+      {
+        "icon": "✈",
+        "bg": "#f97316",
+        "title": "Chế độ máy bay",
+        "toggle": false
+      },
+      {
+        "icon": "📶",
+        "bg": "#007aff",
+        "title": "Wi-Fi",
+        "value": "Đang bật",
+        "chevron": true
+      },
+      {
+        "icon": "⚙",
+        "bg": "#6b7280",
+        "title": "Cài đặt chung",
+        "desc": "Bấm vào đây để xem thông tin máy",
+        "chevron": true,
+        "highlight": true
+      },
+      {
+        "icon": "🛡",
+        "bg": "#2563eb",
+        "title": "Quyền riêng tư & Bảo mật",
+        "chevron": true
+      },
+      {
+        "icon": "🔋",
+        "bg": "#22c55e",
+        "title": "Pin",
+        "chevron": true
+      }
+    ],
+    "actions": [
+      {
+        "at": 0.9,
+        "type": "circle",
+        "row": 2,
+        "duration": 0.36
+      },
+      {
+        "at": 1.6,
+        "type": "tap",
+        "row": 2,
+        "duration": 0.44
+      }
+    ],
+    "footnote": "Cài đặt → Cài đặt chung",
+    "narration": "Đầu tiên, bạn mở Cài đặt, bấm vào Cài đặt chung.",
+    "visual_note": "Màn hình Cài đặt iOS khoanh đỏ & chạm vào mục Cài đặt chung."
+  },
+  {
+    "id": "s03_general_to_about",
+    "beat": "BƯỚC 2 - CÀI ĐẶT CHUNG → GIỚI THIỆU",
+    "type": "settings_list",
+    "platform": "ios",
+    "transition": "push",
+    "step_badge": "BƯỚC 2: CHỌN MỤC GIỚI THIỆU",
+    "header": "Cài đặt chung",
+    "section_label": "CÀI ĐẶT › CÀI ĐẶT CHUNG",
+    "rows": [
+      {
+        "icon": "ℹ",
+        "bg": "#e11d2e",
+        "title": "Giới thiệu",
+        "desc": "Kiểm tra Số máy & mã thị trường",
+        "chevron": true,
+        "highlight": true
+      },
+      {
+        "icon": "↻",
+        "bg": "#6b7280",
+        "title": "Cập nhật phần mềm",
+        "chevron": true
+      },
+      {
+        "icon": "📡",
+        "bg": "#007aff",
+        "title": "AirDrop",
+        "chevron": true
+      },
+      {
+        "icon": "💾",
+        "bg": "#6b7280",
+        "title": "Dung lượng iPhone",
+        "chevron": true
+      }
+    ],
+    "actions": [
+      {
+        "at": 0.25,
+        "type": "circle",
+        "row": 0,
+        "duration": 0.34
+      },
+      {
+        "at": 0.9,
+        "type": "tap",
+        "row": 0,
+        "duration": 0.42
+      }
+    ],
+    "footnote": "Cài đặt chung → Giới thiệu",
+    "narration": "Rồi chọn mục Giới thiệu.",
+    "visual_note": "Màn hình Cài đặt chung trượt push, khoanh đỏ & chạm mục Giới thiệu."
+  },
+  {
+    "id": "s04_about_model_number",
+    "beat": "BƯỚC 3 - SOI 2 CHỮ CUỐI TRƯỚC /A Ở SỐ MÁY",
+    "type": "settings_list",
+    "platform": "ios",
+    "transition": "push",
+    "step_badge": "SOI 2 CHỮ CUỐI TRƯỚC /A",
+    "header": "Giới thiệu",
+    "section_label": "XEM DÒNG SỐ MÁY (MODEL NUMBER)",
+    "rows": [
+      {
+        "icon": "📱",
+        "bg": "#374151",
+        "title": "Tên",
+        "value": "iPhone"
+      },
+      {
+        "icon": "⚙",
+        "bg": "#6b7280",
+        "title": "Phiên bản iOS",
+        "value": "26.2"
+      },
+      {
+        "icon": "🏷",
+        "bg": "#374151",
+        "title": "Tên máy",
+        "value": "iPhone 17 Pro Max"
+      },
+      {
+        "icon": "🔎",
+        "bg": "#e11d2e",
+        "title": "Số máy",
+        "desc": "Xem 1–2 chữ cái ngay trước dấu /A",
+        "value": "MFYM4ZP/A",
+        "highlight": true
+      },
+      {
+        "icon": "🔢",
+        "bg": "#4b5563",
+        "title": "Số sê-ri",
+        "value": "G6X•••••9K"
+      }
+    ],
+    "actions": [
+      {
+        "at": 0.45,
+        "type": "circle",
+        "row": 3,
+        "duration": 0.38
+      },
+      {
+        "at": 1.4,
+        "type": "spotlight",
+        "row": 3,
+        "duration": 0.4
+      }
+    ],
+    "footnote": "Ví dụ: MFYM4ZP/A → Mã thị trường là ZP/A",
+    "narration": "Nhìn vào dòng Số máy, để ý hai chữ cái ngay trước dấu gạch chéo A.",
+    "visual_note": "Màn hình Giới thiệu iPhone 17 Pro Max khoanh đỏ & spotlight dòng Số máy MFYM4ZP/A."
+  },
+  {
+    "id": "s05_classic_codes",
+    "beat": "CÁC MÃ THỊ TRƯỜNG QUEN THUỘC",
+    "type": "settings_list",
+    "platform": "ios",
+    "transition": "push",
+    "step_badge": "CÁC MÃ PHỔ BIẾN TRƯỚC ĐÂY",
+    "header": "Bảng mã iPhone phổ biến",
+    "section_label": "CÁC ĐỜI iPHONE 16 TRỞ VỀ TRƯỚC",
+    "rows": [
+      {
+        "icon": "🇻🇳",
+        "bg": "#e11d2e",
+        "title": "VN/A",
+        "desc": "Chính hãng Việt Nam (trước đây)",
+        "value": "Việt Nam",
+        "chevron": false
+      },
+      {
+        "icon": "🇺🇸",
+        "bg": "#2563eb",
+        "title": "LL/A",
+        "desc": "Thị trường Hoa Kỳ",
+        "value": "Mỹ",
+        "chevron": false
+      },
+      {
+        "icon": "🇯🇵",
+        "bg": "#dc2626",
+        "title": "J/A",
+        "desc": "Thị trường Nhật Bản",
+        "value": "Nhật Bản",
+        "chevron": false
+      },
+      {
+        "icon": "🇸🇬",
+        "bg": "#0ea5e9",
+        "title": "ZA/A",
+        "desc": "Thị trường Singapore",
+        "value": "Singapore",
+        "chevron": false
+      }
+    ],
+    "actions": [
+      {
+        "at": 0.35,
+        "type": "circle",
+        "row": 0,
+        "duration": 0.34
+      },
+      {
+        "at": 1.4,
+        "type": "circle",
+        "row": 1,
+        "duration": 0.34
+      },
+      {
+        "at": 2.3,
+        "type": "circle",
+        "row": 2,
+        "duration": 0.34
+      },
+      {
+        "at": 3.2,
+        "type": "circle",
+        "row": 3,
+        "duration": 0.34
+      }
+    ],
+    "footnote": "VN/A: Việt Nam • LL/A: Mỹ • J/A: Nhật • ZA/A: Singapore",
+    "narration": "Trước đây, VN/A là Việt Nam, LL/A là Mỹ, J/A là Nhật Bản, còn ZA/A là Singapore.",
+    "visual_note": "Bảng mã iPhone phổ biến khoanh đỏ lần lượt VN/A, LL/A, J/A, ZA/A khớp từng từ voice."
+  },
+  {
+    "id": "s06_update_17_18",
+    "beat": "CẬP NHẬT MỚI: iPHONE 17 (ZP/A) & iPHONE 18 (X/A)",
+    "type": "split_compare",
+    "platform": "ios",
+    "mood": "danger",
+    "step_badge": "iPHONE 17 & 18 KHÔNG CÒN VN/A!",
+    "bad_title": "iPhone 17 / Air → Mã ZP/A",
+    "bad_points": [
+      "Không còn mã VN/A — đổi sang ZP/A",
+      "Vẫn là máy CHÍNH HÃNG bán tại đại lý Việt Nam",
+      "Đủ tem nhãn, hướng dẫn tiếng Việt & bảo hành Apple"
+    ],
+    "good_title": "iPhone 18 Series → Mã X/A",
+    "good_points": [
+      "iPhone 18 Pro / 18 Pro Max chuyển tiếp sang mã X/A",
+      "Dùng chung nhóm phân phối với Singapore, Malaysia",
+      "Cùng nhóm Úc & New Zealand — đừng tưởng nhầm xách tay!"
+    ],
+    "footnote": "iPhone 17/Air: ZP/A chính hãng VN • iPhone 18: X/A",
+    "narration": "Nhưng lưu ý mới nhất: từ iPhone 17 và 18 sẽ không còn mã VN/A nữa! Cụ thể, iPhone 17 series và iPhone Air chuyển sang mã ZP/A, vẫn là máy chính hãng bán tại đại lý Việt Nam, có tem tiếng Việt và bảo hành chuẩn Apple. Còn iPhone 18 series như 18 Pro, 18 Pro Max chuyển tiếp sang mã X/A, dùng chung nhóm phân phối với Singapore, Malaysia, Úc và New Zealand.",
+    "visual_note": "Thẻ so sánh trực quan 2 khối lớn: iPhone 17/Air -> ZP/A chính hãng VN và iPhone 18 Series -> X/A."
+  },
+  {
+    "id": "s07_cta",
+    "beat": "KẾT + CTA BẤM BỪA MÀ HAY",
+    "type": "summary_cta",
+    "platform": "ios",
+    "mood": "success",
+    "step_badge": "BẤM THÌ BỪA, MẸO THÌ CHUẨN!",
+    "heading": "LƯU NGAY KẺO MUA NHẦM!",
+    "items": [
+      "Cài đặt → Cài đặt chung → Giới thiệu → Số máy",
+      "iPhone 17 / Air: ZP/A (Chính hãng VN)",
+      "iPhone 18 Series: X/A (Nhóm phân phối chung)"
+    ],
+    "cta_text": "Theo dõi Bấm Bừa Mà Hay!",
+    "narration": "Lưu ngay lại để đi mua iPhone khỏi bị nhầm nhé. Theo dõi Bấm Bừa Mà Hay để mai bấm tiếp nhé!",
+    "visual_note": "Thẻ tổng kết có avatar Bấm Bừa Mà Hay, @bambuamahay, 3 dòng tóm tắt và nút Theo dõi."
+  }
+]

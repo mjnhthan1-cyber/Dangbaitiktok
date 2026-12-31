@@ -54,9 +54,37 @@
       "root_cause": "NotebookLM Short sinh ảnh AI trừu tượng, bỏ qua 04_Prompt_hinh_anh.txt, không vẽ được chữ menu tiếng Việt chính xác và không chuyển màn hình theo từng bước bấm; đồng thời 03_Storyboard gộp nhiều bước bấm vào 1 cảnh tĩnh.",
       "action_taken": "Chuyển video hướng dẫn thao tác menu Cài đặt iOS/Android (2027-01-02) sang Mode B Phone UI Simulator nâng cấp, tách 1 thao tác bấm = 1 cảnh màn hình tiếng Việt thật (Cài đặt -> Cài đặt chung -> Giới thiệu -> Khóa mạng -> Quyền riêng tư & Bảo mật -> Phân tích & Cải tiến -> Dữ liệu phân tích -> panic-full/ResetCounter -> Chuyển hoặc đặt lại iPhone -> Xóa tất cả nội dung và cài đặt -> Màn hình Hello sạch iCloud -> Thẻ kết Bấm Bừa Mà Hay có avatar), đồng bộ 1:1 theo từng câu voice.",
       "preventive_rule": "Với mọi video mẹo có chuỗi thao tác bấm menu trong Cài đặt/ứng dụng điện thoại: BẮT BUỘC tách 1 bước bấm = 1 cảnh màn hình tiếng Việt thật khớp 1:1 với câu voice bằng Phone UI Simulator (Mode B) thay vì NotebookLM Short trừu tượng; chỉ dùng NotebookLM cho video so sánh/kiến thức/mẹo vật lý không cần nhiều màn hình menu chi tiết."
+    },
+    {
+      "lesson_id": "L002",
+      "recorded_at": "2026-12-31T20:31:03.062362+07:00",
+      "video_date": "2027-01-03",
+      "attempt": 1,
+      "engine": "hybrid_v5_full_upgrade",
+      "verdict": "FAIL",
+      "defects": [
+        {
+          "time": "0.0s-8.8s",
+          "voice": "Cầm iPhone 17 hay 18 thấy mã ZP/A với X/A đừng vội tưởng máy xách tay nhé, xem ngay cách check mã nước iPhone chuẩn mới nhất.",
+          "screen": "Cảnh hook_visual (frame_01, frame_02) bị zoom quá sát trong khung điện thoại làm cắt mất chữ 'E' của 'CHECK MÃ iPHONE' và cắt chữ 'o' của 'iPhone 18 Pro -> X/A' ở mép phải.",
+          "status": "FAIL",
+          "issue": "hook_visual zoom/crop cắt mất chữ ở mép phải ('CHECK MÃ iPHON...' và 'iPhone 18 Pr...')."
+        },
+        {
+          "time": "25.0s-50.8s",
+          "voice": "Nhưng lưu ý mới nhất từ iPhone 17 và 18 sẽ không còn mã VN/A nữa. iPhone 17 Series và iPhone Air chuyển sang mã ZP/A... Còn iPhone 18 Series chuyển tiếp sang mã X/A...",
+          "screen": "Cảnh split_compare (frame_07 đến frame_12) bị lỗi CSS nghiêm trọng: 2 thẻ iPhone 17 ZP/A và iPhone 18 X/A bị co bé tí, chữ ~12px không padding, dính sát mép trái (bị cắt chữ 'hone 17', 'hông còn' ở frame_07), bỏ trống 80% màn hình đen phía dưới.",
+          "status": "FAIL",
+          "issue": "Layout split_compare bị vỡ CSS: font chữ quá nhỏ không đọc được, bị cắt mép trái và trống 80% màn hình đen suốt 25 giây (25.0s-50.8s)."
+        }
+      ],
+      "root_cause": "Template HTML/CSS mới thêm trong phone_stage (split_compare và hook_visual) thiếu styling đầy đủ cho thẻ so sánh (dẫn đến chữ siêu nhỏ ~12px, không padding, bị cắt mép trái và trống 80% màn hình đen suốt 25s) và hiệu ứng zoom 3D của hook_visual cắt mất mép phải chữ 'CHECK MÃ iPHONE' và 'iPhone 18 Pro'.",
+      "action_taken": "Chặn xuất bản Attempt 1; yêu cầu sửa triệt để CSS layout của split_compare (2 thẻ lớn căn giữa màn hình, padding/font-size lớn dễ đọc trên điện thoại, badge nhãn phù hợp không dùng dấu X đỏ gây hiểu nhầm) và giảm scale/dùng object-fit contain hoặc safe-margin cho hook_visual để không cắt chữ ở 2 mép.",
+      "preventive_rule": "Mọi scene template mới trong Phone UI Simulator (như split_compare, hook_visual) PHẢI có CSS đầy đủ (font-size >= 24px cho nội dung, padding/gap chiếm tối thiểu 65% vùng hiển thị màn hình điện thoại, không để trống đen) và hiệu ứng zoom 3D trên ảnh có chữ KHÔNG được vượt quá safe-margin gây cắt chữ ở mép khung."
     }
   ],
   "active_rules": [
-    "Với mọi video mẹo có chuỗi thao tác bấm menu trong Cài đặt/ứng dụng điện thoại: BẮT BUỘC tách 1 bước bấm = 1 cảnh màn hình tiếng Việt thật khớp 1:1 với câu voice bằng Phone UI Simulator (Mode B) thay vì NotebookLM Short trừu tượng; chỉ dùng NotebookLM cho video so sánh/kiến thức/mẹo vật lý không cần nhiều màn hình menu chi tiết."
+    "Với mọi video mẹo có chuỗi thao tác bấm menu trong Cài đặt/ứng dụng điện thoại: BẮT BUỘC tách 1 bước bấm = 1 cảnh màn hình tiếng Việt thật khớp 1:1 với câu voice bằng Phone UI Simulator (Mode B) thay vì NotebookLM Short trừu tượng; chỉ dùng NotebookLM cho video so sánh/kiến thức/mẹo vật lý không cần nhiều màn hình menu chi tiết.",
+    "Mọi scene template mới trong Phone UI Simulator (như split_compare, hook_visual) PHẢI có CSS đầy đủ (font-size >= 24px cho nội dung, padding/gap chiếm tối thiểu 65% vùng hiển thị màn hình điện thoại, không để trống đen) và hiệu ứng zoom 3D trên ảnh có chữ KHÔNG được vượt quá safe-margin gây cắt chữ ở mép khung."
   ]
 }

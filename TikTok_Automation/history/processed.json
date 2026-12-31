@@ -51,6 +51,19 @@
       "tiktok_url": "",
       "created_at": "2026-12-31T17:37:09.689695+07:00",
       "updated_at": "2026-12-31T18:40:46.003669+07:00"
+    },
+    {
+      "source": "https://www.tiktok.com/@tao_247_phu_kien_iphone/video/7632268214080179476",
+      "source_key": "tiktok:7632268214080179476",
+      "title": "Cách check mã nước iPhone và cập nhật mới: iPhone 17, 18 hết mã VN/A",
+      "date": "2027-01-03",
+      "mode": "hybrid_v5_full_upgrade",
+      "status": "ready_for_manual_upload",
+      "output_dir": "TikTok_Automation/output/2027-01-03",
+      "drive_video_url": "https://drive.google.com/file/d/1jMG9MiNrORkdnsT2ceeJEssEql3JdLsK/view",
+      "tiktok_url": "",
+      "created_at": "2026-12-31T20:45:33.801754+07:00",
+      "updated_at": "2026-12-31T20:45:33.801754+07:00"
     }
   ]
 }

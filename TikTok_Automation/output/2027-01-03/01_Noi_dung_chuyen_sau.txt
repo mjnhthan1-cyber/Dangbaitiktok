@@ -1,0 +1,18 @@
+# CÁCH CHECK MÃ THỊ TRƯỜNG iPHONE & CẬP NHẬT MỚI: iPHONE 17, 18 KHÔNG CÒN MÃ VN/A
+
+## 1. Phân tích cấu trúc Viral (Shot-by-Shot — `viral-video-decomposer`)
+- **Video mẫu:** https://www.tiktok.com/@tao_247_phu_kien_iphone/video/7632268214080179476 (50.25s, iOS).
+- **Bảo toàn 100%:** Hệ điều hành iOS, sản phẩm iPhone, thao tác cốt lõi `Cài đặt → Cài đặt chung → Giới thiệu → Số máy` và giải nghĩa các mã thị trường phổ biến (`VN/A`, `ZP/A`, `ZA/A`, `LL/A`, `J/A`, `X/A`).
+- **Cơ chế Hook 3s:** Đánh vào hiểu nhầm phổ biến (thấy `ZP/A` hoặc `X/A` trên iPhone 17, 18 tưởng nhầm hàng xách tay) → kéo xem tiếp cách check chuẩn.
+- **Nhịp cắt cảnh (Pacing):** 2.0–4.5s mỗi thao tác bấm menu, dồn cao trào vào thẻ `split_compare` giải thích mã mới của iPhone 17/Air (`ZP/A`) và iPhone 18 (`X/A`).
+- **Kích thích lưu & bình luận:** Người xem lưu lại bảng mã khi đi mua iPhone và comment mã máy mình đang dùng.
+
+## 2. Đường dẫn chuẩn iOS & Ý nghĩa các mã phổ biến
+- Đường dẫn: `Cài đặt → Cài đặt chung → Giới thiệu → Số máy` (nhìn 1–2 chữ cái ngay trước dấu `/A`, ví dụ `MFYM4ZP/A`).
+- Các mã thị trường quen thuộc:
+  - `VN/A`: Việt Nam (các đời iPhone 16 trở về trước).
+  - `LL/A`: Mỹ • `J/A`: Nhật Bản • `ZA/A`: Singapore • `ZP/A`: Hồng Kông (và mã chính hãng VN từ đời iPhone 17).
+
+## 3. Cập nhật CỰC QUAN TRỌNG (iPhone 17 & iPhone 18 không còn mã VN/A)
+- **iPhone 17 series (và iPhone Air):** Chuyển sang mã **`ZP/A`** — vẫn là máy chính hãng bán qua đại lý ủy quyền tại Việt Nam, đầy đủ tem nhãn, hướng dẫn tiếng Việt và bảo hành theo chính sách Apple.
+- **iPhone 18 series (như 18 Pro / 18 Pro Max):** Chuyển tiếp sang mã **`X/A`** — dùng chung nhóm phân phối với một số thị trường như Singapore, Malaysia, Úc, New Zealand.

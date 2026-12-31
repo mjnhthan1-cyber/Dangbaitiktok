@@ -5,6 +5,7 @@
 ## Quy tắc phòng ngừa đang áp dụng (BẮT BUỘC)
 
 1. Với mọi video mẹo có chuỗi thao tác bấm menu trong Cài đặt/ứng dụng điện thoại: BẮT BUỘC tách 1 bước bấm = 1 cảnh màn hình tiếng Việt thật khớp 1:1 với câu voice bằng Phone UI Simulator (Mode B) thay vì NotebookLM Short trừu tượng; chỉ dùng NotebookLM cho video so sánh/kiến thức/mẹo vật lý không cần nhiều màn hình menu chi tiết.
+2. Mọi scene template mới trong Phone UI Simulator (như split_compare, hook_visual) PHẢI có CSS đầy đủ (font-size >= 24px cho nội dung, padding/gap chiếm tối thiểu 65% vùng hiển thị màn hình điện thoại, không để trống đen) và hiệu ứng zoom 3D trên ảnh có chữ KHÔNG được vượt quá safe-margin gây cắt chữ ở mép khung.
 
 ## Lịch sử lỗi & Thay đổi đã thực hiện
 
@@ -20,3 +21,12 @@
   - `25s` | Voice: *Không thấy hai dòng panic-full và ResetCounter thì phần cứng đang ổn* | Màn hình thực tế: *Log server tiếng Anh (Network stack ready, Connection refused)* | Lỗi: Không hiển thị đúng từ khóa panic-full và ResetCounter trên màn hình Dữ liệu phân tích
   - `28s-32s` | Voice: *Bước 3: vào Chuyển hoặc đặt lại iPhone, bấm Xóa tất cả nội dung và cài đặt* | Màn hình thực tế: *1 nút đỏ trống trơn có icon nguồn, không có chữ* | Lỗi: Không hiển thị màn hình Chuyển hoặc đặt lại iPhone và nút Xóa tất cả nội dung và cài đặt
   - `41s-46s` | Voice: *Theo dõi Bấm Bừa Mà Hay để mai bấm tiếp nhé!* | Màn hình thực tế: *3 dấu tích đỏ + ô chữ nhật trắng trống không có tên kênh* | Lỗi: Thiếu tên kênh Bấm Bừa Mà Hay / @bambuamahay trên thẻ kết
+
+### [L002] Ngày video: `2027-01-03` (Lần 1 — `hybrid_v5_full_upgrade`)
+- **Trạng thái:** `FAIL`
+- **Nguyên nhân gốc:** Template HTML/CSS mới thêm trong phone_stage (split_compare và hook_visual) thiếu styling đầy đủ cho thẻ so sánh (dẫn đến chữ siêu nhỏ ~12px, không padding, bị cắt mép trái và trống 80% màn hình đen suốt 25s) và hiệu ứng zoom 3D của hook_visual cắt mất mép phải chữ 'CHECK MÃ iPHONE' và 'iPhone 18 Pro'.
+- **Thay đổi đã áp dụng để làm lại:** Chặn xuất bản Attempt 1; yêu cầu sửa triệt để CSS layout của split_compare (2 thẻ lớn căn giữa màn hình, padding/font-size lớn dễ đọc trên điện thoại, badge nhãn phù hợp không dùng dấu X đỏ gây hiểu nhầm) và giảm scale/dùng object-fit contain hoặc safe-margin cho hook_visual để không cắt chữ ở 2 mép.
+- **Kinh nghiệm rút ra (Quy tắc cho lần sau):** Mọi scene template mới trong Phone UI Simulator (như split_compare, hook_visual) PHẢI có CSS đầy đủ (font-size >= 24px cho nội dung, padding/gap chiếm tối thiểu 65% vùng hiển thị màn hình điện thoại, không để trống đen) và hiệu ứng zoom 3D trên ảnh có chữ KHÔNG được vượt quá safe-margin gây cắt chữ ở mép khung.
+- **Các mốc lỗi chi tiết:**
+  - `0.0s-8.8s` | Voice: *Cầm iPhone 17 hay 18 thấy mã ZP/A với X/A đừng vội tưởng máy xách tay nhé, xem ngay cách check mã nước iPhone chuẩn mới nhất.* | Màn hình thực tế: *Cảnh hook_visual (frame_01, frame_02) bị zoom quá sát trong khung điện thoại làm cắt mất chữ 'E' của 'CHECK MÃ iPHONE' và cắt chữ 'o' của 'iPhone 18 Pro -> X/A' ở mép phải.* | Lỗi: hook_visual zoom/crop cắt mất chữ ở mép phải ('CHECK MÃ iPHON...' và 'iPhone 18 Pr...').
+  - `25.0s-50.8s` | Voice: *Nhưng lưu ý mới nhất từ iPhone 17 và 18 sẽ không còn mã VN/A nữa. iPhone 17 Series và iPhone Air chuyển sang mã ZP/A... Còn iPhone 18 Series chuyển tiếp sang mã X/A...* | Màn hình thực tế: *Cảnh split_compare (frame_07 đến frame_12) bị lỗi CSS nghiêm trọng: 2 thẻ iPhone 17 ZP/A và iPhone 18 X/A bị co bé tí, chữ ~12px không padding, dính sát mép trái (bị cắt chữ 'hone 17', 'hông còn' ở frame_07), bỏ trống 80% màn hình đen phía dưới.* | Lỗi: Layout split_compare bị vỡ CSS: font chữ quá nhỏ không đọc được, bị cắt mép trái và trống 80% màn hình đen suốt 25 giây (25.0s-50.8s).

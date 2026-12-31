@@ -108,6 +108,124 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     box-shadow: 0 0 8px rgba(225, 29, 46, 0.9);
   }
 
+  /* Upgrade #2: 3-second animated 3D/Studio zoom-in Hook scene (safe margin, zero text clip) */
+  .hook-visual-wrap {
+    position: relative;
+    flex: 1;
+    width: 100%;
+    overflow: hidden;
+    background: #07080c;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 14px;
+  }
+  .hook-visual-img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    transform-origin: center center;
+    border-radius: 24px;
+  }
+  .hook-visual-card {
+    position: absolute;
+    left: 28px;
+    right: 28px;
+    bottom: 44px;
+    background: rgba(11, 13, 18, 0.88);
+    border: 3px solid #e11d2e;
+    border-radius: 26px;
+    padding: 22px 24px;
+    box-shadow: 0 18px 46px rgba(225, 29, 46, 0.35);
+    text-align: center;
+  }
+  .hook-visual-kicker {
+    display: inline-block;
+    background: #e11d2e;
+    color: #ffffff;
+    font-size: 21px;
+    font-weight: 800;
+    padding: 6px 18px;
+    border-radius: 999px;
+    letter-spacing: 0.8px;
+    margin-bottom: 12px;
+    text-transform: uppercase;
+  }
+  .hook-visual-title {
+    font-size: 36px;
+    font-weight: 900;
+    color: #ffffff;
+    line-height: 1.22;
+  }
+  .hook-visual-sub {
+    font-size: 23px;
+    color: #e2e8f0;
+    margin-top: 8px;
+    line-height: 1.35;
+  }
+
+  /* Upgrade #3: Split Compare Component (fills 75-85% of phone screen with large legible cards) */
+  .split-compare-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 32px;
+    padding: 36px 28px 48px 28px;
+  }
+  .compare-card {
+    border-radius: 30px;
+    padding: 32px 28px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 3.5px solid rgba(255, 255, 255, 0.16);
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+  .compare-card.bad {
+    background: rgba(225, 29, 46, 0.15);
+    border-color: #e11d2e;
+    box-shadow: 0 14px 36px rgba(225, 29, 46, 0.28);
+  }
+  .compare-card.good {
+    background: rgba(34, 197, 94, 0.14);
+    border-color: #22c55e;
+    box-shadow: 0 14px 36px rgba(34, 197, 94, 0.24);
+  }
+  .compare-card.info {
+    background: rgba(59, 130, 246, 0.14);
+    border-color: #3b82f6;
+    box-shadow: 0 14px 36px rgba(59, 130, 246, 0.24);
+  }
+  .compare-head {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    font-size: 34px;
+    font-weight: 900;
+    color: #ffffff;
+    line-height: 1.22;
+  }
+  .compare-badge {
+    width: 56px;
+    height: 56px;
+    border-radius: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    font-weight: 900;
+    color: #ffffff;
+    flex-shrink: 0;
+  }
+  .compare-point {
+    font-size: 26px;
+    color: #f8fafc;
+    line-height: 1.45;
+    padding-left: 6px;
+    font-weight: 600;
+  }
+
   /* Phone chassis */
   .phone-wrap {
     position: absolute;
@@ -1414,42 +1532,54 @@ function renderSummaryScene(scene, p) {
 
 function renderHookVisualScene(scene, p) {
   const enter = easeOutCubic(p / 0.22);
-  const zoom = lerp(1.0, 1.13, p);
+  // Safe gentle zoom (Lesson L002) so text inside 9:16 hook artwork is never clipped at edges
+  const zoom = lerp(0.98, 1.03, p);
   const imgHtml = scene.image_data_uri
     ? `<img class="hook-visual-img" src="${scene.image_data_uri}" style="transform:scale(${zoom.toFixed(4)})" />`
     : `<div class="hook-visual-img" style="background:radial-gradient(circle at 50% 35%, rgba(225,29,46,0.45), #0b0d12 72%);transform:scale(${zoom.toFixed(4)})"></div>`;
-  return `
-    ${renderStatusBar(scene.platform || "ios", true)}
-    <div class="hook-visual-wrap">
-      ${imgHtml}
-      <div class="hook-visual-vignette"></div>
+  const cardHtml = scene.hide_card
+    ? ""
+    : `
       <div class="hook-visual-card" style="opacity:${enter.toFixed(2)};transform:translateY(${lerp(28, 0, enter).toFixed(1)}px)">
         ${scene.kicker ? `<div class="hook-visual-kicker">${scene.kicker}</div>` : ''}
         <div class="hook-visual-title">${scene.headline || scene.banner_title || "MẸO CÔNG NGHỆ"}</div>
         ${scene.subline ? `<div class="hook-visual-sub">${scene.subline}</div>` : ''}
       </div>
+    `;
+  return `
+    ${renderStatusBar(scene.platform || "ios", true)}
+    <div class="hook-visual-wrap">
+      ${imgHtml}
+      ${cardHtml}
     </div>
   `;
 }
 
 function renderSplitCompareScene(scene, p) {
-  const enter1 = easeOutCubic(p / 0.28);
-  const enter2 = easeOutCubic((p - 0.18) / 0.30);
+  const enter1 = easeOutCubic(p / 0.24);
+  const enter2 = easeOutCubic((p - 0.14) / 0.26);
+  const topStyle = scene.top_style || "bad";
+  const bottomStyle = scene.bottom_style || "good";
+  const topBadge = scene.top_badge || (topStyle === "good" ? "✓" : (topStyle === "info" ? "★" : "✗"));
+  const bottomBadge = scene.bottom_badge || (bottomStyle === "bad" ? "✗" : (bottomStyle === "info" ? "★" : "✓"));
+  const topBg = topStyle === "good" ? "#22c55e" : (topStyle === "info" ? "#3b82f6" : "#e11d2e");
+  const bottomBg = bottomStyle === "bad" ? "#e11d2e" : (bottomStyle === "info" ? "#3b82f6" : "#22c55e");
+
   const badPts = (scene.bad_points || []).map(pt => `<div class="compare-point">• ${pt}</div>`).join("");
   const goodPts = (scene.good_points || []).map(pt => `<div class="compare-point">• ${pt}</div>`).join("");
   return `
     ${renderStatusBar(scene.platform || "ios", true)}
     <div class="split-compare-body">
-      <div class="compare-card bad" style="opacity:${enter1.toFixed(2)};transform:translateX(${lerp(-40, 0, enter1).toFixed(1)}px)">
+      <div class="compare-card ${topStyle}" style="opacity:${enter1.toFixed(2)};transform:translateX(${lerp(-36, 0, enter1).toFixed(1)}px)">
         <div class="compare-head">
-          <div class="compare-badge" style="background:#e11d2e">✗</div>
+          <div class="compare-badge" style="background:${topBg}">${topBadge}</div>
           <div>${scene.bad_title || "TRÁNH / CŨ"}</div>
         </div>
         ${badPts}
       </div>
-      <div class="compare-card good" style="opacity:${enter2.toFixed(2)};transform:translateX(${lerp(40, 0, enter2).toFixed(1)}px)">
+      <div class="compare-card ${bottomStyle}" style="opacity:${enter2.toFixed(2)};transform:translateX(${lerp(36, 0, enter2).toFixed(1)}px)">
         <div class="compare-head">
-          <div class="compare-badge" style="background:#22c55e">✓</div>
+          <div class="compare-badge" style="background:${bottomBg}">${bottomBadge}</div>
           <div>${scene.good_title || "CHUẨN / MỚI"}</div>
         </div>
         ${goodPts}

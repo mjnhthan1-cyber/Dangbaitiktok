@@ -1,0 +1,103 @@
+{
+  "video_date": "2027-01-03",
+  "attempts": [
+    {
+      "attempt": 1,
+      "timestamp": "2026-12-31T20:31:03.061673+07:00",
+      "engine": "hybrid_v5_full_upgrade",
+      "verdict": "FAIL",
+      "total_checks": 5,
+      "failed_count": 2,
+      "checks": [
+        {
+          "time": "0.0s-8.8s",
+          "voice": "Cầm iPhone 17 hay 18 thấy mã ZP/A với X/A đừng vội tưởng máy xách tay nhé, xem ngay cách check mã nước iPhone chuẩn mới nhất.",
+          "screen": "Cảnh hook_visual (frame_01, frame_02) bị zoom quá sát trong khung điện thoại làm cắt mất chữ 'E' của 'CHECK MÃ iPHONE' và cắt chữ 'o' của 'iPhone 18 Pro -> X/A' ở mép phải.",
+          "status": "FAIL",
+          "issue": "hook_visual zoom/crop cắt mất chữ ở mép phải ('CHECK MÃ iPHON...' và 'iPhone 18 Pr...')."
+        },
+        {
+          "time": "8.8s-17.4s",
+          "voice": "Đầu tiên, bạn mở Cài đặt, bấm vào Cài đặt chung, rồi chọn mục Giới thiệu, nhìn vào dòng Số máy để ý 2 chữ cái ngay trước dấu gạch chéo A.",
+          "screen": "11.22s: 'Cài đặt' khoanh đỏ 'Cài đặt chung'. 15.28s: '< Giới thiệu' spotlight + khoanh đỏ 'Số máy: MFYM4ZP/A'. Khớp 1:1, rõ nét.",
+          "status": "PASS",
+          "issue": ""
+        },
+        {
+          "time": "17.4s-24.8s",
+          "voice": "Trước đây, VN/A là Việt Nam, LL/A là Mỹ, J/A là Nhật Bản, còn ZA/A là Singapore.",
+          "screen": "Màn hình '< Bảng mã iPhone phổ biến' khoanh đỏ lần lượt VN/A, LL/A, J/A, ZA/A khớp 1:1 theo lời thoại.",
+          "status": "PASS",
+          "issue": ""
+        },
+        {
+          "time": "25.0s-50.8s",
+          "voice": "Nhưng lưu ý mới nhất từ iPhone 17 và 18 sẽ không còn mã VN/A nữa. iPhone 17 Series và iPhone Air chuyển sang mã ZP/A... Còn iPhone 18 Series chuyển tiếp sang mã X/A...",
+          "screen": "Cảnh split_compare (frame_07 đến frame_12) bị lỗi CSS nghiêm trọng: 2 thẻ iPhone 17 ZP/A và iPhone 18 X/A bị co bé tí, chữ ~12px không padding, dính sát mép trái (bị cắt chữ 'hone 17', 'hông còn' ở frame_07), bỏ trống 80% màn hình đen phía dưới.",
+          "status": "FAIL",
+          "issue": "Layout split_compare bị vỡ CSS: font chữ quá nhỏ không đọc được, bị cắt mép trái và trống 80% màn hình đen suốt 25 giây (25.0s-50.8s)."
+        },
+        {
+          "time": "50.8s-56.1s",
+          "voice": "Lưu ngay lại để đi mua iPhone khỏi bị nhầm nhé. Theo dõi Bấm Bừa Mà Hay để mai bấm tiếp nhé!",
+          "screen": "Thẻ kết thương hiệu có avatar kênh, '@bambuamahay', checklist 3 ý và nút CTA 'Theo dõi Bấm Bừa Mà Hay!', phụ đề karaoke đỏ sạch sẽ, không cắt chữ (56.08s/56.20s).",
+          "status": "PASS",
+          "issue": ""
+        }
+      ],
+      "root_cause": "Template HTML/CSS mới thêm trong phone_stage (split_compare và hook_visual) thiếu styling đầy đủ cho thẻ so sánh (dẫn đến chữ siêu nhỏ ~12px, không padding, bị cắt mép trái và trống 80% màn hình đen suốt 25s) và hiệu ứng zoom 3D của hook_visual cắt mất mép phải chữ 'CHECK MÃ iPHONE' và 'iPhone 18 Pro'.",
+      "action_taken": "Chặn xuất bản Attempt 1; yêu cầu sửa triệt để CSS layout của split_compare (2 thẻ lớn căn giữa màn hình, padding/font-size lớn dễ đọc trên điện thoại, badge nhãn phù hợp không dùng dấu X đỏ gây hiểu nhầm) và giảm scale/dùng object-fit contain hoặc safe-margin cho hook_visual để không cắt chữ ở 2 mép.",
+      "preventive_rule": "Mọi scene template mới trong Phone UI Simulator (như split_compare, hook_visual) PHẢI có CSS đầy đủ (font-size >= 24px cho nội dung, padding/gap chiếm tối thiểu 65% vùng hiển thị màn hình điện thoại, không để trống đen) và hiệu ứng zoom 3D trên ảnh có chữ KHÔNG được vượt quá safe-margin gây cắt chữ ở mép khung."
+    },
+    {
+      "attempt": 2,
+      "timestamp": "2026-12-31T20:43:03.895511+07:00",
+      "engine": "hybrid_v5_full_upgrade_l002_fixed",
+      "verdict": "PASS",
+      "total_checks": 5,
+      "failed_count": 0,
+      "checks": [
+        {
+          "time": "0.0s-8.8s",
+          "voice": "Cầm iPhone 17 hay 18 thấy mã ZP/A với X/A đừng vội tưởng máy xách tay nhé, xem ngay cách check mã nước iPhone chuẩn mới nhất.",
+          "screen": "Cảnh hook_visual (frame_01, frame_02) đã khắc phục hoàn toàn lỗi L002: toàn bộ chữ 'CHECK MÃ iPHONE', '17 & 18 HẾT MÃ VN/A!', 'iPhone 17 / Air → ZP/A' và 'iPhone 18 Pro → X/A' nằm trọn trong khung với safe-margin sạch sẽ, không chạm status bar 9:41.",
+          "status": "PASS",
+          "issue": ""
+        },
+        {
+          "time": "8.8s-17.4s",
+          "voice": "Đầu tiên, bạn mở Cài đặt, bấm vào Cài đặt chung, rồi chọn mục Giới thiệu, nhìn vào dòng Số máy để ý 2 chữ cái ngay trước dấu gạch chéo A.",
+          "screen": "11.22s: 'Cài đặt' khoanh viền SVG đỏ 'Cài đặt chung'. 15.28s: '< Giới thiệu' bật spotlight focus + khoanh đỏ 'Số máy: MFYM4ZP/A'. Khớp 1:1.",
+          "status": "PASS",
+          "issue": ""
+        },
+        {
+          "time": "17.4s-24.8s",
+          "voice": "Trước đây, VN/A là Việt Nam, LL/A là Mỹ, J/A là Nhật Bản, còn ZA/A là Singapore.",
+          "screen": "Màn hình '< Bảng mã iPhone phổ biến' khoanh đỏ lần lượt VN/A, LL/A, J/A, ZA/A đồng bộ chính xác với lời thoại.",
+          "status": "PASS",
+          "issue": ""
+        },
+        {
+          "time": "25.0s-50.8s",
+          "voice": "Nhưng lưu ý mới nhất từ iPhone 17 và 18 sẽ không còn mã VN/A nữa. iPhone 17 Series và iPhone Air chuyển sang mã ZP/A... Còn iPhone 18 Series chuyển tiếp sang mã X/A...",
+          "screen": "Cảnh split_compare (frame_07 đến frame_12) đã khắc phục triệt để lỗi L002: 2 thẻ lớn căn giữa chiếm ~75% màn hình với badge '17' (xanh lá — iPhone 17 / Air → Mã ZP/A) và '18' (xanh dương — iPhone 18 Series → Mã X/A), chữ to rõ dễ đọc, không còn dấu X đỏ gây hiểu nhầm hay cắt mép.",
+          "status": "PASS",
+          "issue": ""
+        },
+        {
+          "time": "50.8s-56.1s",
+          "voice": "Lưu ngay lại để đi mua iPhone khỏi bị nhầm nhé. Theo dõi Bấm Bừa Mà Hay để mai bấm tiếp nhé!",
+          "screen": "Thẻ kết thương hiệu có avatar kênh, '@bambuamahay', checklist 3 ý và nút CTA 'Theo dõi Bấm Bừa Mà Hay!', phụ đề karaoke đỏ sạch sẽ, watermark góc phải tinh tế, không cắt chữ (56.08s/56.20s).",
+          "status": "PASS",
+          "issue": ""
+        }
+      ],
+      "root_cause": "",
+      "action_taken": "Đã kiểm duyệt Attempt 2 (hybrid_v5_full_upgrade_l002_fixed): xác nhận toàn bộ 2 lỗi của L002 đã được khắc phục triệt để (hook_visual an toàn không cắt mép chữ, split_compare 2 thẻ lớn sắc nét badge 17/18 rõ ràng dễ đọc), 100% đạt C1-C5, chuẩn PASS.",
+      "preventive_rule": ""
+    }
+  ],
+  "final_verdict": "PASS",
+  "updated_at": "2026-12-31T20:43:03.895544+07:00"
+}
