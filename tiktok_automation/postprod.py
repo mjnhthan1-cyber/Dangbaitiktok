@@ -536,8 +536,8 @@ def detect_and_trim_notebooklm_outro(
             "output_path": str(input_mp4),
         }
 
-    # Cut slightly before the white outro starts (0.15s safety margin)
-    cut_at = max(1.0, round(duration - trimmed_sec - 0.15, 2))
+    # Cut right at the detected outro boundary so final spoken syllables are never clipped
+    cut_at = max(1.0, round(duration - trimmed_sec, 2))
     out_mp4.parent.mkdir(parents=True, exist_ok=True)
     subprocess.run(
         [
