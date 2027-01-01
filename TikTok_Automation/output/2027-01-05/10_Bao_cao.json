@@ -1,0 +1,55 @@
+{
+  "date": "2027-01-05",
+  "title": "3 cách nhận biết màn hình iPhone ZIN và LÔ",
+  "channel": "Bấm Bừa Mà Hay (@bambuamahay)",
+  "platform": "ios",
+  "source_url": "https://drive.google.com/file/d/1BGEFfdQi-whcRBeELblbYyFBptNGNwIa/view",
+  "source_filename": "v1c025g50000dc4m49vog65k882kdig0.mp4",
+  "engine": "hybrid_notebooklm_phone_ui",
+  "viral_formula": "Công thức 1 — Chuyển hóa nỗi đau",
+  "scene_count": 13,
+  "duration_sec": 40.2,
+  "resolution": "1080x1920",
+  "qa_attempt": 1,
+  "qa_verdict": "PASS",
+  "max_sync_drift_sec": 0.26,
+  "applied_lessons": [
+    "L001",
+    "L002",
+    "L003",
+    "L004"
+  ],
+  "criteria_passed": [
+    "C1",
+    "C2",
+    "C3",
+    "C4",
+    "C5",
+    "C6"
+  ],
+  "notebooklm_notebook_id": "de00bdd1-c000-4169-bf58-db9d3379f2bb",
+  "notebooklm_task_id": "edf00e18-795c-4c21-882e-a3f1095cbc34",
+  "drive": {
+    "folder_id": "1TlyikPR8rtjVuGNrdraO_3Lndj5kO4Qr",
+    "folder_url": "https://drive.google.com/drive/folders/1TlyikPR8rtjVuGNrdraO_3Lndj5kO4Qr",
+    "files": {
+      "07_Video_TikTok.mp4": {
+        "name": "07_Video_TikTok.mp4",
+        "file_id": "1PfHH5topWSwu3WsbKDJeijY1U8B6jGF0",
+        "url": "https://drive.google.com/file/d/1PfHH5topWSwu3WsbKDJeijY1U8B6jGF0/view"
+      },
+      "thumbnail.jpg": {
+        "name": "thumbnail.jpg",
+        "file_id": "1ZdQyhUeodrXB8LXDrJ_c90c4mFFPhxa_",
+        "url": "https://drive.google.com/file/d/1ZdQyhUeodrXB8LXDrJ_c90c4mFFPhxa_/view"
+      },
+      "08_Caption.txt": {
+        "name": "08_Caption.txt",
+        "file_id": "1VZigYzPTEYG_ou1-Vpx2LokAD37NDWI1",
+        "url": "https://drive.google.com/file/d/1VZigYzPTEYG_ou1-Vpx2LokAD37NDWI1/view"
+      }
+    }
+  },
+  "status": "ready_for_manual_upload",
+  "updated_at": "2027-01-01T11:59:27.902478+00:00"
+}

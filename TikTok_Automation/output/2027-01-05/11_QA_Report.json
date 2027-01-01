@@ -1,0 +1,97 @@
+{
+  "video_date": "2027-01-05",
+  "attempts": [
+    {
+      "attempt": 1,
+      "timestamp": "2027-01-01T18:57:32.273339+07:00",
+      "engine": "hybrid_notebooklm_phone_ui",
+      "verdict": "PASS",
+      "total_checks": 11,
+      "failed_count": 0,
+      "checks": [
+        {
+          "time": "0.00s-3.50s (voice 0.00s)",
+          "voice": "Mua iPhone cũ, nhìn ngoài máy nào cũng đẹp long lanh?",
+          "screen": "s01_broll_inspect (Nhịp 01 Hiện tượng): full_broll 2 chiếc iPhone bóng loáng, không cắt chữ (drift 0.00s).",
+          "status": "PASS",
+          "issue": ""
+        },
+        {
+          "time": "3.50s-7.00s (voice 3.54s)",
+          "voice": "Dính màn lô là mất tiền oan, dùng vài bữa đã giật lag!",
+          "screen": "s02_broll_glitch (Nhịp 02 Tác hại): full_broll màn hình iPhone sọc đỏ giật lag (drift -0.04s).",
+          "status": "PASS",
+          "issue": ""
+        },
+        {
+          "time": "7.00s-11.20s (voice 7.08s)",
+          "voice": "Màn lô giờ làm giả cực khéo, nhưng soi ba chỗ này là lộ ngay!",
+          "screen": "s03_hook_3checks (Nhịp 03 Nguyên nhân): hook_visual 'MÀN IPHONE ZIN HAY LÔ? SOI ĐÚNG 3 CHỖ NÀY!' chuẩn safe-margin L002 (drift -0.08s).",
+          "status": "PASS",
+          "issue": ""
+        },
+        {
+          "time": "11.20s-16.45s (voice 11.36s / 14.88s)",
+          "voice": "Cách một: nhìn viền màn hình. Màn zin viền mỏng đều; màn lô viền dày hơn hẳn!",
+          "screen": "s04a_bezel_zin (drift -0.16s) -> s04b_bezel_lo (drift -0.23s): macro viền ZIN mỏng đều (trái) vs viền LÔ cằm dày (phải).",
+          "status": "PASS",
+          "issue": ""
+        },
+        {
+          "time": "16.45s-23.74s (voice 16.54s / 21.12s)",
+          "voice": "Cách hai: nhìn thanh ngang bên dưới. Màn lô nằm sát mép và không biến mất; màn zin nằm cao hơn, vuốt một lúc sẽ tự ẩn!",
+          "screen": "s05a_homebar_lo (drift -0.09s, dur 4.50s) -> s05b_homebar_zin (drift -0.17s): macro thanh Homebar LÔ sát mép đỏ vs ZIN nằm cao xanh.",
+          "status": "PASS",
+          "issue": ""
+        },
+        {
+          "time": "23.74s-27.95s (voice 23.74s / 27.48s)",
+          "voice": "Cách ba cho iPhone 120Hz: vào Cài đặt, Trợ năng,",
+          "screen": "s06_settings_to_access: mở Cài đặt (drift 0.00s), circle Trợ năng 27.24s (-0.24s), tap Trợ năng 27.49s (+0.01s).",
+          "status": "PASS",
+          "issue": ""
+        },
+        {
+          "time": "27.95s-28.80s (voice 28.20s)",
+          "voice": "Chuyển động,",
+          "screen": "s07_access_to_motion: '< Trợ năng' circle Chuyển động 28.10s (-0.10s), tap 28.35s (+0.15s) khớp đúng chữ 'Chuyển động,'.",
+          "status": "PASS",
+          "issue": ""
+        },
+        {
+          "time": "28.80s-30.45s (voice 28.94s)",
+          "voice": "tắt Giới hạn tốc độ khung hình.",
+          "screen": "s08_motion_toggle_off: '< Chuyển động' circle 28.92s (-0.02s), gạt LIVE toggle OFF xám lúc 29.20s (+0.26s) đúng chữ 'tắt Giới hạn tốc'.",
+          "status": "PASS",
+          "issue": ""
+        },
+        {
+          "time": "30.45s-32.75s (voice 30.66s)",
+          "voice": "Vuốt mượt là màn zin; khựng giật hoặc",
+          "screen": "s09_broll_120hz: full_broll 2 tay vuốt 120Hz mượt (xanh) vs khựng giật (đỏ) (drift -0.21s).",
+          "status": "PASS",
+          "issue": ""
+        },
+        {
+          "time": "32.75s-36.25s (voice 32.86s)",
+          "voice": "mất luôn mục này là hỏng 120Hz, chắc chắn có vấn đề!",
+          "screen": "s10_missing_120hz_warn: '< Chuyển động' khoanh đỏ 'KHÔNG CÓ Giới hạn tốc độ khung hình — LỖI 120Hz ✗' (drift -0.11s / circle +0.24s).",
+          "status": "PASS",
+          "issue": ""
+        },
+        {
+          "time": "36.25s-40.20s (voice 36.40s-39.84s)",
+          "voice": "Lưu ngay kẻo quên, rồi theo dõi Bấm Bừa Mà Hay để mai bấm tiếp nhé!",
+          "screen": "s11_cta (drift -0.15s): avatar kênh, @bambuamahay, checklist 3 cách test màn ZIN/LÔ, nút CTA đỏ, kết gọn ở 39.84s/40.20s không cắt chữ.",
+          "status": "PASS",
+          "issue": ""
+        }
+      ],
+      "root_cause": "",
+      "action_taken": "Đã kiểm duyệt Attempt 1 (2027-01-05 — 3 cách phân biệt màn iPhone ZIN/LÔ): đạt PASS NGAY LẦN ĐẦU 100% C1-C6 và tuân thủ tuyệt đối L001-L004 (13/13 cảnh & toàn bộ thao tác đồng bộ trong ngưỡng ±0.26s, thực thi trọn vẹn 4 nhịp Công thức 1 Chuyển hóa nỗi đau).",
+      "preventive_rule": ""
+    }
+  ],
+  "final_verdict": "PASS",
+  "updated_at": "2027-01-01T18:57:32.273373+07:00"
+}

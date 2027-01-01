@@ -1,0 +1,29 @@
+# STORYBOARD CHI TIẾT 13 CẢNH — 2027-01-05 (iPHONE ZIN HAY LÔ — NEO CHUẨN WHISPER L001–L004)
+- **Kênh:** Bấm Bừa Mà Hay (`@bambuamahay`) | **Công thức:** Công thức 1 — Chuyển hóa nỗi đau | **Thời lượng:** 40.17s | **OS:** iOS 100%
+
+1. **`s01_broll_inspect` (`0.00–3.50s` | `full_broll`)**: 2 chiếc iPhone cũ cầm cạnh nhau trên tay (`01_inspect.jpg`, pan_x +12).
+   - *Voice:* "Mua iPhone cũ, nhìn ngoài máy nào cũng đẹp long lanh?"
+2. **`s02_broll_glitch` (`3.50–7.00s` | `full_broll`)**: Màn hình iPhone lô sọc đỏ glitch, lỗi cảm ứng (`02_glitch.jpg`, pan_x -12).
+   - *Voice:* "Dính màn lô là mất tiền oan, dùng vài bữa đã giật lag!"
+3. **`s03_hook_3checks` (`7.00–11.20s` | `hook_visual`)**: Thumbnail 9:16 "MÀN iPHONE ZIN HAY LÔ? SOI ĐÚNG 3 CHỖ NÀY!" safe-zoom mượt (`thumbnail.jpg`).
+   - *Voice:* "Màn lô giờ làm giả cực khéo, nhưng soi ba chỗ này là lộ ngay!"
+4. **`s04a_bezel_zin` (`11.20–14.65s` | `full_broll`)**: Macro viền màn hình (`03_bezel.jpg`, pan_x +14) — nhấn Màn ZIN (trái) viền đen mỏng đều.
+   - *Voice:* "Cách một: nhìn viền màn hình. Màn zin viền mỏng đều;"
+5. **`s04b_bezel_lo` (`14.65–16.45s` | `full_broll`)**: Macro viền màn hình (`03_bezel.jpg`, pan_x -14) — cảnh báo Màn LÔ (phải) viền cằm dày cộp.
+   - *Voice:* "màn lô viền dày hơn hẳn!"
+6. **`s05a_homebar_lo` (`16.45–20.95s` | `full_broll`)**: Cận cảnh thanh ngang bên dưới (`04_homebar.jpg`, pan_x +12) — cảnh báo Màn LÔ (trái) nằm sát mép & không biến mất.
+   - *Voice:* "Cách hai: nhìn thanh ngang bên dưới. Màn lô nằm sát mép và không biến mất;"
+7. **`s05b_homebar_zin` (`20.95–23.74s` | `full_broll`)**: Cận cảnh thanh ngang bên dưới (`04_homebar.jpg`, pan_x -12) — xác nhận Màn ZIN (phải) nằm cao hơn, vuốt tự ẩn.
+   - *Voice:* "màn zin nằm cao hơn, vuốt một lúc sẽ tự ẩn!"
+8. **`s06_settings_to_access` (`23.74–27.95s` | `settings_list`)**: iOS `Cài đặt` → `circle` dòng `Trợ năng` (`27.24s`), `tap` (`27.49s` khớp đúng từ `"Trợ năng"` `27.48s`).
+   - *Voice:* "Cách ba cho iPhone 120Hz: vào Cài đặt, Trợ năng,"
+9. **`s07_access_to_motion` (`27.95–28.80s` | `settings_list`)**: iOS `Trợ năng` → `circle` dòng `Chuyển động` (`28.10s`), `tap` (`28.35s` khớp `"Chuyển động"` `28.22s`).
+   - *Voice:* "Chuyển động,"
+10. **`s08_motion_toggle_off` (`28.80–30.45s` | `settings_list`)**: iOS `Chuyển động` → `circle` dòng `Giới hạn tốc độ khung hình` (`28.92s`), `toggle` BẬT → TẮT (`29.20s`).
+    - *Voice:* "tắt Giới hạn tốc độ khung hình."
+11. **`s09_broll_120hz` (`30.45–32.75s` | `full_broll`)**: So sánh cuộn mượt 120Hz xanh vs khựng giật đỏ (`05_120hz.jpg`, pan_x +10).
+    - *Voice:* "Vuốt mượt là màn zin; khựng giật"
+12. **`s10_missing_120hz_warn` (`32.75–36.25s` | `settings_list`)**: Màn hình `Chuyển động` cảnh báo đỏ `KHÔNG CÓ "Giới hạn tốc độ khung hình"` (`LỖI 120Hz ✗`), `circle` lúc `33.10s`.
+    - *Voice:* "hoặc mất luôn mục này là hỏng 120Hz, chắc chắn có vấn đề!"
+13. **`s11_cta` (`36.25–40.17s` | `summary_cta`)**: Tóm tắt 3 bước soi màn iPhone ZIN/LÔ + avatar & nút `Theo dõi Bấm Bừa Mà Hay!` (`@bambuamahay`).
+    - *Voice:* "Lưu ngay kẻo quên, rồi theo dõi Bấm Bừa Mà Hay để mai bấm tiếp nhé!"

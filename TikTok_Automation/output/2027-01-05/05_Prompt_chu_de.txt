@@ -1,0 +1,5 @@
+Tạo video ngắn tiếng Việt (dưới 55 giây, nhịp nhanh, tự nhiên, cuốn hút) theo đúng kịch bản trong tài liệu của kênh công nghệ cá nhân Bấm Bừa Mà Hay (@bambuamahay).
+Áp dụng đủ 4 nhịp Công thức 1 (Chuyển hóa nỗi đau): Hiện tượng -> Tác hại -> Nguyên nhân -> Giải pháp với đủ 3 cách nhận biết màn hình iPhone ZIN và LÔ (1. Độ dày viền màn hình; 2. Thanh ngang bên dưới sát mép không biến mất vs nằm cao tự ẩn; 3. Cho iPhone 120Hz: vào Cài đặt -> Trợ năng -> Chuyển động -> tắt Giới hạn tốc độ khung hình để kiểm tra mượt 120Hz hay khựng giật/mất mục).
+Giọng kể chuyện thân thiện, sắc sảo, như người bạn am hiểu công nghệ chia sẻ mẹo thật; TUYỆT ĐỐI không nói giọng bán hàng hay nhắc tên bất kỳ cửa hàng nào.
+Đọc bám sát nguyên văn lời thoại trong 02_Kich_ban_video.txt và kết thúc trọn vẹn bằng đúng câu: "Lưu ngay kẻo quên, rồi theo dõi Bấm Bừa Mà Hay để mai bấm tiếp nhé!"
+Phong cách đồ họa công nghệ cao cấp, hiện đại, thực tế (tông màu Đỏ #E11D2E – Trắng #FFFFFF – Đen #0B0D12), mô phỏng rõ nét giao diện iPhone và ứng dụng thật. Tuyệt đối KHÔNG dùng phong cách hoạt hình, vẽ tay, màu nước hay chibi.

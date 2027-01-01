@@ -1,0 +1,24 @@
+# NỘI DUNG CHUYÊN SÂU — 3 CÁCH NHẬN BIẾT MÀN HÌNH iPHONE ZIN VÀ LÔ (2027-01-05)
+
+- **Kênh:** Bấm Bừa Mà Hay (@bambuamahay) — "Bấm thì bừa, mẹo thì chuẩn!"
+- **Hệ điều hành / Sản phẩm (giữ nguyên 100%):** iPhone / iOS (Cách 1 & 2 áp dụng chung cho iPhone màn hình tràn viền Face ID; Cách 3 dành cho các dòng iPhone Pro / Pro Max hỗ trợ ProMotion 120Hz).
+- **Video mẫu đầu vào:** Google Drive input `v1c025g50000dc4m49vog65k882kdig0.mp4` (`1BGEFfdQi-whcRBeELblbYyFBptNGNwIa`).
+
+## Phân tích cấu trúc Viral (Shot-by-Shot)
+- **Công thức áp dụng:** **Công thức 1 — Chuyển hóa nỗi đau** *(Đúng vấn đề – Đúng nhu cầu – Tăng sự quan tâm)*.
+  - **01. Hiện tượng (0.0s–3.5s):** Mua iPhone cũ nhìn bề ngoài máy nào cũng đẹp long lanh như nhau.
+  - **02. Tác hại (3.5s–7.0s):** Dính màn lô là mất tiền oan, dùng vài bữa đã giật lag, khó chịu.
+  - **03. Nguyên nhân (7.0s–11.0s):** Màn lô giờ làm giả cực khéo, đánh lừa mắt thường nhưng vẫn lộ rõ ở 3 điểm kỹ thuật.
+  - **04. Giải pháp (11.0s–38.0s) + CTA (38.0s–43.0s):** Kiểm tra đủ 3 điểm cốt lõi theo đúng thứ tự video mẫu rồi lưu video & theo dõi kênh.
+- **Nhịp cắt & thị giác (`L003` + `L004`):** Mỗi nhịp 2.0–4.0s, dùng ảnh B-roll macro tràn viền cho 3 dấu hiệu vật lý (viền bezel, thanh Home, mượt vs khựng 120Hz) và giao diện Cài đặt iOS tiếng Việt thật với thao tác live Kiểu A neo chính xác `±0.35s` cho đường dẫn `Cài đặt → Trợ năng → Chuyển động → Giới hạn tốc độ khung hình`.
+- **Điểm giữ chân (Save & Comment Trigger):** Checklist 3 bước soi màn hình cực nhanh khi đi mua iPhone cũ; câu hỏi tương tác mời người xem chia sẻ trải nghiệm từng gặp màn lô.
+
+## Kiến thức kiểm chứng (Phân biệt Dữ kiện kỹ thuật & Lưu ý thực tế)
+1. **Cách 1 — Độ dày viền màn hình (chỉ màn hình / bezel):**
+   - **Dữ kiện:** Màn hình OLED chính hãng Apple (ZIN) có viền đen xung quanh mỏng, cân đối 4 cạnh và ôm khít khung; nhiều loại màn lô/LCD thay thế giá rẻ có phần viền đen (đặc biệt cằm dưới) dày và thô hơn rõ rệt.
+   - **Lưu ý thực tế:** Đây là dấu hiệu nhận biết trực quan nhanh, nên đối chiếu cùng lúc với 2 bước tiếp theo.
+2. **Cách 2 — Vị trí & hành vi thanh Home ngang bên dưới (Home Indicator):**
+   - **Dữ kiện:** Trên màn ZIN chuẩn tỉ lệ hiển thị iOS, thanh Home ngang nằm cao cân đối so với mép dưới và khi không thao tác trong ứng dụng (như Ghi chú) sẽ tự mờ/ẩn sau ít giây. Trên nhiều màn lô sai tỉ lệ hiển thị, thanh này nằm sát mép dưới cùng và thường hiển thị cố định không tự biến mất.
+3. **Cách 3 — Kiểm tra tần số quét 120Hz ProMotion (dành cho iPhone 13 Pro / 14 Pro / 15 Pro / 16 Pro / Pro Max):**
+   - **Đường dẫn iOS chuẩn:** `Cài đặt` → `Trợ năng` → `Chuyển động` → mục **`Giới hạn tốc độ khung hình`** (*Đặt tốc độ khung hình tối đa của màn hình thành 60 khung hình trên giây*).
+   - **Cách kiểm tra:** Gạt **TẮT** mục `Giới hạn tốc độ khung hình` để màn chạy tối đa 120Hz rồi vuốt thử. Nếu vuốt mượt mà là màn ZIN 120Hz; nếu tắt rồi mà vuốt vẫn khựng giật là màn lô; nếu dòng máy lẽ ra hỗ trợ 120Hz nhưng **không có luôn mục này** thì màn hình đã mất 120Hz, chắc chắn có vấn đề.

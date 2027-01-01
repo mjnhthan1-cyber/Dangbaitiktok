@@ -78,5 +78,17 @@
       "created_at": "2027-01-01T15:24:20.688318+07:00",
       "updated_at": "2027-01-01T15:24:20.688318+07:00"
     }
+  ],
+  "processed": [
+    {
+      "date": "2027-01-05",
+      "title": "3 cách nhận biết màn hình iPhone ZIN và LÔ",
+      "source_url": "https://drive.google.com/file/d/1BGEFfdQi-whcRBeELblbYyFBptNGNwIa/view",
+      "platform": "ios",
+      "engine": "hybrid_notebooklm_phone_ui",
+      "qa_verdict": "PASS",
+      "status": "ready_for_manual_upload",
+      "drive_video_url": "https://drive.google.com/file/d/1PfHH5topWSwu3WsbKDJeijY1U8B6jGF0/view"
+    }
   ]
 }
