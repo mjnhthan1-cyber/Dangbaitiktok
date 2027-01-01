@@ -121,3 +121,16 @@ def test_cinematic_broll_and_interactive_web_scenes_registered() -> None:
     assert "safari-bar" in HTML_TEMPLATE
     assert "faceid-modal" in HTML_TEMPLATE
 
+
+def test_three_viral_engagement_formulas_in_skills() -> None:
+    for rel in [
+        ".agents/skills/viral-video-decomposer/SKILL.md",
+        ".agents/skills/vietnamese-tech-scriptwriter/SKILL.md",
+        ".agents/skills/video-qa-auditor/SKILL.md",
+    ]:
+        text = Path(rel).read_text(encoding="utf-8")
+        assert "Chuyển hóa nỗi đau" in text, rel
+        assert "Hiệu ứng đám đông" in text, rel
+        assert "Bộc lộ kết quả trước" in text, rel
+
+

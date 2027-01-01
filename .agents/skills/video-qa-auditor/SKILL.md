@@ -23,7 +23,7 @@ Act as a strict, independent, zero-tolerance QA Auditor before ANY TikTok video 
    - `TikTok_Automation/output/YYYY-MM-DD/_work/qa_audit/attempt_<N>/contact_sheet.jpg` (labeled tile sheet with `#idx | timestamp`)
 
 3. **Inspect `contact_sheet.jpg` (and individual high-res frames if needed) via `view_file` against EVERY segment in `audit_manifest.json`:**
-   Check all 5 mandatory criteria:
+   Check all 6 mandatory criteria:
    - **C1 — 1:1 Voice ↔ Screen UI Sync & Story-Beat Visuals (Zero Tolerance — `L001` + `L003`):**
      - When voice says *"Vào Cài đặt"* → frame at that exact timestamp MUST show the **Cài đặt** screen.
      - When voice says *"chọn Cài đặt chung"* → frame MUST show **Cài đặt chung** highlighted or opened.
@@ -39,6 +39,12 @@ Act as a strict, independent, zero-tolerance QA Auditor before ANY TikTok video 
      - Closing screen displays **`Bấm Bừa Mà Hay`** / **`@bambuamahay`** and voice finishes exact CTA **`"Theo dõi Bấm Bừa Mà Hay để mai bấm tiếp nhé!"`** without clipping.
    - **C5 — Technical Spec:**
      - `1080×1920`, `9:16`, `30fps`, `H.264/AAC`, `< 60s`, trailing NotebookLM outro cleanly trimmed if Mode A.
+   - **C6 — Giám Sát Công Thức Hấp Dẫn & Giữ Chân (`Công thức 1 / 2 / 3`):**
+     - Kiểm tra kịch bản (`02_Kich_ban_video.txt`) và video thực tế đã áp dụng rõ ràng **ít nhất 1 trong 3 công thức giữ chân** và đi **đủ 4 nhịp** (không mở đầu lan man *"Xin chào các bạn..."*, không nhảy thẳng vào bấm menu khô khan):
+       1. **Công thức 1 — Chuyển hóa nỗi đau:** Đủ `Hiện tượng` → `Tác hại` → `Nguyên nhân` → `Giải pháp`.
+       2. **Công thức 2 — Hiệu ứng đám đông & Chứng thực:** Đủ `Mở đầu` (nhiều người quan tâm) → `Chứng thực` (hình ảnh/test thật trên màn hình) → `Giải pháp` → `CTA`.
+       3. **Công thức 3 — Bộc lộ kết quả trước:** Đủ `Kết quả` (**PHẢI lộ ngay trong 0–3s đầu** cả hình lẫn tiếng) → `Cảm xúc` → `Cách làm` → `Hứa hẹn`.
+     - Nếu thiếu nhịp cốt lõi (ví dụ chọn Công thức 3 nhưng 3 giây đầu không cho thấy kết quả, hoặc chọn Công thức 1 mà bỏ qua hiện tượng/tác hại, hoặc lọt câu bán hàng kiểu FPT Shop) → đánh **FAIL**, ghi bài học vào `qa_lessons.json` và yêu cầu sửa trước khi bàn giao.
 
 4. **Record Verdict & Enforce "Fix + Lesson" Loop:**
    - Save every attempt via:
