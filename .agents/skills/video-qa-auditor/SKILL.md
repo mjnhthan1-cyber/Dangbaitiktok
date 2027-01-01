@@ -72,3 +72,9 @@ In addition to `contact_sheet.jpg`, always verify **word-level timestamps** (fro
 - Extract spot-check frames right at key spoken UI triggers (e.g., *"bật Mạng Tìm"*, *"tắt Trung tâm điều khiển"*, *"Đánh dấu là bị mất"*, *"không xóa khỏi tài khoản"*) and confirm the visual transition occurs within `±0.35s` of the spoken phrase.
 - If drift exceeds `0.35s` or the wrong screen appears when a phrase is spoken, mark **FAIL**, log a preventive lesson, and send exact corrected timestamps straight to `phone-ui-simulator`.
 
+## 6. Zero-Stall Handoff Protocol (`L005` — Chống ngủ quên / rớt bàn giao)
+
+- Every peer handoff MUST use an explicit `send_message` tool call (verified `"Message sent to ..."`) plus a 1-line status update to Coordinator so neither agent can stall silently.
+- Upon receiving a task, ALWAYS complete the full cycle (`qa-record` + `send_message` verdict/fix order) before going `idle`.
+
+

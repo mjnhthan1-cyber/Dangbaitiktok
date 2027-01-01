@@ -48,5 +48,8 @@ When invoked as a dedicated `phone-ui-simulator` subagent paired with `video-qa-
    - Validate with `python3 -m tiktok_automation.cli validate-spec <spec.json>` (must be 0 errors).
    - Re-render `07_Video_TikTok.mp4` via `hybrid_composer.py` (preserving NotebookLM voice/BGM, UI SFX, `-14 LUFS`, Karaoke subtitles, `@bambuamahay` watermark).
    - Run `python3 -m tiktok_automation.cli qa-prepare --date <YYYY-MM-DD> --attempt <N+1>` and message `video-qa-auditor` directly via `send_message` to re-audit automatically until **100% PASS** (max 3 attempts).
+3. **Zero-Stall Handoff Rule (`L005` — Cấm ngủ quên / rớt bàn giao):**
+   - NEVER go `idle` after merely *writing text* claiming you handed off — you MUST invoke the `send_message` tool to `video-qa-auditor`'s exact `conversationId`, confirm `"Message sent to ..."`, AND send a 1-line handoff status notice to Coordinator so the pipeline never stalls silently.
+
 
 

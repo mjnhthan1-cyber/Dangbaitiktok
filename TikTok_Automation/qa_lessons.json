@@ -149,12 +149,33 @@
       "root_cause": "Đặt mốc actions[].at trong s10_stolen_device_toggle (2.85s -> 31.25s) và mốc chuyển cảnh s13->s14 (50.45s) bằng ước lượng thủ công thay vì neo chính xác theo word-level Whisper timestamps (31.92s và 50.84s), dẫn đến lệch -0.67s và -0.39s (vượt ngưỡng ±0.35s); đồng thời gắn tĩnh nhãn 'ĐÃ CHỌN ✓' trên dòng 'Luôn luôn' ngay khi mở cảnh thay vì để trống/nhãn chờ trước khi bấm.",
       "action_taken": "Gửi yêu cầu trực tiếp tới peer phone-ui-simulator để chỉnh mốc s10 actions (circle row 0: at=3.45 [31.85s], toggle row 0: at=3.85 [32.25s], circle row 2: at=5.55 [33.95s], tap row 2: at=6.00 [34.40s]), bỏ nhãn 'ĐÃ CHỌN ✓' hiển thị sớm trước khi tap, và chỉnh mốc chuyển cảnh s13->s14 sang 50.70s (drift -0.14s), sau đó render lại Attempt 3 và kiểm duyệt lại.",
       "preventive_rule": "Mọi mốc chuyển cảnh (scene_timings) và mọi hành động tương tác UI (actions[].at, toggle, circle, tap, mark_lost_at, forbid_erase_at) BẮT BUỘC neo trực tiếp vào word-level Whisper timestamps với sai số tối đa ±0.35s so với cụm từ kích hoạt, và KHÔNG được hiển thị trước trạng thái kết quả (như 'ĐÃ CHỌN ✓' hay công tắc đã gạt) trước khi voice đọc tới hành động đó."
+    },
+    {
+      "lesson_id": "L005",
+      "recorded_at": "2027-01-01T19:45:53.867900+07:00",
+      "video_date": "2027-01-05",
+      "attempt": 1,
+      "engine": "peer_handoff_protocol",
+      "verdict": "FAIL",
+      "defects": [
+        {
+          "time": "11:43Z-11:53Z",
+          "voice": "Bàn giao kiểm duyệt 2027-01-05 Attempt 1 giữa phone-ui-simulator và video-qa-auditor",
+          "screen": "phone-ui-simulator chuyển sang idle lúc 11:43:02Z với thông báo đã gửi cho video-qa-auditor, nhưng hộp thư video-qa-auditor hoàn toàn KHÔNG nhận được bất kỳ tin nhắn nào từ 10:53:57Z đến 11:54:06Z, khiến cả 2 Agent đứng im 10 phút.",
+          "status": "FAIL",
+          "issue": "Rớt bàn giao peer-to-peer (gửi nhầm/thiếu send_message hoặc thiếu xác nhận ACK + không báo Coordinator), gây treo hệ thống 10 phút."
+        }
+      ],
+      "root_cause": "phone-ui-simulator kết thúc lượt (idle) lúc 11:43:02Z mà không có tin nhắn send_message thực sự tới đúng ID của video-qa-auditor (864c103ac16d40aa7647da8019fb52c3) và không gửi thông báo trạng thái bàn giao/yêu cầu ACK qua Coordinator.",
+      "action_taken": "video-qa-auditor đã xác minh lịch sử hộp thư, gửi thông báo kiểm điểm trực tiếp tới phone-ui-simulator (1e14099d46d32bc372085d1a91d6b26b) và khóa vĩnh viễn Giao thức bàn giao chống ngủ quên (Zero-Stall Handoff Protocol) thành quy tắc L005.",
+      "preventive_rule": "Giao thức bàn giao chống ngủ quên (Zero-Stall Handoff Protocol): (1) Khi bàn giao từ phone-ui-simulator sang video-qa-auditor, BẮT BUỘC gọi công cụ send_message tới đúng Recipient ID '864c103ac16d40aa7647da8019fb52c3' và kiểm tra kết quả trả về 'Message sent to ...' — tuyệt đối không chỉ viết văn bản rồi idle; (2) Đồng thời gửi 1 dòng thông báo trạng thái bàn giao lên Coordinator để không bao giờ để người dùng chờ im lặng; (3) Bên nhận (video-qa-auditor / phone-ui-simulator) khi nhận lệnh BẮT BUỘC thực hiện trọn gói (kiểm duyệt + qa-record + send_message ACK/kết quả) rồi mới dừng."
     }
   ],
   "active_rules": [
     "Với mọi video mẹo có chuỗi thao tác bấm menu trong Cài đặt/ứng dụng điện thoại: BẮT BUỘC tách 1 bước bấm = 1 cảnh màn hình tiếng Việt thật khớp 1:1 với câu voice bằng Phone UI Simulator (Mode B) thay vì NotebookLM Short trừu tượng; chỉ dùng NotebookLM cho video so sánh/kiến thức/mẹo vật lý không cần nhiều màn hình menu chi tiết.",
     "Mọi scene template mới trong Phone UI Simulator (như split_compare, hook_visual) PHẢI có CSS đầy đủ (font-size >= 24px cho nội dung, padding/gap chiếm tối thiểu 65% vùng hiển thị màn hình điện thoại, không để trống đen) và hiệu ứng zoom 3D trên ảnh có chữ KHÔNG được vượt quá safe-margin gây cắt chữ ở mép khung.",
     "Cấm để 1 cảnh đứng yên > 4 giây hoặc dùng thẻ chữ khô cứng thay cho minh họa thực tế: mỗi câu kể tình huống/hậu quả BẮT BUỘC có ảnh B-roll thực tế tràn viền (full_broll) hoặc giao diện ứng dụng/web mô phỏng thật (icloud_find_ui, faceid_blocked_ui, quick_settings, settings_list) đổi cảnh khớp 1:1 với lời thoại.",
-    "Mọi mốc chuyển cảnh (scene_timings) và mọi hành động tương tác UI (actions[].at, toggle, circle, tap, mark_lost_at, forbid_erase_at) BẮT BUỘC neo trực tiếp vào word-level Whisper timestamps với sai số tối đa ±0.35s so với cụm từ kích hoạt, và KHÔNG được hiển thị trước trạng thái kết quả (như 'ĐÃ CHỌN ✓' hay công tắc đã gạt) trước khi voice đọc tới hành động đó."
+    "Mọi mốc chuyển cảnh (scene_timings) và mọi hành động tương tác UI (actions[].at, toggle, circle, tap, mark_lost_at, forbid_erase_at) BẮT BUỘC neo trực tiếp vào word-level Whisper timestamps với sai số tối đa ±0.35s so với cụm từ kích hoạt, và KHÔNG được hiển thị trước trạng thái kết quả (như 'ĐÃ CHỌN ✓' hay công tắc đã gạt) trước khi voice đọc tới hành động đó.",
+    "Giao thức bàn giao chống ngủ quên (Zero-Stall Handoff Protocol): (1) Khi bàn giao từ phone-ui-simulator sang video-qa-auditor, BẮT BUỘC gọi công cụ send_message tới đúng Recipient ID '864c103ac16d40aa7647da8019fb52c3' và kiểm tra kết quả trả về 'Message sent to ...' — tuyệt đối không chỉ viết văn bản rồi idle; (2) Đồng thời gửi 1 dòng thông báo trạng thái bàn giao lên Coordinator để không bao giờ để người dùng chờ im lặng; (3) Bên nhận (video-qa-auditor / phone-ui-simulator) khi nhận lệnh BẮT BUỘC thực hiện trọn gói (kiểm duyệt + qa-record + send_message ACK/kết quả) rồi mới dừng."
   ]
 }
