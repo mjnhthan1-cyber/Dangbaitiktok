@@ -172,8 +172,146 @@
       "root_cause": "",
       "action_taken": "Đã kiểm duyệt Attempt 2 (V2 Cinematic 14-Scene Hybrid): xác nhận tuân thủ 100% L001, L002 và L003; toàn bộ 14 cảnh (full_broll giật máy/radar/báo công an, quick_settings, 3 công tắc gạt LIVE, faceid_blocked_ui, Safari icloud_find_ui gạch chéo đỏ Xóa khỏi tài khoản, summary_cta) khớp 1:1 với voice, không chồng lấn phụ đề karaoke, đạt chuẩn PASS.",
       "preventive_rule": ""
+    },
+    {
+      "attempt": 2,
+      "timestamp": "2027-01-01T17:36:40.943329+07:00",
+      "engine": "hybrid_notebooklm_phone_ui",
+      "verdict": "FAIL",
+      "total_checks": 2,
+      "failed_count": 2,
+      "checks": [
+        {
+          "time": "31.25s vs 31.92s",
+          "voice": "bật Bảo vệ thiết bị khi bị đánh cắp và chọn Luôn luôn (bắt đầu 31.92s; 'chọn Luôn luôn' 33.8s-34.78s)",
+          "screen": "Trong s10_stolen_device_toggle (28.40s-35.15s): hành động circle dòng 0 bắn lúc 31.25s (-0.67s SỚM hơn câu 'bật Bảo vệ thiết bị' lúc 31.92s, khi voice còn đang đọc 'ID và Mật mã,'); đồng thời dòng 2 'Luôn luôn' đã hiện sẵn nhãn 'ĐÃ CHỌN ✓' ngay từ 30.18s (sớm gần 3.6 giây trước khi voice đọc 'chọn Luôn luôn').",
+          "status": "FAIL",
+          "issue": "Lệch đồng bộ Audio↔Visual -0.67s (> ±0.35s) ở hành động circle Bảo vệ thiết bị và hiển thị trạng thái 'ĐÃ CHỌN ✓' quá sớm trước khi voice đọc."
+        },
+        {
+          "time": "50.45s vs 50.84s",
+          "voice": "Cầm máy lên bật đủ ba lớp liền đi, rồi theo dõi Bấm Bừa Mà Hay... (bắt đầu 50.84s)",
+          "screen": "s13_broll_police cắt sang s14_cta lúc 50.45s, sớm hơn -0.39s so với câu voice bắt đầu lúc 50.84s (vượt ngưỡng ±0.35s).",
+          "status": "FAIL",
+          "issue": "Chuyển cảnh s13→s14 sớm -0.39s (> ±0.35s)."
+        }
+      ],
+      "root_cause": "Đặt mốc actions[].at trong s10_stolen_device_toggle (2.85s -> 31.25s) và mốc chuyển cảnh s13->s14 (50.45s) bằng ước lượng thủ công thay vì neo chính xác theo word-level Whisper timestamps (31.92s và 50.84s), dẫn đến lệch -0.67s và -0.39s (vượt ngưỡng ±0.35s); đồng thời gắn tĩnh nhãn 'ĐÃ CHỌN ✓' trên dòng 'Luôn luôn' ngay khi mở cảnh thay vì để trống/nhãn chờ trước khi bấm.",
+      "action_taken": "Gửi yêu cầu trực tiếp tới peer phone-ui-simulator để chỉnh mốc s10 actions (circle row 0: at=3.45 [31.85s], toggle row 0: at=3.85 [32.25s], circle row 2: at=5.55 [33.95s], tap row 2: at=6.00 [34.40s]), bỏ nhãn 'ĐÃ CHỌN ✓' hiển thị sớm trước khi tap, và chỉnh mốc chuyển cảnh s13->s14 sang 50.70s (drift -0.14s), sau đó render lại Attempt 3 và kiểm duyệt lại.",
+      "preventive_rule": "Mọi mốc chuyển cảnh (scene_timings) và mọi hành động tương tác UI (actions[].at, toggle, circle, tap, mark_lost_at, forbid_erase_at) BẮT BUỘC neo trực tiếp vào word-level Whisper timestamps với sai số tối đa ±0.35s so với cụm từ kích hoạt, và KHÔNG được hiển thị trước trạng thái kết quả (như 'ĐÃ CHỌN ✓' hay công tắc đã gạt) trước khi voice đọc tới hành động đó."
+    },
+    {
+      "attempt": 3,
+      "timestamp": "2027-01-01T17:49:27.289040+07:00",
+      "engine": "hybrid_notebooklm_phone_ui",
+      "verdict": "PASS",
+      "total_checks": 14,
+      "failed_count": 0,
+      "checks": [
+        {
+          "time": "0.00s-1.85s (voice 0.00s)",
+          "voice": "iPhone vừa bị giật,",
+          "screen": "s01_broll_snatch: full_broll giật iPhone trên phố đêm Việt Nam (drift 0.00s).",
+          "status": "PASS",
+          "issue": ""
+        },
+        {
+          "time": "1.85s-4.25s (voice 1.62s)",
+          "voice": "kẻ gian bật chế độ máy bay rồi tắt nguồn là hết đường dò?",
+          "screen": "s02_thief_airplane: quick_settings màn hình khóa cảnh báo Máy bay / Tắt nguồn (drift +0.23s).",
+          "status": "PASS",
+          "issue": ""
+        },
+        {
+          "time": "4.25s-7.20s (voice 4.42s)",
+          "voice": "Chưa chắc đâu nếu bạn cài sẵn ba lớp này!",
+          "screen": "s03_3shields_hook: 3 khiên bảo vệ trong safe-margin chuẩn L002 (drift -0.17s).",
+          "status": "PASS",
+          "issue": ""
+        },
+        {
+          "time": "7.20s-10.60s (voice 7.34s / 9.24s)",
+          "voice": "Lớp một: vào Cài đặt, chọn Face ID và Mật mã,",
+          "screen": "s04_settings_to_faceid: circle row 2 lúc 9.20s (drift -0.04s), tap 9.95s (drift -0.11s).",
+          "status": "PASS",
+          "issue": ""
+        },
+        {
+          "time": "10.60s-13.05s (voice 10.88s / 11.5s)",
+          "voice": "kéo xuống tắt Trung tâm điều khiển.",
+          "screen": "s05_toggle_off_cc: circle 10.80s (drift -0.08s), toggle OFF xám 11.60s (drift +0.10s).",
+          "status": "PASS",
+          "issue": ""
+        },
+        {
+          "time": "13.05s-16.40s (voice 13.10s)",
+          "voice": "Máy đang khóa kẻ gian vuốt mỏi tay cũng không bật được máy bay!",
+          "screen": "s06_locked_blocked: màn hình xác nhận đã khóa Trung tâm điều khiển (drift -0.05s).",
+          "status": "PASS",
+          "issue": ""
+        },
+        {
+          "time": "16.40s-21.50s (voice 16.54s / 19.56s / 20.56s)",
+          "voice": "Lớp hai: vào Cài đặt, bấm tên mình, chọn Tìm, vào Tìm iPhone",
+          "screen": "s07_apple_id_find: circle Tìm lúc 19.45s (drift -0.11s), tap Tìm 20.45s (drift -0.11s).",
+          "status": "PASS",
+          "issue": ""
+        },
+        {
+          "time": "21.50s-23.30s (voice 21.84s)",
+          "voice": "rồi bật Mạng Tìm lên.",
+          "screen": "s08_toggle_on_findmy: circle 21.65s (drift -0.19s), toggle ON xanh lá 21.95s (drift +0.11s).",
+          "status": "PASS",
+          "issue": ""
+        },
+        {
+          "time": "23.30s-28.40s (voice 23.18s)",
+          "voice": "Dù bị tắt nguồn, máy vẫn âm thầm phát tín hiệu qua iPhone người đi ngang để báo vị trí về cho bạn.",
+          "screen": "s09_broll_offline_signal: full_broll phát sóng radar đỏ qua người đi ngang (drift +0.12s).",
+          "status": "PASS",
+          "issue": ""
+        },
+        {
+          "time": "28.40s-35.15s (voice 31.92s / 33.9s / 34.52s)",
+          "voice": "Lớp ba cực quan trọng: quay lại Face ID và Mật mã, bật Bảo vệ thiết bị khi bị đánh cắp và chọn Luôn luôn.",
+          "screen": "s10_stolen_device_toggle (đã sửa chuẩn L004): tại 31.40s chưa khoanh và chưa hiện ĐÃ CHỌN ✓; circle row 0 lúc 31.85s (drift -0.07s); toggle ON xanh lá 32.25s; circle Luôn luôn 33.95s; tap + bật động 'ĐÃ CHỌN ✓' xanh lá lúc 34.45s đúng chữ 'luôn.' (drift -0.07s).",
+          "status": "PASS",
+          "issue": ""
+        },
+        {
+          "time": "35.15s-38.30s (voice 35.36s)",
+          "voice": "Kẻ gian có biết mật mã cũng không đổi được mật khẩu Apple.",
+          "screen": "s11_faceid_blocked: modal đỏ '✕ Không khớp khuôn mặt — ĐÃ CHẶN KẺ GIAN ✓' (drift -0.21s).",
+          "status": "PASS",
+          "issue": ""
+        },
+        {
+          "time": "38.30s-48.35s (voice 38.46s / 41.88s / 44.80s)",
+          "voice": "Lỡ mất máy thì vào icloud.com/find, bấm Đánh dấu là bị mất. Nhớ kỹ: tuyệt đối không xóa máy khỏi tài khoản...",
+          "screen": "s12_icloud_find_live: mark_lost_at 41.85s (drift -0.03s), forbid_erase_at 45.10s (drift +0.30s) đúng chữ 'xóa'.",
+          "status": "PASS",
+          "issue": ""
+        },
+        {
+          "time": "48.35s-50.70s (voice 48.64s)",
+          "voice": "thấy vị trí thì báo công an nhé!",
+          "screen": "s13_broll_police: full_broll trình báo Công an Việt Nam giữ trọn đến 50.70s (drift -0.29s).",
+          "status": "PASS",
+          "issue": ""
+        },
+        {
+          "time": "50.70s-56.01s (voice 50.84s)",
+          "voice": "Cầm máy lên bật đủ ba lớp liền đi, rồi theo dõi Bấm Bừa Mà Hay để mai bấm tiếp nhé!",
+          "screen": "s14_cta (đã sửa chuẩn L004): chuyển cảnh đúng lúc 50.70s (drift -0.14s so với 50.84s), avatar + @bambuamahay + CTA trọn vẹn không cắt chữ.",
+          "status": "PASS",
+          "issue": ""
+        }
+      ],
+      "root_cause": "",
+      "action_taken": "Đã kiểm duyệt Attempt 3 sau vòng sửa peer-to-peer với phone-ui-simulator: xác nhận 15/15 cụm từ kích hoạt đạt đồng bộ Audio↔Visual trong ngưỡng ±0.35s (sai số lớn nhất 0.30s), tính năng value_after_tap hiển thị 'ĐÃ CHỌN ✓' đúng mili-giây bấm chọn 'Luôn luôn' (34.45s), tuân thủ 100% L001–L004 và C1–C5, đạt chuẩn PASS.",
+      "preventive_rule": ""
     }
   ],
   "final_verdict": "PASS",
-  "updated_at": "2027-01-01T17:03:08.517653+07:00"
+  "updated_at": "2027-01-01T17:49:27.289077+07:00"
 }

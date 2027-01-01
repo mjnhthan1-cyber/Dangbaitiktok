@@ -31,12 +31,12 @@ Produce 1 verified, ready-to-upload Vietnamese TikTok video (< 60s) per day. Nev
    - **Conceptual / Physical / Comparison / Tech News Tips** (e.g., tapping screen to hear sound, battery science, news):
      - **Use Mode A (`build-mode-a` / Google NotebookLM `short`)** inside the single monthly notebook `Bấm Bừa Mà Hay - YYYY-MM` (1 merged date-prefixed source per video, `-s <source_id>` isolation, auto-trim trailing light/dark outro via FFmpeg).
 
-5. **Mandatory AI QA Auditor Gate (`video-qa-auditor`) — Zero Exceptions:**
-   - NEVER upload to Google Drive or deliver to the user until an independent AI QA Auditor (`video-qa-auditor` subagent / skill) runs:
+5. **Mandatory Autonomous AI QA ↔ UI Peer Loop (`video-qa-auditor` ↔ `phone-ui-simulator`) — Zero Exceptions:**
+   - NEVER upload to Google Drive or deliver to the user until the independent **`video-qa-auditor`** subagent runs:
      1. `python3 -m tiktok_automation.cli qa-prepare --date YYYY-MM-DD --attempt <N>`
-     2. Frame-by-frame inspection of `contact_sheet.jpg` against every Whisper voice segment in `audit_manifest.json`.
+     2. Strict word-level Audio↔Visual sync check (`±0.35s`) + frame-by-frame inspection of `contact_sheet.jpg` and action-timestamp spot-check frames against Whisper timestamps.
      3. `python3 -m tiktok_automation.cli qa-record ...`
-   - If `FAIL`: log `root_cause`, `action_taken`, and `preventive_rule` to `qa_lessons.json`, apply concrete fixes, re-render, and re-audit (up to 3 attempts) until **100% PASS**.
+   - **Self-Correcting Peer-to-Peer Loop:** If `FAIL`, `video-qa-auditor` logs `root_cause`, `action_taken`, and a permanent `preventive_rule` into `TikTok_Automation/qa_lessons.json` + `qa_lessons.md`, and **directly messages the `phone-ui-simulator` subagent** (`send_message`) to fix the UI/timing, re-render, run `qa-prepare --attempt N+1`, and send back for re-audit — looping autonomously up to 3 attempts until **100% PASS** without manual intervention.
 
 ## Execution Steps
 

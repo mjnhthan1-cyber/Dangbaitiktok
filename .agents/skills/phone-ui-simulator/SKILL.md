@@ -39,3 +39,14 @@ Default production engine for **all phone & mobile app tutorial videos** because
 - **Never hold a static frame > 4 seconds** without a scene cut, B-roll change, or Kiểu A micro-interaction (`circle` / `tap` / `toggle` / `scroll_to`).
 - Match **every spoken story beat** with a dedicated visual: real-world incidents → `full_broll` (generated 9:16 photorealistic image, zero text/cartoon); website/app actions → realistic browser/app UI (`icloud_find_ui`, `faceid_blocked_ui`, `quick_settings`, `settings_list`).
 
+## Autonomous Peer-to-Peer Loop with `video-qa-auditor`
+
+When invoked as a dedicated `phone-ui-simulator` subagent paired with `video-qa-auditor`:
+1. Always run `python3 -m tiktok_automation.cli qa-lessons` before editing or rendering so every active lesson (`L001`, `L002`, `L003`, ...) is obeyed.
+2. When `video-qa-auditor` sends a direct `FAIL` fix order via `send_message`:
+   - Apply exact timing (`scene_windows`, `actions[].at`, `mark_lost_at`, `forbid_erase_at`) and UI/CSS fixes in `_work/spec.json` and/or `tiktok_automation/phone_simulator.py`.
+   - Validate with `python3 -m tiktok_automation.cli validate-spec <spec.json>` (must be 0 errors).
+   - Re-render `07_Video_TikTok.mp4` via `hybrid_composer.py` (preserving NotebookLM voice/BGM, UI SFX, `-14 LUFS`, Karaoke subtitles, `@bambuamahay` watermark).
+   - Run `python3 -m tiktok_automation.cli qa-prepare --date <YYYY-MM-DD> --attempt <N+1>` and message `video-qa-auditor` directly via `send_message` to re-audit automatically until **100% PASS** (max 3 attempts).
+
+

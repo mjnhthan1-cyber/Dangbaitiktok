@@ -1286,9 +1286,13 @@ function renderSettingsScene(scene, p, elapsedSec) {
     let tapP = -1;
     let isPressed = false;
     let tapIsToggle = false;
+    let hasTapped = false;
     const tapActs = actions.filter(a => (a.type === "tap" || a.type === "toggle") && a.row === idx);
     for (const ta of tapActs) {
       const aDur = ta.duration || 0.44;
+      if (ta.type === "tap" && t >= ta.at + 0.05) {
+        hasTapped = true;
+      }
       if (t >= ta.at && t <= ta.at + aDur) {
         tapP = (t - ta.at) / aDur;
         isPressed = tapP < 0.42;
@@ -1330,6 +1334,9 @@ function renderSettingsScene(scene, p, elapsedSec) {
           <div class="toggle-knob" style="left:${knobX.toFixed(1)}px"></div>
         </div>
       `;
+    } else if (hasTapped && row.value_after_tap) {
+      const chev = row.chevron === false ? "" : '<span class="row-chevron">›</span>';
+      rightHtml = `<span style="font-size:25px;color:#16a34a;font-weight:800;margin-right:8px">${row.value_after_tap}</span>${chev}`;
     } else if (row.value) {
       const valColor = (isCircled || spotlightRow === idx) ? "#e11d2e" : "#64748b";
       const chev = row.chevron === false ? "" : '<span class="row-chevron">›</span>';

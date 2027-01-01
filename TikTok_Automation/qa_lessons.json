@@ -122,11 +122,39 @@
       "root_cause": "Gộp nhiều tình huống kể chuyện vào cùng 1 cảnh tĩnh dài (7-12s) và dùng thẻ chữ split_compare cho thao tác web icloud.com/find thay vì dựng giao diện thật + ảnh minh họa thực tế theo từng câu voice.",
       "action_taken": "Thêm 3 loại cảnh mới vào phone_simulator.py: full_broll (ảnh điện ảnh thực tế tràn viền có chuyển động camera), icloud_find_ui (giao diện Safari icloud.com/find thật có bản đồ radar + bấm Đánh dấu bị mất + gạch chéo đỏ Xóa khỏi tài khoản), và faceid_blocked_ui (popup Face ID không khớp chặn đổi mật khẩu); tách video 2027-01-04 thành 14 cảnh chi tiết khớp từng tình huống.",
       "preventive_rule": "Cấm để 1 cảnh đứng yên > 4 giây hoặc dùng thẻ chữ khô cứng thay cho minh họa thực tế: mỗi câu kể tình huống/hậu quả BẮT BUỘC có ảnh B-roll thực tế tràn viền (full_broll) hoặc giao diện ứng dụng/web mô phỏng thật (icloud_find_ui, faceid_blocked_ui, quick_settings, settings_list) đổi cảnh khớp 1:1 với lời thoại."
+    },
+    {
+      "lesson_id": "L004",
+      "recorded_at": "2027-01-01T17:36:40.944881+07:00",
+      "video_date": "2027-01-04",
+      "attempt": 2,
+      "engine": "hybrid_notebooklm_phone_ui",
+      "verdict": "FAIL",
+      "defects": [
+        {
+          "time": "31.25s vs 31.92s",
+          "voice": "bật Bảo vệ thiết bị khi bị đánh cắp và chọn Luôn luôn (bắt đầu 31.92s; 'chọn Luôn luôn' 33.8s-34.78s)",
+          "screen": "Trong s10_stolen_device_toggle (28.40s-35.15s): hành động circle dòng 0 bắn lúc 31.25s (-0.67s SỚM hơn câu 'bật Bảo vệ thiết bị' lúc 31.92s, khi voice còn đang đọc 'ID và Mật mã,'); đồng thời dòng 2 'Luôn luôn' đã hiện sẵn nhãn 'ĐÃ CHỌN ✓' ngay từ 30.18s (sớm gần 3.6 giây trước khi voice đọc 'chọn Luôn luôn').",
+          "status": "FAIL",
+          "issue": "Lệch đồng bộ Audio↔Visual -0.67s (> ±0.35s) ở hành động circle Bảo vệ thiết bị và hiển thị trạng thái 'ĐÃ CHỌN ✓' quá sớm trước khi voice đọc."
+        },
+        {
+          "time": "50.45s vs 50.84s",
+          "voice": "Cầm máy lên bật đủ ba lớp liền đi, rồi theo dõi Bấm Bừa Mà Hay... (bắt đầu 50.84s)",
+          "screen": "s13_broll_police cắt sang s14_cta lúc 50.45s, sớm hơn -0.39s so với câu voice bắt đầu lúc 50.84s (vượt ngưỡng ±0.35s).",
+          "status": "FAIL",
+          "issue": "Chuyển cảnh s13→s14 sớm -0.39s (> ±0.35s)."
+        }
+      ],
+      "root_cause": "Đặt mốc actions[].at trong s10_stolen_device_toggle (2.85s -> 31.25s) và mốc chuyển cảnh s13->s14 (50.45s) bằng ước lượng thủ công thay vì neo chính xác theo word-level Whisper timestamps (31.92s và 50.84s), dẫn đến lệch -0.67s và -0.39s (vượt ngưỡng ±0.35s); đồng thời gắn tĩnh nhãn 'ĐÃ CHỌN ✓' trên dòng 'Luôn luôn' ngay khi mở cảnh thay vì để trống/nhãn chờ trước khi bấm.",
+      "action_taken": "Gửi yêu cầu trực tiếp tới peer phone-ui-simulator để chỉnh mốc s10 actions (circle row 0: at=3.45 [31.85s], toggle row 0: at=3.85 [32.25s], circle row 2: at=5.55 [33.95s], tap row 2: at=6.00 [34.40s]), bỏ nhãn 'ĐÃ CHỌN ✓' hiển thị sớm trước khi tap, và chỉnh mốc chuyển cảnh s13->s14 sang 50.70s (drift -0.14s), sau đó render lại Attempt 3 và kiểm duyệt lại.",
+      "preventive_rule": "Mọi mốc chuyển cảnh (scene_timings) và mọi hành động tương tác UI (actions[].at, toggle, circle, tap, mark_lost_at, forbid_erase_at) BẮT BUỘC neo trực tiếp vào word-level Whisper timestamps với sai số tối đa ±0.35s so với cụm từ kích hoạt, và KHÔNG được hiển thị trước trạng thái kết quả (như 'ĐÃ CHỌN ✓' hay công tắc đã gạt) trước khi voice đọc tới hành động đó."
     }
   ],
   "active_rules": [
     "Với mọi video mẹo có chuỗi thao tác bấm menu trong Cài đặt/ứng dụng điện thoại: BẮT BUỘC tách 1 bước bấm = 1 cảnh màn hình tiếng Việt thật khớp 1:1 với câu voice bằng Phone UI Simulator (Mode B) thay vì NotebookLM Short trừu tượng; chỉ dùng NotebookLM cho video so sánh/kiến thức/mẹo vật lý không cần nhiều màn hình menu chi tiết.",
     "Mọi scene template mới trong Phone UI Simulator (như split_compare, hook_visual) PHẢI có CSS đầy đủ (font-size >= 24px cho nội dung, padding/gap chiếm tối thiểu 65% vùng hiển thị màn hình điện thoại, không để trống đen) và hiệu ứng zoom 3D trên ảnh có chữ KHÔNG được vượt quá safe-margin gây cắt chữ ở mép khung.",
-    "Cấm để 1 cảnh đứng yên > 4 giây hoặc dùng thẻ chữ khô cứng thay cho minh họa thực tế: mỗi câu kể tình huống/hậu quả BẮT BUỘC có ảnh B-roll thực tế tràn viền (full_broll) hoặc giao diện ứng dụng/web mô phỏng thật (icloud_find_ui, faceid_blocked_ui, quick_settings, settings_list) đổi cảnh khớp 1:1 với lời thoại."
+    "Cấm để 1 cảnh đứng yên > 4 giây hoặc dùng thẻ chữ khô cứng thay cho minh họa thực tế: mỗi câu kể tình huống/hậu quả BẮT BUỘC có ảnh B-roll thực tế tràn viền (full_broll) hoặc giao diện ứng dụng/web mô phỏng thật (icloud_find_ui, faceid_blocked_ui, quick_settings, settings_list) đổi cảnh khớp 1:1 với lời thoại.",
+    "Mọi mốc chuyển cảnh (scene_timings) và mọi hành động tương tác UI (actions[].at, toggle, circle, tap, mark_lost_at, forbid_erase_at) BẮT BUỘC neo trực tiếp vào word-level Whisper timestamps với sai số tối đa ±0.35s so với cụm từ kích hoạt, và KHÔNG được hiển thị trước trạng thái kết quả (như 'ĐÃ CHỌN ✓' hay công tắc đã gạt) trước khi voice đọc tới hành động đó."
   ]
 }

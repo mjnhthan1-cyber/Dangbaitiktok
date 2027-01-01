@@ -55,6 +55,14 @@ Act as a strict, independent, zero-tolerance QA Auditor before ANY TikTok video 
      ```
    - **If `FAIL`:**
      - **BLOCK** Google Drive upload and user delivery.
-     - **NEVER** simply re-run the identical prompt/spec. You MUST apply a concrete structural change (`action_taken`) addressing `root_cause`, save a permanent `preventive_rule` to `TikTok_Automation/qa_lessons.json` + `qa_lessons.md`, rebuild the video, and run Attempt `N+1` audit (up to 3 attempts).
+     - **NEVER** simply re-run the identical prompt/spec. You MUST record `root_cause`, `action_taken`, and a permanent `preventive_rule` to `TikTok_Automation/qa_lessons.json` + `qa_lessons.md`, then **message `phone-ui-simulator` directly (`send_message`)** with the exact timestamped defect table and required UI/timing fixes so both agents self-correct autonomously without bothering the user.
+     - Loop automatically with `phone-ui-simulator` (re-auditing `attempt N+1`) up to **3 attempts** until **100% PASS**.
    - **If `PASS`:**
-     - Only now may the pipeline upload `07_Video_TikTok.mp4` + `thumbnail.jpg` + `08_Caption.txt` to Google Drive and deliver to the user, summarizing the QA audit score and any lessons applied.
+     - Report the verified Audio↔Visual sync table and final PASS verdict to the Coordinator so the pipeline can upload `07_Video_TikTok.mp4` + `thumbnail.jpg` + `08_Caption.txt` to Google Drive and deliver to the user.
+
+## 5. Strict Word-Level Audio ↔ Visual Sync Audit (`±0.35s`)
+
+In addition to `contact_sheet.jpg`, always verify **word-level timestamps** (from `_work/hybrid_*/` Whisper alignment or `faster-whisper`) against every scene cut (`scene_windows`) and every live micro-interaction (`actions[].at`, `mark_lost_at`, `forbid_erase_at`):
+- Extract spot-check frames right at key spoken UI triggers (e.g., *"bật Mạng Tìm"*, *"tắt Trung tâm điều khiển"*, *"Đánh dấu là bị mất"*, *"không xóa khỏi tài khoản"*) and confirm the visual transition occurs within `±0.35s` of the spoken phrase.
+- If drift exceeds `0.35s` or the wrong screen appears when a phrase is spoken, mark **FAIL**, log a preventive lesson, and send exact corrected timestamps straight to `phone-ui-simulator`.
+
