@@ -45,7 +45,11 @@ Produce 1 verified, ready-to-upload Vietnamese TikTok video (< 60s) per day. Nev
    python3 -m tiktok_automation.cli qa-lessons
    python3 -m tiktok_automation.cli intake "<tiktok_url_or_source>"
    ```
-   Download & inspect sample video (`yt-dlp` + `view_file`) so zero details are guessed, then run `viral-video-decomposer` to map its 3s hook mechanism, beat pacing, and retention peaks.
+   - If the user dropped a sample video into the Google Drive dropbox (`TikTok_Automation/input`) or says *"Chạy video mới nhất trong Drive"*, pull it directly with:
+     ```bash
+     python3 -m tiktok_automation.cli drive-input pull --date YYYY-MM-DD
+     ```
+   - Download & inspect sample video (`yt-dlp` / `drive-input pull` + `view_file`) so zero details are guessed, then run `viral-video-decomposer` to map its 3s hook mechanism, beat pacing, and retention peaks.
 2. **Draft deliverables `01`–`05`, `08`, `09` + `_work/spec.json` & Pre-Render Validate:**
    ```bash
    python3 -m tiktok_automation.cli validate-spec TikTok_Automation/output/YYYY-MM-DD/_work/spec.json

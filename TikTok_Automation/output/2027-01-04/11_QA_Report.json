@@ -1,0 +1,62 @@
+{
+  "video_date": "2027-01-04",
+  "attempts": [
+    {
+      "attempt": 1,
+      "timestamp": "2027-01-01T15:22:58.529860+07:00",
+      "engine": "hybrid_v5_full_upgrade_toggles",
+      "verdict": "PASS",
+      "total_checks": 6,
+      "failed_count": 0,
+      "checks": [
+        {
+          "time": "0.0s-6.6s",
+          "voice": "iPhone vừa bị giật, kẻ gian bật chế độ máy bay rồi tắt nguồn là hết đường dò. Chưa chắc đâu, nếu bạn cài sẵn 3 lớp này!",
+          "screen": "Cảnh hook_visual (frame_01, frame_02) tuân thủ tuyệt đối L002: 'iPHONE BỊ GIẬT? CÀI NGAY 3 LỚP NÀY!' cùng 3 khiên đỏ nằm trọn trong safe-margin, không cắt chữ, không chạm status bar 9:41.",
+          "status": "PASS",
+          "issue": ""
+        },
+        {
+          "time": "6.6s-16.3s",
+          "voice": "Lớp 1, vào Cài đặt, chọn Face ID và Mật mã, kéo xuống tắt Trung tâm điều khiển, máy đang khóa kẻ gian vuốt mỏi tay cũng không bật được máy bay.",
+          "screen": "10.7s: '< Face ID & Mật mã' hiện công tắc 'Trung tâm điều khiển' đang bật xanh -> 14.6s: gạt LIVE sang TẮT (xám) + khoanh đỏ SVG + spotlight làm mờ các dòng khác. Khớp 1:1.",
+          "status": "PASS",
+          "issue": ""
+        },
+        {
+          "time": "16.3s-28.2s",
+          "voice": "Lớp 2, vào Cài đặt, bấm tên mình, chọn Tìm, vào Tìm iPhone rồi bật Mạng Tìm lên, dù bị tắt nguồn máy vẫn âm thầm phát tín hiệu qua iPhone người đi ngang để báo vị trí về cho bạn.",
+          "screen": "18.2s-21.3s: '< Tài khoản Apple' khoanh đỏ 'Tìm (Bật)'. 24.6s-27.0s: '< Tìm iPhone' gạt LIVE 'Mạng Tìm' sang BẬT (xanh lá) + khoanh đỏ SVG + spotlight focus.",
+          "status": "PASS",
+          "issue": ""
+        },
+        {
+          "time": "28.2s-38.3s",
+          "voice": "Lớp 3 cực quan trọng, quay lại Face ID và Mật mã, bật Bảo vệ thiết bị khi bị đánh cắp và chọn Luôn luôn. Kẻ gian có biết mật mã cũng không đổi được mật khẩu Apple.",
+          "screen": "30.2s: '< Bảo vệ thiết bị' công tắc đang TẮT -> 33.5s: gạt LIVE sang BẬT (xanh lá) + khoanh đỏ -> 36.8s: khoanh đỏ đồng thời 'Bảo vệ thiết bị khi bị đánh cắp' (BẬT) và 'Luôn luôn (ĐÃ CHỌN ✓)'.",
+          "status": "PASS",
+          "issue": ""
+        },
+        {
+          "time": "38.3s-50.6s",
+          "voice": "Lỡ mất máy thì vào icloud.com/find, bấm Đánh dấu là bị mất. Nhớ kỹ, tuyệt đối không xóa máy khỏi tài khoản, vì xóa là mở khóa giùm kẻ gian, thấy vị trí thì báo công an nhé.",
+          "screen": "Cảnh split_compare tuân thủ tuyệt đối L002: 2 thẻ lớn căn giữa chiếm ~75% màn hình: Xanh lá '✓ BẤM: Đánh dấu là bị mất' (hiện trước ở 39.8s) và Đỏ '✗ CẤM BẤM: Xóa khỏi tài khoản' (hiện tiếp ở 42.4s-48.9s), chữ to rõ dễ đọc.",
+          "status": "PASS",
+          "issue": ""
+        },
+        {
+          "time": "50.6s-55.7s",
+          "voice": "Cầm máy lên bật đủ 3 lớp liền đi, rồi theo dõi Bấm Bừa Mà Hay để mai bấm tiếp nhé!",
+          "screen": "Thẻ kết thương hiệu có avatar kênh, '@bambuamahay', checklist 3 lớp bảo vệ và nút CTA 'Theo dõi Bấm Bừa Mà Hay!', phụ đề karaoke đỏ sạch sẽ, watermark góc phải tinh tế, kết trọn vẹn ở 55.72s/56.0s.",
+          "status": "PASS",
+          "issue": ""
+        }
+      ],
+      "root_cause": "",
+      "action_taken": "Đã kiểm duyệt Attempt 1 (hybrid_v5_full_upgrade_toggles): tuân thủ 100% cả L001 và L002 ngay từ lần đầu, 3 công tắc gạt LIVE (Trung tâm điều khiển TẮT xám, Mạng Tìm BẬT xanh, Bảo vệ thiết bị BẬT xanh + Luôn luôn ĐÃ CHỌN) khớp 1:1 với voice, split_compare icloud.com/find sắc nét, đạt chuẩn PASS.",
+      "preventive_rule": ""
+    }
+  ],
+  "final_verdict": "PASS",
+  "updated_at": "2027-01-01T15:22:58.529891+07:00"
+}

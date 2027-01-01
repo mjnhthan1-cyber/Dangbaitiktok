@@ -9,7 +9,13 @@ from pathlib import Path
 
 from .config import get_day_output_dir, load_config, today_vn_str
 from .content_pack import write_content_pack, write_report
-from .drive_sync import download_drive_file, upload_day_deliverables
+from .drive_sync import (
+    download_drive_file,
+    ensure_drive_input_folder,
+    list_drive_input_videos,
+    pull_latest_drive_input_video,
+    upload_day_deliverables,
+)
 from .history import (
     can_produce_today,
     enqueue_item,
@@ -292,6 +298,18 @@ def cmd_validate_spec(args: argparse.Namespace) -> None:
         sys.exit(1)
 
 
+def cmd_drive_input(args: argparse.Namespace) -> None:
+    if args.action == "init":
+        fid, url = ensure_drive_input_folder()
+        print(json.dumps({"folder_id": fid, "folder_url": url}, ensure_ascii=False, indent=2))
+    elif args.action == "list":
+        print(json.dumps(list_drive_input_videos(), ensure_ascii=False, indent=2))
+    elif args.action == "pull":
+        day = args.date or today_vn_str()
+        out_path = Path(args.out) if args.out else (get_day_output_dir(day) / "_work" / "sample.mp4")
+        print(json.dumps(pull_latest_drive_input_video(out_path), ensure_ascii=False, indent=2))
+
+
 def cmd_queue(args: argparse.Namespace) -> None:
     if args.action == "list":
         print(json.dumps(load_queue(), ensure_ascii=False, indent=2))
@@ -318,6 +336,12 @@ def main() -> None:
     p_in.add_argument("--date", help="Override YYYY-MM-DD")
     p_in.add_argument("--force", action="store_true", help="Bypass duplicate/daily limit check")
     p_in.set_defaults(func=cmd_intake)
+
+    p_di = sub.add_parser("drive-input", help="Manage Google Drive TikTok_Automation/input dropbox folder")
+    p_di.add_argument("action", choices=["init", "list", "pull"])
+    p_di.add_argument("--date", help="Day folder YYYY-MM-DD when using pull")
+    p_di.add_argument("--out", help="Optional custom output path for pulled sample video")
+    p_di.set_defaults(func=cmd_drive_input)
 
     p_ma = sub.add_parser("build-mode-a", help="Automated Mode A: NotebookLM Video Overview + postprod + Drive")
     p_ma.add_argument("--spec", help="Optional spec JSON to write 01..09 before calling NotebookLM")

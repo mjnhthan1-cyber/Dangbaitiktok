@@ -110,7 +110,8 @@
   },
   "google_drive": {
     "root_folder_name": "TikTok_Automation",
-    "root_folder_id": "1XhQ3VfjXuydHngN04zNRs2TKbkFbkdb4"
+    "root_folder_id": "1XhQ3VfjXuydHngN04zNRs2TKbkFbkdb4",
+    "input_folder_id": "1bkY9vWF4VabpHxzuEGLCzvu6II_blv1w"
   },
   "publishing": {
     "mode": "manual_download_via_drive",

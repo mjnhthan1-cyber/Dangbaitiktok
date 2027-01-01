@@ -64,6 +64,19 @@
       "tiktok_url": "",
       "created_at": "2026-12-31T20:45:33.801754+07:00",
       "updated_at": "2026-12-31T20:45:33.801754+07:00"
+    },
+    {
+      "source": "https://www.tiktok.com/@mrcaumobile/video/7724578586375572757",
+      "source_key": "tiktok:7724578586375572757",
+      "title": "iPhone bị giật? Bật ngay 3 lớp bảo vệ chống trộm này để khóa cứng kẻ gian",
+      "date": "2027-01-04",
+      "mode": "hybrid_v5_full_upgrade_toggles",
+      "status": "ready_for_manual_upload",
+      "output_dir": "TikTok_Automation/output/2027-01-04",
+      "drive_video_url": "https://drive.google.com/file/d/1Q0zZBsop9HThFzKmbYILEIjPtIN26wSF/view",
+      "tiktok_url": "",
+      "created_at": "2027-01-01T15:24:20.688318+07:00",
+      "updated_at": "2027-01-01T15:24:20.688318+07:00"
     }
   ]
 }

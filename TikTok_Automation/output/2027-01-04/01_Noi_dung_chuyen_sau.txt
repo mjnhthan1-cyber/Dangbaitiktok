@@ -1,0 +1,22 @@
+# iPHONE BỊ GIẬT? CÀI NGAY 3 LỚP CHỐNG TRỘM NÀY ĐỂ KHÓA CỨNG KẺ GIAN
+
+## 1. Phân tích cấu trúc Viral (Shot-by-Shot — `viral-video-decomposer`)
+- **Video mẫu:** https://www.tiktok.com/@mrcaumobile/video/7724578586375572757 (76.2s, iOS — đã rút gọn mạch kể xuống ~50s, bỏ đoạn quảng cáo cửa hàng).
+- **Bảo toàn 100%:** Hệ điều hành iOS, sản phẩm iPhone, 3 lớp bảo vệ chống trộm cốt lõi + lưu ý sống còn tại `icloud.com/find`.
+- **Cơ chế Hook 3s:** Kịch bản mất máy cực gần gũi (*'iPhone bị giật, kẻ gian bật máy bay rồi tắt nguồn là hết đường dò? Chưa chắc đâu nếu bạn bật sẵn 3 lớp này!'*) → kích hoạt tâm lý phòng vệ ngay lập tức.
+- **Nhịp cắt cảnh & Vi hành động (Kiểu A):** Tách rõ 8 màn hình + **3 cú gạt công tắc trượt thật** (`Tắt Trung tâm điều khiển`, `Bật Mạng Tìm`, `Bật Bảo vệ thiết bị khi bị đánh cắp → Luôn luôn`) khớp 1:1 theo từng từ giọng nói.
+- **Cao trào & Lưu lại:** Cảnh `split_compare` nhấn mạnh tuyệt đối **chỉ bấm Đánh dấu là bị mất**, **KHÔNG bấm Xóa khỏi tài khoản** (xóa là mở khóa giùm kẻ gian).
+
+## 2. Chi tiết 3 lớp bảo vệ chuẩn iOS
+1. **Lớp 1 — Khóa Trung tâm điều khiển khi màn hình khóa:**
+   - Vào `Cài đặt → Face ID & Mật mã` → kéo xuống mục *Cho phép truy cập khi bị khóa* → **TẮT `Trung tâm điều khiển`**.
+   - Kẻ gian không thể vuốt bật Chế độ máy bay hay ngắt mạng khi máy đang khóa.
+2. **Lớp 2 — Bật Mạng Tìm (Find My Network):**
+   - Vào `Cài đặt → Tên của bạn (Tài khoản Apple) → Tìm → Tìm iPhone` → **BẬT `Mạng Tìm`**.
+   - Dù bị tắt nguồn, iPhone vẫn âm thầm phát tín hiệu Bluetooth cho các iPhone đi ngang bắt và báo vị trí về cho bạn.
+3. **Lớp 3 — Bảo vệ thiết bị khi bị đánh cắp (Stolen Device Protection, iOS 17.3+):**
+   - Vào `Cài đặt → Face ID & Mật mã → Bảo vệ thiết bị khi bị đánh cắp` → **BẬT lên** và chọn **`Luôn luôn`**.
+   - Kẻ gian dù biết mật mã mở máy cũng không thể đổi mật khẩu Tài khoản Apple.
+4. **Lưu ý sống còn khi lỡ mất máy:**
+   - Mượn máy khác vào **`icloud.com/find`** → bấm **`Đánh dấu là bị mất`**.
+   - **KHÔNG bấm `Xóa khỏi tài khoản`** (sẽ tắt Khóa kích hoạt giùm kẻ gian). Thấy vị trí hãy báo công an, không tự đi đòi.
