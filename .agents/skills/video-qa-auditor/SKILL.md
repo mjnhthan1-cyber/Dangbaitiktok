@@ -24,15 +24,16 @@ Act as a strict, independent, zero-tolerance QA Auditor before ANY TikTok video 
 
 3. **Inspect `contact_sheet.jpg` (and individual high-res frames if needed) via `view_file` against EVERY segment in `audit_manifest.json`:**
    Check all 5 mandatory criteria:
-   - **C1 — 1:1 Voice ↔ Screen UI Sync (Zero Tolerance):**
+   - **C1 — 1:1 Voice ↔ Screen UI Sync & Story-Beat Visuals (Zero Tolerance — `L001` + `L003`):**
      - When voice says *"Vào Cài đặt"* → frame at that exact timestamp MUST show the **Cài đặt** screen.
      - When voice says *"chọn Cài đặt chung"* → frame MUST show **Cài đặt chung** highlighted or opened.
      - When voice says *"chọn Giới thiệu / Khóa mạng"* → frame MUST show **Giới thiệu** and **Khóa mạng** with exact Vietnamese labels (`Không giới hạn SIM` / `SIM bị khóa`).
      - When voice mentions technical strings (`panic-full`, `ResetCounter`, `iCloud`, etc.) → frame MUST display those exact strings clearly, NEVER blank placeholder bars, NEVER garbled text, NEVER fake English menus.
+     - **Story-beat visual richness (`L003`):** When voice describes a real-world event (e.g., phone snatched, offline signal waves, reporting to police) or a specific website/app action (e.g., `icloud.com/find`), the frame MUST show a matching photorealistic `full_broll` or authentic interactive web/app UI (`icloud_find_ui`, `faceid_blocked_ui`, `quick_settings`) — NEVER a static thumbnail held > 4s or dry bullet-point text slides (`split_compare`) for non-comparison scenes.
    - **C2 — 100% OS & Step Fidelity:**
      - `iOS` stays `iOS` (Dynamic Island/iOS Settings/Vietnamese iOS labels); `Android` stays `Android`. Every core step from the sample video is present in exact order.
    - **C3 — Vietnamese Typography & Subtitles:**
-     - Zero spelling errors, zero clipped/overlapping text, readable on mobile.
+     - Zero spelling errors, zero clipped/overlapping text, readable on mobile (`L002` safe zoom + full CSS card height).
    - **C4 — Brand & Theme Compliance:**
      - Red–White–Black (`#E11D2E`, `#FFFFFF`, `#0B0D12`) modern realistic tech theme; NO cartoon/chibi/hand-drawn art; NO FPT Shop / store-sales tone.
      - Closing screen displays **`Bấm Bừa Mà Hay`** / **`@bambuamahay`** and voice finishes exact CTA **`"Theo dõi Bấm Bừa Mà Hay để mai bấm tiếp nhé!"`** without clipping.

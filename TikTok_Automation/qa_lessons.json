@@ -81,10 +81,52 @@
       "root_cause": "Template HTML/CSS mới thêm trong phone_stage (split_compare và hook_visual) thiếu styling đầy đủ cho thẻ so sánh (dẫn đến chữ siêu nhỏ ~12px, không padding, bị cắt mép trái và trống 80% màn hình đen suốt 25s) và hiệu ứng zoom 3D của hook_visual cắt mất mép phải chữ 'CHECK MÃ iPHONE' và 'iPhone 18 Pro'.",
       "action_taken": "Chặn xuất bản Attempt 1; yêu cầu sửa triệt để CSS layout của split_compare (2 thẻ lớn căn giữa màn hình, padding/font-size lớn dễ đọc trên điện thoại, badge nhãn phù hợp không dùng dấu X đỏ gây hiểu nhầm) và giảm scale/dùng object-fit contain hoặc safe-margin cho hook_visual để không cắt chữ ở 2 mép.",
       "preventive_rule": "Mọi scene template mới trong Phone UI Simulator (như split_compare, hook_visual) PHẢI có CSS đầy đủ (font-size >= 24px cho nội dung, padding/gap chiếm tối thiểu 65% vùng hiển thị màn hình điện thoại, không để trống đen) và hiệu ứng zoom 3D trên ảnh có chữ KHÔNG được vượt quá safe-margin gây cắt chữ ở mép khung."
+    },
+    {
+      "lesson_id": "L003",
+      "recorded_at": "2027-01-01T16:47:58.922066+07:00",
+      "video_date": "2027-01-04",
+      "attempt": 1,
+      "engine": "hybrid_v5_full_upgrade_toggles",
+      "verdict": "FAIL",
+      "defects": [
+        {
+          "time": "0.0s-7.2s",
+          "voice": "iPhone vừa bị giật, kẻ gian bật chế độ máy bay rồi tắt nguồn...",
+          "screen": "Chỉ hiển thị 1 ảnh thumbnail tĩnh đứng zoom suốt 7.2s, thiếu cảnh giật điện thoại & bật máy bay",
+          "status": "FAIL",
+          "issue": "Thiếu hình ảnh minh họa tình huống thực tế (giật iPhone, bật chế độ máy bay)"
+        },
+        {
+          "time": "23.8s-28.4s",
+          "voice": "Dù bị tắt nguồn, máy vẫn âm thầm phát tín hiệu qua iPhone người đi ngang...",
+          "screen": "Đứng yên trên màn hình Cài đặt Tìm iPhone suốt 6.9s",
+          "status": "FAIL",
+          "issue": "Không có cảnh minh họa phát sóng tín hiệu ẩn qua người đi ngang"
+        },
+        {
+          "time": "35.2s-38.3s",
+          "voice": "Kẻ gian có biết mật mã cũng không đổi được mật khẩu Apple",
+          "screen": "Đứng yên trên màn hình Bảo vệ thiết bị",
+          "status": "FAIL",
+          "issue": "Thiếu cảnh mô phỏng popup Face ID từ chối đổi mật khẩu"
+        },
+        {
+          "time": "38.3s-50.4s",
+          "voice": "Lỡ mất máy vào icloud.com/find, bấm Đánh dấu là bị mất, không xóa tài khoản, thấy vị trí báo công an",
+          "screen": "Chỉ hiện 2 thẻ chữ gạch đầu dòng tĩnh suốt 12 giây",
+          "status": "FAIL",
+          "issue": "Slide chữ khô cứng thay vì giao diện Safari icloud.com/find thật + cảnh báo công an"
+        }
+      ],
+      "root_cause": "Gộp nhiều tình huống kể chuyện vào cùng 1 cảnh tĩnh dài (7-12s) và dùng thẻ chữ split_compare cho thao tác web icloud.com/find thay vì dựng giao diện thật + ảnh minh họa thực tế theo từng câu voice.",
+      "action_taken": "Thêm 3 loại cảnh mới vào phone_simulator.py: full_broll (ảnh điện ảnh thực tế tràn viền có chuyển động camera), icloud_find_ui (giao diện Safari icloud.com/find thật có bản đồ radar + bấm Đánh dấu bị mất + gạch chéo đỏ Xóa khỏi tài khoản), và faceid_blocked_ui (popup Face ID không khớp chặn đổi mật khẩu); tách video 2027-01-04 thành 14 cảnh chi tiết khớp từng tình huống.",
+      "preventive_rule": "Cấm để 1 cảnh đứng yên > 4 giây hoặc dùng thẻ chữ khô cứng thay cho minh họa thực tế: mỗi câu kể tình huống/hậu quả BẮT BUỘC có ảnh B-roll thực tế tràn viền (full_broll) hoặc giao diện ứng dụng/web mô phỏng thật (icloud_find_ui, faceid_blocked_ui, quick_settings, settings_list) đổi cảnh khớp 1:1 với lời thoại."
     }
   ],
   "active_rules": [
     "Với mọi video mẹo có chuỗi thao tác bấm menu trong Cài đặt/ứng dụng điện thoại: BẮT BUỘC tách 1 bước bấm = 1 cảnh màn hình tiếng Việt thật khớp 1:1 với câu voice bằng Phone UI Simulator (Mode B) thay vì NotebookLM Short trừu tượng; chỉ dùng NotebookLM cho video so sánh/kiến thức/mẹo vật lý không cần nhiều màn hình menu chi tiết.",
-    "Mọi scene template mới trong Phone UI Simulator (như split_compare, hook_visual) PHẢI có CSS đầy đủ (font-size >= 24px cho nội dung, padding/gap chiếm tối thiểu 65% vùng hiển thị màn hình điện thoại, không để trống đen) và hiệu ứng zoom 3D trên ảnh có chữ KHÔNG được vượt quá safe-margin gây cắt chữ ở mép khung."
+    "Mọi scene template mới trong Phone UI Simulator (như split_compare, hook_visual) PHẢI có CSS đầy đủ (font-size >= 24px cho nội dung, padding/gap chiếm tối thiểu 65% vùng hiển thị màn hình điện thoại, không để trống đen) và hiệu ứng zoom 3D trên ảnh có chữ KHÔNG được vượt quá safe-margin gây cắt chữ ở mép khung.",
+    "Cấm để 1 cảnh đứng yên > 4 giây hoặc dùng thẻ chữ khô cứng thay cho minh họa thực tế: mỗi câu kể tình huống/hậu quả BẮT BUỘC có ảnh B-roll thực tế tràn viền (full_broll) hoặc giao diện ứng dụng/web mô phỏng thật (icloud_find_ui, faceid_blocked_ui, quick_settings, settings_list) đổi cảnh khớp 1:1 với lời thoại."
   ]
 }

@@ -1,425 +1,71 @@
-STORYBOARD VIDEO: iPhone bị giật? Bật ngay 3 lớp bảo vệ chống trộm này để khóa cứng kẻ gian
-NỀN TẢNG THIẾT BỊ: IOS
-============================================================
+# STORYBOARD V2 (14 CẢNH ĐIỆN ẢNH + UI THẬT — L003) — iPhone bị giật? Bật ngay 3 lớp bảo vệ chống trộm này để khóa cứng kẻ gian
 
-Cảnh 01 | HOOK 3 GIÂY (ZOOM 3D) | Loại: hook_visual
-  - Lời thoại: iPhone vừa bị giật, kẻ gian bật chế độ máy bay rồi tắt nguồn là hết đường dò? Chưa chắc đâu nếu bạn cài sẵn ba lớp này!
-  - Hình ảnh: Ảnh 3D 3 tấm khiên chống trộm iPhone tông Đỏ-Trắng-Đen zoom-in an toàn.
+## Cảnh 01 [s01_broll_snatch] — TÌNH HUỐNG: iPHONE VỪA BỊ GIẬT (type: full_broll)
+- Badge: CẢNH BÁO MẤT iPHONE!
+- Hình ảnh: Ảnh điện ảnh thực tế tràn viền cảnh kẻ gian chạy xe áp sát giật iPhone trên phố đêm.
+- Lời thoại: iPhone vừa bị giật,
 
-Cảnh 02 | LỚP 1A - CÀI ĐẶT → FACE ID & MẬT MÃ | Loại: settings_list
-  - Lời thoại: Lớp một: vào Cài đặt, chọn Face ID và Mật mã.
-  - Hình ảnh: Màn hình Cài đặt iOS khoanh đỏ & chạm mục Face ID & Mật mã.
-  - Chú thích đáy màn hình: Lớp 1: Cài đặt → Face ID & Mật mã
+## Cảnh 02 [s02_thief_airplane] — KẺ GIAN BẬT MÁY BAY & TẮT NGUỒN (type: quick_settings)
+- Badge: THỦ ĐOẠN CẮT SÓNG CỦA KẺ GIAN
+- Hình ảnh: Màn hình Trung tâm điều khiển hiển thị nút Chế độ máy bay & Tắt nguồn cảnh báo đỏ.
+- Lời thoại: kẻ gian bật chế độ máy bay rồi tắt nguồn là hết đường dò?
 
-Cảnh 03 | LỚP 1B - KÉO XUỐNG TẮT TRUNG TÂM ĐIỀU KHIỂN | Loại: settings_list
-  - Lời thoại: Kéo xuống tắt Trung tâm điều khiển. Máy đang khóa kẻ gian vuốt mỏi tay cũng không bật được máy bay!
-  - Hình ảnh: Màn hình Face ID & Mật mã gạt công tắc Trung tâm điều khiển từ BẬT (xanh) sang TẮT (xám).
-  - Chú thích đáy màn hình: Tắt Trung tâm điều khiển → Không vuốt bật Máy bay được!
+## Cảnh 03 [s03_3shields_hook] — GIẢI PHÁP: CÀI SẴN 3 LỚP BẢO VỆ (type: hook_visual)
+- Badge: 3 LỚP KHÓA CỨNG KẺ GIAN
+- Hình ảnh: 3 tấm khiên bảo vệ đỏ 3D zoom-in mượt.
+- Lời thoại: Chưa chắc đâu nếu bạn cài sẵn ba lớp này!
 
-Cảnh 04 | LỚP 2A - CÀI ĐẶT → TÊN MÌNH → TÌM | Loại: settings_list
-  - Lời thoại: Lớp hai: vào Cài đặt, bấm tên mình, chọn Tìm, vào Tìm iPhone.
-  - Hình ảnh: Màn hình Tài khoản Apple khoanh đỏ & chạm mục Tìm.
-  - Chú thích đáy màn hình: Lớp 2: Cài đặt → Tên của bạn → Tìm → Tìm iPhone
+## Cảnh 04 [s04_settings_to_faceid] — LỚP 1A - CÀI ĐẶT → FACE ID & MẬT MÃ (type: settings_list)
+- Badge: LỚP 1: KHÓA TRUNG TÂM ĐIỀU KHIỂN
+- Hình ảnh: Màn hình Cài đặt iOS khoanh đỏ & chạm Face ID & Mật mã.
+- Lời thoại: Lớp một: vào Cài đặt, chọn Face ID và Mật mã.
 
-Cảnh 05 | LỚP 2B - BẬT MẠNG TÌM (TẮT NGUỒN VẪN DÒ ĐƯỢC) | Loại: settings_list
-  - Lời thoại: Rồi bật Mạng Tìm lên. Dù bị tắt nguồn, máy vẫn âm thầm phát tín hiệu qua iPhone người đi ngang để báo vị trí về cho bạn.
-  - Hình ảnh: Màn hình Tìm iPhone gạt công tắc Mạng Tìm từ TẮT (xám) sang BẬT (xanh lá).
-  - Chú thích đáy màn hình: Bật Mạng Tìm → Tắt nguồn vẫn phát tín hiệu qua iPhone đi ngang!
+## Cảnh 05 [s05_toggle_off_cc] — LỚP 1B - TẮT TRUNG TÂM ĐIỀU KHIỂN (type: settings_list)
+- Badge: LỚP 1: GẠT TẮT TRUNG TÂM ĐK
+- Hình ảnh: Gạt công tắc Trung tâm điều khiển từ BẬT (xanh) sang TẮT (xám).
+- Lời thoại: Kéo xuống tắt Trung tâm điều khiển.
 
-Cảnh 06 | LỚP 3 - BẬT BẢO VỆ THIẾT BỊ KHI BỊ ĐÁNH CẮP → LUÔN LUÔN | Loại: settings_list
-  - Lời thoại: Lớp ba cực quan trọng: quay lại Face ID và Mật mã, bật Bảo vệ thiết bị khi bị đánh cắp và chọn Luôn luôn. Kẻ gian có biết mật mã cũng không đổi được mật khẩu Apple.
-  - Hình ảnh: Màn hình Bảo vệ thiết bị gạt công tắc BẬT (xanh lá) rồi khoanh & chạm chọn Luôn luôn.
-  - Chú thích đáy màn hình: Bật Bảo vệ thiết bị + chọn Luôn luôn → Biết mật mã cũng không đổi được Apple ID!
+## Cảnh 06 [s06_locked_blocked] — KẾT QUẢ LỚP 1: KHÓA CỨNG MÀN HÌNH KHÓA (type: quick_settings)
+- Badge: ĐÃ KHÓA TRUNG TÂM ĐIỀU KHIỂN ✓
+- Hình ảnh: Màn hình khóa xác nhận xanh chặn hoàn toàn Chế độ máy bay.
+- Lời thoại: Máy đang khóa kẻ gian vuốt mỏi tay cũng không bật được máy bay!
 
-Cảnh 07 | LƯU Ý SỐNG CÒN TẠI iCLOUD.COM/FIND | Loại: split_compare
-  - Lời thoại: Lỡ mất máy thì vào icloud.com gạch chéo find, bấm Đánh dấu là bị mất. Nhớ kỹ: tuyệt đối không xóa máy khỏi tài khoản vì xóa là mở khóa giùm kẻ gian, thấy vị trí thì báo công an nhé!
-  - Hình ảnh: Thẻ so sánh Xanh (Đánh dấu là bị mất ✓) vs Đỏ (Cấm bấm Xóa khỏi tài khoản ✗).
-  - Chú thích đáy màn hình: icloud.com/find → Chỉ bấm Đánh dấu là bị mất • KHÔNG xóa khỏi tài khoản!
+## Cảnh 07 [s07_apple_id_find] — LỚP 2A - CÀI ĐẶT → TÊN MÌNH → TÌM (type: settings_list)
+- Badge: LỚP 2: BẬT MẠNG TÌM
+- Hình ảnh: Màn hình Tài khoản Apple khoanh đỏ & chạm mục Tìm.
+- Lời thoại: Lớp hai: vào Cài đặt, bấm tên mình, chọn Tìm, vào Tìm iPhone.
 
-Cảnh 08 | KẾT + CTA BẤM BỪA MÀ HAY | Loại: summary_cta
-  - Lời thoại: Cầm máy lên bật đủ ba lớp liền đi, rồi theo dõi Bấm Bừa Mà Hay để mai bấm tiếp nhé!
-  - Hình ảnh: Thẻ tổng kết có avatar Bấm Bừa Mà Hay, @bambuamahay, 3 lớp bảo vệ và nút Theo dõi.
+## Cảnh 08 [s08_toggle_on_findmy] — LỚP 2B - GẠT BẬT MẠNG TÌM (type: settings_list)
+- Badge: LỚP 2: GẠT BẬT MẠNG TÌM
+- Hình ảnh: Gạt công tắc Mạng Tìm từ TẮT (xám) sang BẬT (xanh lá).
+- Lời thoại: Rồi bật Mạng Tìm lên.
 
---- STORYBOARD_JSON ---
-[
-  {
-    "id": "s01_hook",
-    "beat": "HOOK 3 GIÂY (ZOOM 3D)",
-    "type": "hook_visual",
-    "platform": "ios",
-    "mood": "danger",
-    "hide_card": true,
-    "step_badge": "3 LỚP CHỐNG TRỘM iPHONE",
-    "image_path": "TikTok_Automation/output/2027-01-04/thumbnail.jpg",
-    "narration": "iPhone vừa bị giật, kẻ gian bật chế độ máy bay rồi tắt nguồn là hết đường dò? Chưa chắc đâu nếu bạn cài sẵn ba lớp này!",
-    "visual_note": "Ảnh 3D 3 tấm khiên chống trộm iPhone tông Đỏ-Trắng-Đen zoom-in an toàn."
-  },
-  {
-    "id": "s02_settings_to_faceid",
-    "beat": "LỚP 1A - CÀI ĐẶT → FACE ID & MẬT MÃ",
-    "type": "settings_list",
-    "platform": "ios",
-    "show_back": false,
-    "transition": "fade",
-    "step_badge": "LỚP 1: KHÓA TRUNG TÂM ĐIỀU KHIỂN",
-    "header": "Cài đặt",
-    "section_label": "MỞ FACE ID & MẬT MÃ",
-    "rows": [
-      {
-        "icon": "⚙",
-        "bg": "#6b7280",
-        "title": "Cài đặt chung",
-        "chevron": true
-      },
-      {
-        "icon": "☀",
-        "bg": "#007aff",
-        "title": "Màn hình & Độ sáng",
-        "chevron": true
-      },
-      {
-        "icon": "🔐",
-        "bg": "#22c55e",
-        "title": "Face ID & Mật mã",
-        "desc": "Thiết lập khóa khi màn hình tắt",
-        "chevron": true,
-        "highlight": true
-      },
-      {
-        "icon": "🆘",
-        "bg": "#e11d2e",
-        "title": "SOS khẩn cấp",
-        "chevron": true
-      },
-      {
-        "icon": "🛡",
-        "bg": "#2563eb",
-        "title": "Quyền riêng tư & Bảo mật",
-        "chevron": true
-      }
-    ],
-    "actions": [
-      {
-        "at": 0.8,
-        "type": "circle",
-        "row": 2,
-        "duration": 0.35
-      },
-      {
-        "at": 1.4,
-        "type": "tap",
-        "row": 2,
-        "duration": 0.42
-      }
-    ],
-    "footnote": "Lớp 1: Cài đặt → Face ID & Mật mã",
-    "narration": "Lớp một: vào Cài đặt, chọn Face ID và Mật mã.",
-    "visual_note": "Màn hình Cài đặt iOS khoanh đỏ & chạm mục Face ID & Mật mã."
-  },
-  {
-    "id": "s03_toggle_off_control_center",
-    "beat": "LỚP 1B - KÉO XUỐNG TẮT TRUNG TÂM ĐIỀU KHIỂN",
-    "type": "settings_list",
-    "platform": "ios",
-    "transition": "push",
-    "step_badge": "LỚP 1: TẮT TRUNG TÂM ĐIỀU KHIỂN",
-    "header": "Face ID & Mật mã",
-    "section_label": "CHO PHÉP TRUY CẬP KHI BỊ KHÓA",
-    "rows": [
-      {
-        "icon": "🔍",
-        "bg": "#6b7280",
-        "title": "Hôm nay và Tìm kiếm",
-        "kind": "toggle",
-        "from_on": true
-      },
-      {
-        "icon": "🔔",
-        "bg": "#ef4444",
-        "title": "Trung tâm thông báo",
-        "kind": "toggle",
-        "from_on": true
-      },
-      {
-        "icon": "🎛",
-        "bg": "#e11d2e",
-        "title": "Trung tâm điều khiển",
-        "desc": "TẮT để không bật được Chế độ máy bay!",
-        "kind": "toggle",
-        "from_on": true,
-        "to_on": false,
-        "highlight": true
-      },
-      {
-        "icon": "🎙",
-        "bg": "#8b5cf6",
-        "title": "Siri",
-        "kind": "toggle",
-        "from_on": true
-      },
-      {
-        "icon": "💳",
-        "bg": "#0f172a",
-        "title": "Ví",
-        "kind": "toggle",
-        "from_on": true
-      }
-    ],
-    "actions": [
-      {
-        "at": 0.25,
-        "type": "circle",
-        "row": 2,
-        "duration": 0.35
-      },
-      {
-        "at": 0.85,
-        "type": "toggle",
-        "row": 2,
-        "from": true,
-        "to": false,
-        "duration": 0.4
-      },
-      {
-        "at": 1.6,
-        "type": "spotlight",
-        "row": 2,
-        "duration": 0.38
-      }
-    ],
-    "footnote": "Tắt Trung tâm điều khiển → Không vuốt bật Máy bay được!",
-    "narration": "Kéo xuống tắt Trung tâm điều khiển. Máy đang khóa kẻ gian vuốt mỏi tay cũng không bật được máy bay!",
-    "visual_note": "Màn hình Face ID & Mật mã gạt công tắc Trung tâm điều khiển từ BẬT (xanh) sang TẮT (xám)."
-  },
-  {
-    "id": "s04_settings_to_apple_id_findmy",
-    "beat": "LỚP 2A - CÀI ĐẶT → TÊN MÌNH → TÌM",
-    "type": "settings_list",
-    "platform": "ios",
-    "transition": "pop",
-    "step_badge": "LỚP 2: BẬT MẠNG TÌM",
-    "header": "Tài khoản Apple",
-    "section_label": "CÀI ĐẶT › BẤM TÊN MÌNH › TÌM",
-    "rows": [
-      {
-        "icon": "👤",
-        "bg": "#374151",
-        "title": "Thông tin cá nhân",
-        "chevron": true
-      },
-      {
-        "icon": "🔑",
-        "bg": "#6b7280",
-        "title": "Đăng nhập & Bảo mật",
-        "chevron": true
-      },
-      {
-        "icon": "☁",
-        "bg": "#007aff",
-        "title": "iCloud",
-        "value": "200 GB",
-        "chevron": true
-      },
-      {
-        "icon": "📍",
-        "bg": "#22c55e",
-        "title": "Tìm",
-        "desc": "Chọn Tìm → bấm vào Tìm iPhone",
-        "value": "Bật",
-        "chevron": true,
-        "highlight": true
-      }
-    ],
-    "actions": [
-      {
-        "at": 0.9,
-        "type": "circle",
-        "row": 3,
-        "duration": 0.36
-      },
-      {
-        "at": 1.6,
-        "type": "tap",
-        "row": 3,
-        "duration": 0.42
-      }
-    ],
-    "footnote": "Lớp 2: Cài đặt → Tên của bạn → Tìm → Tìm iPhone",
-    "narration": "Lớp hai: vào Cài đặt, bấm tên mình, chọn Tìm, vào Tìm iPhone.",
-    "visual_note": "Màn hình Tài khoản Apple khoanh đỏ & chạm mục Tìm."
-  },
-  {
-    "id": "s05_toggle_on_findmy_network",
-    "beat": "LỚP 2B - BẬT MẠNG TÌM (TẮT NGUỒN VẪN DÒ ĐƯỢC)",
-    "type": "settings_list",
-    "platform": "ios",
-    "transition": "push",
-    "step_badge": "LỚP 2: TẮT NGUỒN VẪN PHÁT VỊ TRÍ",
-    "header": "Tìm iPhone",
-    "section_label": "TÀI KHOẢN APPLE › TÌM › TÌM iPHONE",
-    "rows": [
-      {
-        "icon": "📍",
-        "bg": "#22c55e",
-        "title": "Tìm iPhone",
-        "desc": "Định vị iPhone trên bản đồ",
-        "kind": "toggle",
-        "from_on": true
-      },
-      {
-        "icon": "📡",
-        "bg": "#e11d2e",
-        "title": "Mạng Tìm",
-        "desc": "Tìm iPhone ngay cả khi ngoại tuyến hoặc đã tắt nguồn",
-        "kind": "toggle",
-        "from_on": false,
-        "to_on": true,
-        "highlight": true
-      },
-      {
-        "icon": "🔋",
-        "bg": "#0ea5e9",
-        "title": "Gửi vị trí sau cùng",
-        "desc": "Tự gửi vị trí khi pin sắp cạn",
-        "kind": "toggle",
-        "from_on": true
-      }
-    ],
-    "actions": [
-      {
-        "at": 0.25,
-        "type": "circle",
-        "row": 1,
-        "duration": 0.35
-      },
-      {
-        "at": 0.75,
-        "type": "toggle",
-        "row": 1,
-        "from": false,
-        "to": true,
-        "duration": 0.4
-      },
-      {
-        "at": 1.6,
-        "type": "spotlight",
-        "row": 1,
-        "duration": 0.4
-      }
-    ],
-    "footnote": "Bật Mạng Tìm → Tắt nguồn vẫn phát tín hiệu qua iPhone đi ngang!",
-    "narration": "Rồi bật Mạng Tìm lên. Dù bị tắt nguồn, máy vẫn âm thầm phát tín hiệu qua iPhone người đi ngang để báo vị trí về cho bạn.",
-    "visual_note": "Màn hình Tìm iPhone gạt công tắc Mạng Tìm từ TẮT (xám) sang BẬT (xanh lá)."
-  },
-  {
-    "id": "s06_stolen_device_protection",
-    "beat": "LỚP 3 - BẬT BẢO VỆ THIẾT BỊ KHI BỊ ĐÁNH CẮP → LUÔN LUÔN",
-    "type": "settings_list",
-    "platform": "ios",
-    "transition": "push",
-    "step_badge": "LỚP 3: CHỐNG ĐỔI MẬT KHẨU APPLE",
-    "header": "Bảo vệ thiết bị",
-    "section_label": "FACE ID & MẬT MÃ › BẢO VỆ THIẾT BỊ KHI BỊ ĐÁNH CẮP",
-    "rows": [
-      {
-        "icon": "🛡",
-        "bg": "#e11d2e",
-        "title": "Bảo vệ thiết bị khi bị đánh cắp",
-        "desc": "Yêu cầu Face ID khi đổi mật khẩu Apple (iOS 17.3+)",
-        "kind": "toggle",
-        "from_on": false,
-        "to_on": true,
-        "highlight": true
-      },
-      {
-        "icon": "📍",
-        "bg": "#6b7280",
-        "title": "Cách xa các vị trí quen thuộc",
-        "value": "",
-        "chevron": false
-      },
-      {
-        "icon": "✓",
-        "bg": "#22c55e",
-        "title": "Luôn luôn",
-        "desc": "Bắt buộc trì hoãn bảo mật ở mọi nơi!",
-        "value": "ĐÃ CHỌN ✓",
-        "chevron": false
-      }
-    ],
-    "actions": [
-      {
-        "at": 1.3,
-        "type": "circle",
-        "row": 0,
-        "duration": 0.36
-      },
-      {
-        "at": 1.9,
-        "type": "toggle",
-        "row": 0,
-        "from": false,
-        "to": true,
-        "duration": 0.4
-      },
-      {
-        "at": 3.1,
-        "type": "circle",
-        "row": 2,
-        "duration": 0.36
-      },
-      {
-        "at": 3.6,
-        "type": "tap",
-        "row": 2,
-        "duration": 0.42
-      }
-    ],
-    "footnote": "Bật Bảo vệ thiết bị + chọn Luôn luôn → Biết mật mã cũng không đổi được Apple ID!",
-    "narration": "Lớp ba cực quan trọng: quay lại Face ID và Mật mã, bật Bảo vệ thiết bị khi bị đánh cắp và chọn Luôn luôn. Kẻ gian có biết mật mã cũng không đổi được mật khẩu Apple.",
-    "visual_note": "Màn hình Bảo vệ thiết bị gạt công tắc BẬT (xanh lá) rồi khoanh & chạm chọn Luôn luôn."
-  },
-  {
-    "id": "s07_icloud_find_rule",
-    "beat": "LƯU Ý SỐNG CÒN TẠI iCLOUD.COM/FIND",
-    "type": "split_compare",
-    "platform": "ios",
-    "mood": "danger",
-    "step_badge": "LỠ MẤT MÁY: VÀO iCLOUD.COM/FIND",
-    "top_style": "good",
-    "top_badge": "✓",
-    "bad_title": "BẤM: Đánh dấu là bị mất",
-    "bad_points": [
-      "Mượn máy khác truy cập icloud.com/find",
-      "Khóa cứng màn hình & theo dõi vị trí liên tục",
-      "Thấy vị trí → Báo ngay công an, không tự đi đòi!"
-    ],
-    "bottom_style": "bad",
-    "bottom_badge": "✗",
-    "good_title": "CẤM BẤM: Xóa khỏi tài khoản",
-    "good_points": [
-      "Tuyệt đối KHÔNG xóa máy khỏi tài khoản iCloud!",
-      "Xóa = Tắt Khóa kích hoạt → Mở khóa giùm kẻ gian!"
-    ],
-    "footnote": "icloud.com/find → Chỉ bấm Đánh dấu là bị mất • KHÔNG xóa khỏi tài khoản!",
-    "narration": "Lỡ mất máy thì vào icloud.com gạch chéo find, bấm Đánh dấu là bị mất. Nhớ kỹ: tuyệt đối không xóa máy khỏi tài khoản vì xóa là mở khóa giùm kẻ gian, thấy vị trí thì báo công an nhé!",
-    "visual_note": "Thẻ so sánh Xanh (Đánh dấu là bị mất ✓) vs Đỏ (Cấm bấm Xóa khỏi tài khoản ✗)."
-  },
-  {
-    "id": "s08_cta",
-    "beat": "KẾT + CTA BẤM BỪA MÀ HAY",
-    "type": "summary_cta",
-    "platform": "ios",
-    "mood": "success",
-    "step_badge": "BẤM THÌ BỪA, MẸO THÌ CHUẨN!",
-    "heading": "BẬT ĐỦ 3 LỚP NGAY HÔM NAY!",
-    "items": [
-      "1. Tắt Trung tâm điều khiển khi khóa",
-      "2. Bật Mạng Tìm (tắt nguồn vẫn dò được)",
-      "3. Bật Bảo vệ thiết bị → Chọn Luôn luôn"
-    ],
-    "cta_text": "Theo dõi Bấm Bừa Mà Hay!",
-    "narration": "Cầm máy lên bật đủ ba lớp liền đi, rồi theo dõi Bấm Bừa Mà Hay để mai bấm tiếp nhé!",
-    "visual_note": "Thẻ tổng kết có avatar Bấm Bừa Mà Hay, @bambuamahay, 3 lớp bảo vệ và nút Theo dõi."
-  }
-]
+## Cảnh 09 [s09_broll_offline_signal] — MINH HỌA: TẮT NGUỒN VẪN PHÁT SÓNG QUA NGƯỜI ĐI NGANG (type: full_broll)
+- Badge: TẮT NGUỒN VẪN PHÁT VỊ TRÍ!
+- Hình ảnh: Ảnh công nghệ thực tế iPhone tắt nguồn phát sóng radar đỏ qua người đi đường định vị trên bản đồ.
+- Lời thoại: Dù bị tắt nguồn, máy vẫn âm thầm phát tín hiệu qua iPhone người đi ngang để báo vị trí về cho bạn.
+
+## Cảnh 10 [s10_stolen_device_toggle] — LỚP 3A - BẬT BẢO VỆ THIẾT BỊ → CHỌN LUÔN LUÔN (type: settings_list)
+- Badge: LỚP 3: BẢO VỆ KHI BỊ ĐÁNH CẮP
+- Hình ảnh: Gạt BẬT Bảo vệ thiết bị rồi khoanh & chạm chọn Luôn luôn.
+- Lời thoại: Lớp ba cực quan trọng: quay lại Face ID và Mật mã, bật Bảo vệ thiết bị khi bị đánh cắp và chọn Luôn luôn.
+
+## Cảnh 11 [s11_faceid_blocked] — KẾT QUẢ LỚP 3: CHẶN ĐỔI MẬT KHẨU APPLE (type: faceid_blocked_ui)
+- Badge: CHẶN ĐỔI MẬT KHẨU APPLE ✓
+- Hình ảnh: Màn hình Đổi mật khẩu hiện popup đỏ Không khớp khuôn mặt chặn kẻ gian.
+- Lời thoại: Kẻ gian có biết mật mã cũng không đổi được mật khẩu Apple.
+
+## Cảnh 12 [s12_icloud_find_live] — KHI MẤT MÁY: SAFARI iCLOUD.COM/FIND THẬT (type: icloud_find_ui)
+- Badge: TRUY CẬP iCLOUD.COM/FIND
+- Hình ảnh: Giao diện Safari icloud.com/find thật có bản đồ radar: bấm Đánh dấu là bị mất chuyển xanh, rồi gạch chéo đỏ CẤM BẤM lên nút Xóa khỏi tài khoản.
+- Lời thoại: Lỡ mất máy thì vào icloud.com gạch chéo find, bấm Đánh dấu là bị mất. Nhớ kỹ: tuyệt đối không xóa máy khỏi tài khoản vì xóa là mở khóa giùm kẻ gian,
+
+## Cảnh 13 [s13_broll_police] — THẤY VỊ TRÍ → BÁO CÔNG AN (type: full_broll)
+- Badge: THẤY VỊ TRÍ → BÁO CÔNG AN!
+- Hình ảnh: Ảnh thực tế tràn viền cảnh trình báo vị trí GPS iPhone cho công an.
+- Lời thoại: thấy vị trí thì báo công an nhé!
+
+## Cảnh 14 [s14_cta] — KẾT + CTA BẤM BỪA MÀ HAY (type: summary_cta)
+- Badge: BẤM THÌ BỪA, MẸO THÌ CHUẨN!
+- Hình ảnh: Thẻ kết có avatar Bấm Bừa Mà Hay, @bambuamahay, 3 lớp bảo vệ và nút Theo dõi.
+- Lời thoại: Cầm máy lên bật đủ ba lớp liền đi, rồi theo dõi Bấm Bừa Mà Hay để mai bấm tiếp nhé!

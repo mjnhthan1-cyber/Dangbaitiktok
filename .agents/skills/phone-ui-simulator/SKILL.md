@@ -25,8 +25,17 @@ Default production engine for **all phone & mobile app tutorial videos** because
    - `{"at": <sec>, "type": "scroll_to", "offset": <px>}` — Smoothly scrolls the list down when narration says *"kéo xuống..."*.
    - `{"at": <sec>, "type": "spotlight", "row": <idx>}` — Gently dims non-target rows and elevates/focuses the key target row.
    - `"transition": "push" | "pop" | "fade"` — Authentic horizontal iOS/Android slide-in/slide-back page transition.
-3. `hook_visual` — 3–5s animated Ken Burns zoom-in 3D/Studio image hook (`image_path` + Red–White–Black alert headline card)
-4. `split_compare` — 2-card visual comparison (`bad_title`/`bad_points` red `✗` vs `good_title`/`good_points` green `✓`)
-5. `power_twist` — PIN lock pad + pulsing red side-button rings
-6. `radar_map` — Dark studio map grid with expanding red radar waves & location pin
-7. `summary_cta` — Dark Red–White–Black recap checklist + branded channel CTA pill + avatar
+3. `full_broll` — Full-bleed `1080×1920` photorealistic 9:16 illustration with smooth Ken Burns pan/zoom, top/bottom dark vignette, bottom caption pill (`caption_tag`), and safe-zone `@bambuamahay` watermark (NO phone chassis). Use for real-world dramatic hooks/situations (e.g. street iPhone snatch, offline Find My signal waves, reporting GPS location to police).
+4. `icloud_find_ui` — Authentic Safari `icloud.com/find` web app UI with dark radar map, pulsing device GPS pin, interactive green transition on **`Đánh dấu là bị mất`** (`mark_lost_at`), and giant animated red `✕` + **`CẤM BẤM!`** badge crossing out **`Xóa khỏi tài khoản`** (`forbid_erase_at`).
+5. `faceid_blocked_ui` — Authentic Apple Account `Đăng nhập & Bảo mật` screen overlaid with an animated red iOS modal **`Không khớp khuôn mặt ✕ — ĐÃ CHẶN KẺ GIAN ✓`** proving Stolen Device Protection blocks passcode-only password changes.
+6. `hook_visual` — 2–4s animated Ken Burns safe-zoom (`0.98→1.03`, `object-fit: contain`) 3D/Studio image hook (`image_path` + optional Red–White–Black alert card).
+7. `split_compare` — 2-card visual comparison (`bad_title`/`bad_points` red `✗` vs `good_title`/`good_points` green `✓`); use ONLY for genuine side-by-side comparisons (never as a lazy bullet-point substitute for real-world actions or web UIs per Lesson `L003`).
+8. `power_twist` — PIN lock pad + pulsing red side-button rings.
+9. `radar_map` — Dark studio map grid with expanding red radar waves & location pin.
+10. `summary_cta` — Dark Red–White–Black recap checklist + branded channel CTA pill + avatar.
+
+## Pacing & Visual Richness Rule (Lesson `L003`)
+
+- **Never hold a static frame > 4 seconds** without a scene cut, B-roll change, or Kiểu A micro-interaction (`circle` / `tap` / `toggle` / `scroll_to`).
+- Match **every spoken story beat** with a dedicated visual: real-world incidents → `full_broll` (generated 9:16 photorealistic image, zero text/cartoon); website/app actions → realistic browser/app UI (`icloud_find_ui`, `faceid_blocked_ui`, `quick_settings`, `settings_list`).
+

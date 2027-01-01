@@ -111,3 +111,13 @@ def test_hook_visual_and_split_compare_scenes_registered() -> None:
     assert "renderSplitCompareScene" in HTML_TEMPLATE
     assert "hook-visual-card" in HTML_TEMPLATE
     assert "split-compare-body" in HTML_TEMPLATE
+
+
+def test_cinematic_broll_and_interactive_web_scenes_registered() -> None:
+    assert 'scene.type === "full_broll"' in HTML_TEMPLATE
+    assert "full-broll-bg" in HTML_TEMPLATE
+    assert "renderICloudFindScene" in HTML_TEMPLATE
+    assert "renderFaceIdBlockedScene" in HTML_TEMPLATE
+    assert "safari-bar" in HTML_TEMPLATE
+    assert "faceid-modal" in HTML_TEMPLATE
+

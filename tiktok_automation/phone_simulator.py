@@ -226,6 +226,168 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     font-weight: 600;
   }
 
+  /* Lesson L003: Full-bleed 9:16 Cinematic B-Roll Scene (no phone chassis) */
+  .full-broll-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform-origin: center center;
+  }
+  .full-broll-grad {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      180deg,
+      rgba(9, 10, 15, 0.72) 0%,
+      rgba(9, 10, 15, 0.14) 24%,
+      rgba(9, 10, 15, 0.08) 70%,
+      rgba(9, 10, 15, 0.88) 100%
+    );
+    pointer-events: none;
+  }
+  .full-broll-tag {
+    position: absolute;
+    bottom: 138px;
+    left: 50%;
+    transform: translateX(-50%);
+    max-width: 90%;
+    background: rgba(11, 13, 18, 0.84);
+    border: 2.5px solid #e11d2e;
+    border-radius: 24px;
+    padding: 18px 34px;
+    color: #ffffff;
+    font-size: 30px;
+    font-weight: 800;
+    text-align: center;
+    box-shadow: 0 14px 40px rgba(0, 0, 0, 0.65);
+    z-index: 6;
+  }
+
+  /* Lesson L003: Realistic Safari icloud.com/find interactive screen */
+  .safari-bar {
+    margin: 6px 24px 12px 24px;
+    background: #e5e7eb;
+    border-radius: 18px;
+    padding: 14px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    font-size: 26px;
+    font-weight: 700;
+    color: #111827;
+  }
+  .icloud-map {
+    position: relative;
+    flex: 1;
+    background:
+      linear-gradient(rgba(15, 23, 42, 0.08) 1.5px, transparent 1.5px),
+      linear-gradient(90deg, rgba(15, 23, 42, 0.08) 1.5px, transparent 1.5px),
+      radial-gradient(circle at 50% 48%, #dbeafe 0%, #e2e8f0 65%, #cbd5e1 100%);
+    background-size: 56px 56px, 56px 56px, 100% 100%;
+    overflow: hidden;
+  }
+  .icloud-road-h {
+    position: absolute; left: 0; right: 0; height: 22px; background: rgba(255,255,255,0.85);
+    box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+  }
+  .icloud-road-v {
+    position: absolute; top: 0; bottom: 0; width: 22px; background: rgba(255,255,255,0.85);
+    box-shadow: 2px 0 6px rgba(0,0,0,0.08);
+  }
+  .icloud-pin-pulse {
+    position: absolute;
+    top: 46%; left: 50%;
+    border-radius: 50%;
+    border: 5px solid #e11d2e;
+    background: rgba(225, 29, 46, 0.18);
+    transform: translate(-50%, -50%);
+  }
+  .icloud-pin-dot {
+    position: absolute;
+    top: 46%; left: 50%;
+    width: 68px; height: 68px;
+    border-radius: 50%;
+    background: #e11d2e;
+    border: 6px solid #ffffff;
+    box-shadow: 0 10px 26px rgba(225, 29, 46, 0.55);
+    transform: translate(-50%, -50%);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 32px; color: #fff;
+  }
+  .icloud-sheet {
+    background: #ffffff;
+    border-top-left-radius: 34px;
+    border-top-right-radius: 34px;
+    padding: 28px 26px 34px 26px;
+    box-shadow: 0 -14px 40px rgba(0, 0, 0, 0.18);
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+  .icloud-btn {
+    position: relative;
+    border-radius: 22px;
+    padding: 24px 22px;
+    text-align: center;
+    font-size: 30px;
+    font-weight: 800;
+    transition: transform 0.1s;
+  }
+  .icloud-btn.lost-red { background: #e11d2e; color: #ffffff; box-shadow: 0 10px 24px rgba(225, 29, 46, 0.35); }
+  .icloud-btn.lost-green { background: #16a34a; color: #ffffff; box-shadow: 0 10px 24px rgba(22, 163, 74, 0.35); }
+  .icloud-btn.erase-gray { background: #f3f4f6; color: #374151; border: 2px solid #d1d5db; }
+  .icloud-btn.erase-forbid { background: rgba(225, 29, 46, 0.12); color: #991b1b; border: 5px solid #e11d2e; }
+  .forbid-badge {
+    margin-top: 8px;
+    font-size: 21px;
+    font-weight: 800;
+    color: #e11d2e;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  /* Lesson L003: Face ID blocked modal overlay */
+  .faceid-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(9, 10, 15, 0.55);
+    backdrop-filter: blur(6px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 32px;
+    z-index: 25;
+  }
+  .faceid-modal {
+    width: 100%;
+    background: #ffffff;
+    border-radius: 34px;
+    padding: 38px 30px;
+    text-align: center;
+    box-shadow: 0 28px 70px rgba(0, 0, 0, 0.42);
+    border: 4px solid #e11d2e;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+  }
+  .faceid-icon-box {
+    width: 104px;
+    height: 104px;
+    border-radius: 26px;
+    border: 6px solid #e11d2e;
+    background: rgba(225, 29, 46, 0.10);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 56px;
+    font-weight: 900;
+    color: #e11d2e;
+  }
+
   /* Phone chassis */
   .phone-wrap {
     position: absolute;
@@ -1588,9 +1750,116 @@ function renderSplitCompareScene(scene, p) {
   `;
 }
 
+function renderICloudFindScene(scene, p, elapsedSec) {
+  const t = typeof elapsedSec === "number" ? elapsedSec : p * 10.0;
+  const markAt = typeof scene.mark_lost_at === "number" ? scene.mark_lost_at : 2.8;
+  const forbidAt = typeof scene.forbid_erase_at === "number" ? scene.forbid_erase_at : 6.2;
+  const isMarked = t >= (markAt + 0.25);
+  const isTapMark = t >= markAt && t <= (markAt + 0.45);
+  const isForbid = t >= forbidAt;
+  const pulse = (t * 0.9) % 1;
+  const ringSize = lerp(90, 270, pulse);
+  const ringOp = Math.max(0, 1 - pulse);
+
+  const tapHtml = isTapMark
+    ? `<div class="touch-dot" style="right:90px;top:50%;transform:translate(50%,-50%)"></div>`
+    : "";
+  const crossSvg = isForbid
+    ? `<svg style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none" viewBox="0 0 400 100" preserveAspectRatio="none">
+         <line x1="24" y1="14" x2="376" y2="86" stroke="#e11d2e" stroke-width="10" stroke-linecap="round" opacity="0.92"/>
+         <line x1="376" y1="14" x2="24" y2="86" stroke="#e11d2e" stroke-width="10" stroke-linecap="round" opacity="0.92"/>
+       </svg>`
+    : "";
+
+  return `
+    ${renderStatusBar(scene.platform || "ios", false)}
+    <div class="safari-bar"><span>🔒</span><span>${scene.url_label || "icloud.com/find"}</span></div>
+    <div class="icloud-map">
+      <div class="icloud-road-h" style="top:30%"></div>
+      <div class="icloud-road-h" style="top:64%"></div>
+      <div class="icloud-road-v" style="left:28%"></div>
+      <div class="icloud-road-v" style="left:70%"></div>
+      <div class="icloud-pin-pulse" style="width:${ringSize.toFixed(0)}px;height:${ringSize.toFixed(0)}px;opacity:${ringOp.toFixed(2)}"></div>
+      <div class="icloud-pin-dot">📍</div>
+    </div>
+    <div class="icloud-sheet">
+      <div style="display:flex;align-items:center;justify-content:space-between">
+        <div>
+          <div style="font-size:32px;font-weight:900;color:#09090b">${scene.device_name || "iPhone của bạn"}</div>
+          <div style="font-size:22px;color:${isMarked ? '#16a34a' : '#e11d2e'};font-weight:700;margin-top:2px">
+            ${isMarked ? "✓ Đã khóa & bật Chế độ mất" : "Ngoại tuyến • Phát tín hiệu Mạng Tìm"}
+          </div>
+        </div>
+        <div style="font-size:36px">📱</div>
+      </div>
+      <div class="icloud-btn ${isMarked ? 'lost-green' : 'lost-red'}" style="transform:scale(${isTapMark ? '0.97' : '1'})">
+        ${isMarked ? "✓ Đã bật Chế độ mất" : "Đánh dấu là bị mất"}
+        ${tapHtml}
+      </div>
+      <div class="icloud-btn ${isForbid ? 'erase-forbid' : 'erase-gray'}">
+        Xóa khỏi tài khoản
+        ${crossSvg}
+        ${isForbid ? '<div class="forbid-badge">✗ CẤM BẤM — XÓA LÀ MỞ KHÓA GIÙM KẺ GIAN!</div>' : ''}
+      </div>
+    </div>
+  `;
+}
+
+function renderFaceIdBlockedScene(scene, p, elapsedSec) {
+  const t = typeof elapsedSec === "number" ? elapsedSec : p * 3.0;
+  const enter = easeOutCubic(t / 0.28);
+  const bgSettings = renderSettingsScene({
+    platform: scene.platform || "ios",
+    header: "Đăng nhập & Bảo mật",
+    section_label: "TÀI KHOẢN APPLE",
+    rows: [
+      { icon: "🔑", bg: "#e11d2e", title: "Đổi mật khẩu", chevron: true },
+      { icon: "📱", bg: "#2563eb", title: "Số điện thoại tin cậy", chevron: true },
+      { icon: "💻", bg: "#6b7280", title: "Thiết bị tin cậy", chevron: true }
+    ],
+    actions: []
+  }, 1.0, 2.0);
+  return `
+    ${bgSettings}
+    <div class="faceid-backdrop" style="opacity:${enter.toFixed(2)}">
+      <div class="faceid-modal" style="transform:scale(${lerp(0.86, 1.0, enter).toFixed(3)})">
+        <div class="faceid-icon-box">✕</div>
+        <div style="font-size:34px;font-weight:900;color:#09090b">${scene.modal_title || "Không khớp khuôn mặt"}</div>
+        <div style="font-size:24px;color:#4b5563;line-height:1.4;font-weight:600">
+          ${scene.modal_body || "Yêu cầu Face ID bắt buộc — Mật mã mở máy KHÔNG thể thay thế để đổi mật khẩu Apple!"}
+        </div>
+        <div style="margin-top:6px;background:#e11d2e;color:#fff;font-size:24px;font-weight:800;padding:12px 34px;border-radius:999px">
+          ĐÃ CHẶN KẺ GIAN ✓
+        </div>
+      </div>
+    </div>
+  `;
+}
+
 window.renderScene = function(scene, progress, elapsedSec) {
   const p = Math.max(0, Math.min(1, progress));
   const mood = scene.mood || "";
+
+  // Lesson L003: Full-bleed 9:16 Cinematic B-Roll renders directly onto stage (no phone frame)
+  if (scene.type === "full_broll") {
+    const zoom = lerp(1.0, 1.09, p);
+    const panX = scene.pan_x ? lerp(-scene.pan_x, scene.pan_x, p) : 0;
+    const imgHtml = scene.image_data_uri
+      ? `<img class="full-broll-bg" src="${scene.image_data_uri}" style="transform:scale(${zoom.toFixed(4)}) translateX(${panX.toFixed(1)}px)" />`
+      : "";
+    document.getElementById("root").innerHTML = `
+      <div class="stage ${mood}">
+        ${imgHtml}
+        <div class="full-broll-grad"></div>
+        ${scene.watermark_handle ? `<div class="brand-watermark"><span class="brand-watermark-dot"></span><span>${scene.watermark_handle}</span></div>` : ''}
+        ${scene.step_badge ? `<div class="step-badge">${scene.step_badge}</div>` : ''}
+        ${scene.caption_tag ? `<div class="full-broll-tag">${scene.caption_tag}</div>` : ''}
+        ${scene.footnote ? `<div class="footnote-bar">${scene.footnote}</div>` : ''}
+      </div>
+    `;
+    return;
+  }
+
   const isDark = ["quick_settings", "power_twist", "radar_map", "summary_cta", "app_home", "tiktok_share_popup", "hook_visual", "split_compare"].includes(scene.type);
   let inner = "";
   if (scene.type === "quick_settings") inner = renderQuickSettingsScene(scene, p);
@@ -1603,6 +1872,8 @@ window.renderScene = function(scene, progress, elapsedSec) {
   else if (scene.type === "ios_update_screen") inner = renderIosUpdateScene(scene, p);
   else if (scene.type === "hook_visual") inner = renderHookVisualScene(scene, p);
   else if (scene.type === "split_compare") inner = renderSplitCompareScene(scene, p);
+  else if (scene.type === "icloud_find_ui") inner = renderICloudFindScene(scene, p, elapsedSec);
+  else if (scene.type === "faceid_blocked_ui") inner = renderFaceIdBlockedScene(scene, p, elapsedSec);
   else inner = renderSettingsScene(scene, p, elapsedSec);
 
   let sidePulses = "";
@@ -1751,7 +2022,7 @@ def render_phone_video(
             sc.setdefault("platform", platform)
             if watermark_enabled and channel_handle and "watermark_handle" not in sc:
                 sc["watermark_handle"] = channel_handle
-            if sc.get("type") == "hook_visual" and sc.get("image_path") and "image_data_uri" not in sc:
+            if sc.get("type") in {"hook_visual", "full_broll"} and sc.get("image_path") and "image_data_uri" not in sc:
                 sc["image_data_uri"] = _load_image_data_uri(str(sc["image_path"]))
             if sc.get("type") == "summary_cta":
                 if avatar_uri and "avatar_data_uri" not in sc:
@@ -1770,8 +2041,8 @@ def render_phone_video(
                     loop_bufs.append(page.screenshot(type="jpeg", quality=92))
                 for f in range(n_frames):
                     proc.stdin.write(loop_bufs[f % loop_frames])
-            elif sc.get("type") == "hook_visual":
-                # Smooth Ken Burns zoom across the full 3-5s hook
+            elif sc.get("type") in {"hook_visual", "full_broll", "icloud_find_ui"}:
+                # Smooth 30fps motion across full scene (Ken Burns zoom/pan or live Safari radar + button state transitions)
                 for f in range(n_frames):
                     prog = f / max(1, n_frames - 1)
                     page.evaluate("([s, p, e]) => window.renderScene(s, p, e)", [sc, prog, f / fps])

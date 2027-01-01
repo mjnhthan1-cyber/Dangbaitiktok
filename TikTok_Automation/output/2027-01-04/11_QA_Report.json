@@ -55,8 +55,125 @@
       "root_cause": "",
       "action_taken": "Đã kiểm duyệt Attempt 1 (hybrid_v5_full_upgrade_toggles): tuân thủ 100% cả L001 và L002 ngay từ lần đầu, 3 công tắc gạt LIVE (Trung tâm điều khiển TẮT xám, Mạng Tìm BẬT xanh, Bảo vệ thiết bị BẬT xanh + Luôn luôn ĐÃ CHỌN) khớp 1:1 với voice, split_compare icloud.com/find sắc nét, đạt chuẩn PASS.",
       "preventive_rule": ""
+    },
+    {
+      "attempt": 1,
+      "timestamp": "2027-01-01T16:47:58.919183+07:00",
+      "engine": "hybrid_v5_full_upgrade_toggles",
+      "verdict": "FAIL",
+      "total_checks": 4,
+      "failed_count": 4,
+      "checks": [
+        {
+          "time": "0.0s-7.2s",
+          "voice": "iPhone vừa bị giật, kẻ gian bật chế độ máy bay rồi tắt nguồn...",
+          "screen": "Chỉ hiển thị 1 ảnh thumbnail tĩnh đứng zoom suốt 7.2s, thiếu cảnh giật điện thoại & bật máy bay",
+          "status": "FAIL",
+          "issue": "Thiếu hình ảnh minh họa tình huống thực tế (giật iPhone, bật chế độ máy bay)"
+        },
+        {
+          "time": "23.8s-28.4s",
+          "voice": "Dù bị tắt nguồn, máy vẫn âm thầm phát tín hiệu qua iPhone người đi ngang...",
+          "screen": "Đứng yên trên màn hình Cài đặt Tìm iPhone suốt 6.9s",
+          "status": "FAIL",
+          "issue": "Không có cảnh minh họa phát sóng tín hiệu ẩn qua người đi ngang"
+        },
+        {
+          "time": "35.2s-38.3s",
+          "voice": "Kẻ gian có biết mật mã cũng không đổi được mật khẩu Apple",
+          "screen": "Đứng yên trên màn hình Bảo vệ thiết bị",
+          "status": "FAIL",
+          "issue": "Thiếu cảnh mô phỏng popup Face ID từ chối đổi mật khẩu"
+        },
+        {
+          "time": "38.3s-50.4s",
+          "voice": "Lỡ mất máy vào icloud.com/find, bấm Đánh dấu là bị mất, không xóa tài khoản, thấy vị trí báo công an",
+          "screen": "Chỉ hiện 2 thẻ chữ gạch đầu dòng tĩnh suốt 12 giây",
+          "status": "FAIL",
+          "issue": "Slide chữ khô cứng thay vì giao diện Safari icloud.com/find thật + cảnh báo công an"
+        }
+      ],
+      "root_cause": "Gộp nhiều tình huống kể chuyện vào cùng 1 cảnh tĩnh dài (7-12s) và dùng thẻ chữ split_compare cho thao tác web icloud.com/find thay vì dựng giao diện thật + ảnh minh họa thực tế theo từng câu voice.",
+      "action_taken": "Thêm 3 loại cảnh mới vào phone_simulator.py: full_broll (ảnh điện ảnh thực tế tràn viền có chuyển động camera), icloud_find_ui (giao diện Safari icloud.com/find thật có bản đồ radar + bấm Đánh dấu bị mất + gạch chéo đỏ Xóa khỏi tài khoản), và faceid_blocked_ui (popup Face ID không khớp chặn đổi mật khẩu); tách video 2027-01-04 thành 14 cảnh chi tiết khớp từng tình huống.",
+      "preventive_rule": "Cấm để 1 cảnh đứng yên > 4 giây hoặc dùng thẻ chữ khô cứng thay cho minh họa thực tế: mỗi câu kể tình huống/hậu quả BẮT BUỘC có ảnh B-roll thực tế tràn viền (full_broll) hoặc giao diện ứng dụng/web mô phỏng thật (icloud_find_ui, faceid_blocked_ui, quick_settings, settings_list) đổi cảnh khớp 1:1 với lời thoại."
+    },
+    {
+      "attempt": 2,
+      "timestamp": "2027-01-01T17:03:08.517623+07:00",
+      "engine": "hybrid_notebooklm_phone_ui",
+      "verdict": "PASS",
+      "total_checks": 9,
+      "failed_count": 0,
+      "checks": [
+        {
+          "time": "0.0s-1.8s",
+          "voice": "iPhone vừa bị giật,",
+          "screen": "Cảnh full_broll điện ảnh (spot-check 0.9s): cảnh giật iPhone trên phố đêm Việt Nam siêu thực tràn viền, phụ đề karaoke 'iPhone vừa [bị] giật,', badge 'CẢNH BÁO MẤT IPHONE!' và caption đáy 'iPHONE BỊ GIẬT TRÊN PHỐ!' không chồng lấn.",
+          "status": "PASS",
+          "issue": ""
+        },
+        {
+          "time": "1.8s-4.2s",
+          "voice": "kẻ gian bật chế độ máy bay rồi tắt nguồn là hết đường dò.",
+          "screen": "Cảnh quick_settings (2.09s): Màn hình khóa iPhone 9:41 với các nút đỏ Máy bay / Tắt nguồn + cảnh báo 'BẬT MÁY BAY → TẮT NGUỒN = HẾT DÒ?'. Khớp 1:1.",
+          "status": "PASS",
+          "issue": ""
+        },
+        {
+          "time": "4.2s-7.2s",
+          "voice": "Chưa chắc đâu, nếu bạn cài sẵn 3 lớp này!",
+          "screen": "Cảnh hook_visual (5.99s): 'iPHONE BỊ GIẬT? CÀI NGAY 3 LỚP NÀY!' cùng 3 khiên đỏ nằm trọn trong safe-margin chuẩn L002, không cắt chữ, không đè status bar.",
+          "status": "PASS",
+          "issue": ""
+        },
+        {
+          "time": "7.2s-16.3s",
+          "voice": "Lớp 1, vào Cài đặt, chọn Face ID và Mật mã, kéo xuống tắt Trung tâm điều khiển, máy đang khóa kẻ gian vuốt mỏi tay cũng không bật được máy bay.",
+          "screen": "9.04s: 'Cài đặt' hiện Face ID & Mật mã -> 12.23s: '< Face ID & Mật mã' gạt LIVE 'Trung tâm điều khiển' sang TẮT (xám) + khoanh đỏ SVG -> 14.86s: Màn hình xác nhận khóa '✓ KẺ GIAN VUỐT MỎI TAY CŨNG CHỊU!'.",
+          "status": "PASS",
+          "issue": ""
+        },
+        {
+          "time": "16.3s-28.2s",
+          "voice": "Lớp 2, vào Cài đặt, bấm tên mình, chọn Tìm, vào Tìm iPhone rồi bật Mạng Tìm lên, dù bị tắt nguồn máy vẫn âm thầm phát tín hiệu qua iPhone người đi ngang để báo vị trí về cho bạn.",
+          "screen": "18.12s-21.24s: '< Tài khoản Apple' khoanh đỏ 'Tìm' -> 22.8s (spot-check): '< Tìm iPhone' gạt LIVE 'Mạng Tìm' sang BẬT xanh lá + khoanh đỏ SVG -> 24.39s-26.89s: full_broll iPhone phát sóng radar đỏ qua người đi ngang + GPS pin.",
+          "status": "PASS",
+          "issue": ""
+        },
+        {
+          "time": "28.2s-38.3s",
+          "voice": "Lớp 3 cực quan trọng, quay lại Face ID và Mật mã, bật Bảo vệ thiết bị khi bị đánh cắp và chọn Luôn luôn. Kẻ gian có biết mật mã cũng không đổi được mật khẩu Apple.",
+          "screen": "30.18s: '< Bảo vệ thiết bị' công tắc TẮT -> 33.47s: gạt LIVE sang BẬT xanh lá + khoanh đỏ + 'Luôn luôn (ĐÃ CHỌN ✓)' -> 36.75s: faceid_blocked_ui modal đỏ '✕ Không khớp khuôn mặt — ĐÃ CHẶN KẺ GIAN ✓' trên nền Đăng nhập & Bảo mật làm mờ.",
+          "status": "PASS",
+          "issue": ""
+        },
+        {
+          "time": "38.3s-48.3s",
+          "voice": "Lỡ mất máy thì vào icloud.com/find, bấm Đánh dấu là bị mất. Nhớ kỹ, tuyệt đối không xóa máy khỏi tài khoản, vì xóa là mở khóa giùm kẻ gian,",
+          "screen": "Cảnh icloud_find_ui chuẩn L003 (39.79s-45.62s): Giao diện Safari '🔒 icloud.com/find' thật có bản đồ + GPS pin đỏ -> nút chuyển xanh '✓ Đã bật Chế độ mất' -> dấu '✕' đỏ gạch chéo 'Xóa khỏi tài khoản' kèm cảnh báo '✗ CẤM BẤM — XÓA LÀ MỞ KHÓA GIÙM KẺ GIAN!'.",
+          "status": "PASS",
+          "issue": ""
+        },
+        {
+          "time": "48.3s-50.6s",
+          "voice": "thấy vị trí thì báo công an nhé.",
+          "screen": "Cảnh full_broll (48.87s): Ảnh thực tế trình báo Công an Việt Nam kèm điện thoại hiển thị GPS pin đỏ + caption đáy 'Đưa vị trí GPS báo Công an — Đừng tự đi đòi!', không chồng lấn phụ đề.",
+          "status": "PASS",
+          "issue": ""
+        },
+        {
+          "time": "50.6s-55.7s",
+          "voice": "Cầm máy lên bật đủ 3 lớp liền đi, rồi theo dõi Bấm Bừa Mà Hay để mai bấm tiếp nhé!",
+          "screen": "Thẻ kết thương hiệu có avatar kênh, '@bambuamahay', checklist 3 lớp và nút CTA 'Theo dõi Bấm Bừa Mà Hay!', kết trọn vẹn ở 55.74s/56.0s, không cắt chữ, không có outro NotebookLM.",
+          "status": "PASS",
+          "issue": ""
+        }
+      ],
+      "root_cause": "",
+      "action_taken": "Đã kiểm duyệt Attempt 2 (V2 Cinematic 14-Scene Hybrid): xác nhận tuân thủ 100% L001, L002 và L003; toàn bộ 14 cảnh (full_broll giật máy/radar/báo công an, quick_settings, 3 công tắc gạt LIVE, faceid_blocked_ui, Safari icloud_find_ui gạch chéo đỏ Xóa khỏi tài khoản, summary_cta) khớp 1:1 với voice, không chồng lấn phụ đề karaoke, đạt chuẩn PASS.",
+      "preventive_rule": ""
     }
   ],
   "final_verdict": "PASS",
-  "updated_at": "2027-01-01T15:22:58.529891+07:00"
+  "updated_at": "2027-01-01T17:03:08.517653+07:00"
 }
