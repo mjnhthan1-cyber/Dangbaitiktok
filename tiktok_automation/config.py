@@ -46,13 +46,29 @@ def get_day_output_dir(date_str: str | None = None) -> Path:
 
 
 def find_vietnamese_bold_font() -> str:
-    """Locate a crisp Vietnamese-capable Bold TrueType font on Linux."""
+    """Locate a crisp Vietnamese-capable Bold TrueType font on Linux, Windows, or macOS."""
+    import os
+
     candidates = [
+        # Linux
         "/usr/share/fonts/truetype/noto/NotoSans-Bold.ttf",
         "/usr/share/fonts/opentype/noto/NotoSans-Bold.ttf",
         "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
         "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf",
+        # Windows (Segoe UI Bold / Arial Bold / Tahoma Bold support full Vietnamese diacritics)
+        r"C:\Windows\Fonts\segoeuib.ttf",
+        r"C:\Windows\Fonts\arialbd.ttf",
+        r"C:\Windows\Fonts\tahomabd.ttf",
+        r"C:\Windows\Fonts\calibrib.ttf",
+        # macOS
+        "/Library/Fonts/NotoSans-Bold.ttf",
+        "/System/Library/Fonts/Supplemental/Arial Bold.ttf",
+        "/System/Library/Fonts/Supplemental/Tahoma Bold.ttf",
     ]
+    local_app_data = os.environ.get("LOCALAPPDATA", "")
+    if local_app_data:
+        candidates.insert(4, str(Path(local_app_data) / "Microsoft" / "Windows" / "Fonts" / "NotoSans-Bold.ttf"))
+
     for candidate in candidates:
         if Path(candidate).exists():
             return candidate
