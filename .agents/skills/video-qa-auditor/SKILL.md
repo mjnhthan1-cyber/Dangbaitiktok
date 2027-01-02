@@ -77,4 +77,10 @@ In addition to `contact_sheet.jpg`, always verify **word-level timestamps** (fro
 - Every peer handoff MUST use an explicit `send_message` tool call (verified `"Message sent to ..."`) plus a 1-line status update to Coordinator so neither agent can stall silently.
 - Upon receiving a task, ALWAYS complete the full cycle (`qa-record` + `send_message` verdict/fix order) before going `idle`.
 
+## 7. Live Motion Fidelity Audit (`L006` — Kiểm tra "Động tác sống")
+
+- Whenever narration describes an active physical or UI motion (*"kim đồng hồ chạy"*, *"chạm 2 lần rung"*, *"bấm `*#06#`"*, *"vuốt xuống"*, *"trượt tắt nguồn"*, *"vuốt mượt vs giật"*), inspect **2 frames separated by `0.5s–1.0s` inside that exact scene** to verify genuine visual motion occurred (clock hand rotated, digits typed progressively, heart popped & phone vibrated, slider moved) — NEVER accept a static JPG pretending to move!
+- If a motion-described scene is static, mark **FAIL** and require `phone-ui-simulator` to replace it with a real 30fps `Motion Action Kit` scene (`ios_clock_live`, `doubletap_haptic`, `dialer_keypad`, `gesture_swipe`) or animated `media_clip` (`.gif`/`.mp4`).
+
+
 

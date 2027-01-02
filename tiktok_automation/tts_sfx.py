@@ -156,6 +156,35 @@ def generate_sfx(kind: str, out_wav: Path, sample_rate: int = 44100) -> Path:
             # Soft airy pitch sweep for iOS/Android page slide
             freq = 320 + 520 * (1.0 - norm)
             samples.append(env * math.sin(2 * math.pi * freq * t))
+    elif kind == "haptic":
+        # Crisp iPhone Taptic Engine low-frequency thump-buzz (95ms)
+        dur = 0.095
+        n = int(sample_rate * dur)
+        samples = []
+        for i in range(n):
+            t = i / sample_rate
+            env = math.exp(-t * 36) * min(1.0, t / 0.005)
+            tone = 0.72 * math.sin(2 * math.pi * 135 * t) + 0.28 * math.sin(2 * math.pi * 270 * t)
+            samples.append(0.45 * env * tone)
+    elif kind == "dtmf":
+        # Clean dual-tone iOS keypad dial beep (85ms)
+        dur = 0.085
+        n = int(sample_rate * dur)
+        samples = []
+        for i in range(n):
+            t = i / sample_rate
+            env = min(1.0, t / 0.006) * min(1.0, (dur - t) / 0.012)
+            tone = 0.5 * math.sin(2 * math.pi * 852 * t) + 0.5 * math.sin(2 * math.pi * 1336 * t)
+            samples.append(0.28 * max(0.0, env) * tone)
+    elif kind == "tick":
+        # Subtle crisp mechanical watch second-hand tick (35ms)
+        dur = 0.035
+        n = int(sample_rate * dur)
+        samples = [
+            0.24 * math.exp(-t * 140) * math.sin(2 * math.pi * 1850 * t)
+            for i in range(n)
+            for t in (i / sample_rate,)
+        ]
     else:
         dur = 0.06
         n = int(sample_rate * dur)

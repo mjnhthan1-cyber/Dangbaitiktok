@@ -69,8 +69,70 @@
       "root_cause": "",
       "action_taken": "Đã kiểm duyệt Attempt 1 (2027-01-06 — 3 cách test nhanh iPhone chính hãng): đạt PASS NGAY LẦN ĐẦU 100% C1-C6 và tuân thủ tuyệt đối L001-L005 (13/13 cảnh & toàn bộ thao tác đồng bộ trong ngưỡng ±0.27s, xác minh t_33.20s chưa lộ KHỚP 100% và t_34.70s bật động đúng chữ 'Khớp chuẩn từng số', thực thi trọn vẹn 4 nhịp Công thức 2).",
       "preventive_rule": ""
+    },
+    {
+      "attempt": 2,
+      "timestamp": "2027-01-02T11:27:59.766694+07:00",
+      "engine": "hybrid_v2_motion_action_kit",
+      "verdict": "PASS",
+      "total_checks": 7,
+      "failed_count": 0,
+      "checks": [
+        {
+          "time": "0.00s-8.95s",
+          "voice": "Mẹo test iPhone chính hãng này có gì mà mấy hôm nay anh em rủ nhau thử rần rần? Cầm máy lên, cùng mình kiểm tra thực tế ba chi tiết cực dễ nhận ra này nhé!",
+          "screen": "s01_broll_crowd_test (Nhịp 01 Mở đầu đám đông) -> s02_hook_3tests (Nhịp 02 Chứng thực): hình ảnh sắc nét, chuẩn safe-margin L002.",
+          "status": "PASS",
+          "issue": ""
+        },
+        {
+          "time": "10.2s vs 13.2s (L006 Clock Running)",
+          "voice": "Một: nhìn biểu tượng Đồng hồ ngoài màn hình chính. Kim đồng hồ chạy theo giờ thật là iPhone chính hãng;",
+          "screen": "ios_clock_live (running: true): so sánh clock_run_A_10.2s (~2h35) với clock_run_B_13.2s (~7h30) xác nhận kim giây cam THỰC SỰ quay mượt ~144° kèm nhãn xanh '● KIM GIÂY ĐANG CHẠY THẬT ✓'.",
+          "status": "PASS",
+          "issue": ""
+        },
+        {
+          "time": "15.1s vs 16.8s (L006 Clock Frozen)",
+          "voice": "đứng im không chạy thì phải coi lại ngay!",
+          "screen": "ios_clock_live (running: false): so sánh clock_frozen_A_15.1s và clock_frozen_B_16.8s xác nhận kim giây đứng im 100% ở ~10h00 kèm viền đỏ, huy hiệu ✕ và '× KIM ĐỨNG IM — COI LẠI NGAY!'.",
+          "status": "PASS",
+          "issue": ""
+        },
+        {
+          "time": "18.5s -> 20.2s -> 21.25s (L006 DoubleTap + Taptic Shake)",
+          "voice": "Hai: mở bất kỳ video nào rồi chạm hai lần thả tim. iPhone chính hãng sẽ rung nhẹ cực êm dưới ngón tay!",
+          "screen": "doubletap_haptic: 18.5s (chưa có tim, 12.4K) -> 20.2s (bung tim đỏ + nhảy 12.5K đúng chữ 'lần thả tim.') -> 21.25s (khung iPhone rung + vòng sóng Taptic 2 bên + '📳 RUNG NHẸ TAPTIC ENGINE ✓').",
+          "status": "PASS",
+          "issue": ""
+        },
+        {
+          "time": "26.35s -> 27.18s -> 28.50s (L006 Dialer *#06# -> IMEI Modal)",
+          "voice": "Ba: vào Gọi điện bấm sao thăng không sáu thăng, máy hiện hai dòng IMEI.",
+          "screen": "dialer_keypad: 26.35s bấm phím '*' đúng chữ 'sao' -> 27.18s hiện '*#06' và bấm phím '6' đúng chữ 'sáu' -> 28.50s bung modal 'Thông tin mã định danh' với 2 mã vạch SVG chuẩn (IMEI 1: 35 849102 441802, IMEI 2: 35 849108 992104).",
+          "status": "PASS",
+          "issue": ""
+        },
+        {
+          "time": "29.25s-36.20s (L004 Dynamic IMEI Match)",
+          "voice": "Vào Cài đặt, Cài đặt chung, Giới thiệu, kéo xuống đối chiếu hai dãy IMEI. Khớp chuẩn từng số là chúc mừng bạn!",
+          "screen": "Cài đặt -> Cài đặt chung -> Giới thiệu: tại imei_before_33.20s hiển thị 2 dãy số IMEI trùng khớp với bảng *#06# (KHÔNG lộ trước KHỚP 100%); tại imei_matched_34.70s bật động xanh 'KHỚP 100% ✓' cho cả IMEI & IMEI2 đúng chữ 'Khớp chuẩn từng số'.",
+          "status": "PASS",
+          "issue": ""
+        },
+        {
+          "time": "36.20s-41.10s",
+          "voice": "Máy bạn đậu đủ ba bài test không? Theo dõi Bấm Bừa Mà Hay để mai bấm tiếp nhé!",
+          "screen": "summary_cta: avatar kênh, @bambuamahay, checklist 3 bài test, nút CTA đỏ, kết trọn vẹn không cắt chữ.",
+          "status": "PASS",
+          "issue": ""
+        }
+      ],
+      "root_cause": "",
+      "action_taken": "Đã kiểm duyệt Attempt 2 (2027-01-06 V2 Motion Edition — Motion Action Kit 30fps): đạt PASS 100% toàn bộ C1-C6 và L001-L006; đã đối chiếu trực tiếp cả 12 ảnh motion_pairs xác nhận kim giây cam quay thật ~144°, kim đứng im bất động 100%, double-tap bung tim đỏ 12.4K->12.5K + rung Taptic 2 bên, bàn phím *#06# bấm từng phím khớp từng từ rồi bung modal 2 mã vạch IMEI, và đối chiếu KHỚP 100% ✓ bật động đúng mili-giây.",
+      "preventive_rule": ""
     }
   ],
   "final_verdict": "PASS",
-  "updated_at": "2027-01-02T09:11:34.847396+07:00"
+  "updated_at": "2027-01-02T11:27:59.766727+07:00"
 }

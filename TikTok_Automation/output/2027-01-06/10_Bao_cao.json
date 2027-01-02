@@ -5,12 +5,12 @@
   "platform": "ios",
   "source_url": "https://drive.google.com/file/d/1_QmgP7zy7q5W1CLwaWiICHSYDc0UdQIO/view",
   "source_filename": "v1c2ffg50001dcdtftvog65kimfabdp0.mp4",
-  "engine": "hybrid_notebooklm_phone_ui",
+  "engine": "hybrid_v2_motion_action_kit",
   "viral_formula": "Công thức 2 — Hiệu ứng đám đông & Chứng thực",
-  "scene_count": 13,
+  "scene_count": 10,
   "duration_sec": 41.1,
   "resolution": "1080x1920",
-  "qa_attempt": 1,
+  "qa_attempt": 2,
   "qa_verdict": "PASS",
   "max_sync_drift_sec": 0.27,
   "applied_lessons": [
@@ -18,7 +18,8 @@
     "L002",
     "L003",
     "L004",
-    "L005"
+    "L005",
+    "L006"
   ],
   "criteria_passed": [
     "C1",
@@ -52,5 +53,6 @@
     }
   },
   "status": "ready_for_manual_upload",
-  "updated_at": "2027-01-02T02:14:10.814776+00:00"
+  "updated_at": "2027-01-02T04:30:37.401242+00:00",
+  "version": "v2_motion_action_kit_30fps"
 }

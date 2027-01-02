@@ -1,29 +1,41 @@
-# STORYBOARD CHI TIẾT 13 CẢNH — 2027-01-06 (3 CÁCH TEST NHANH iPHONE CHÍNH HÃNG — NEO CHUẨN WHISPER L001–L005)
-- **Kênh:** Bấm Bừa Mà Hay (`@bambuamahay`) | **Công thức:** Công thức 2 — Hiệu ứng đám đông & Chứng thực | **Thời lượng:** 41.05s | **OS:** iOS 100%
+# STORYBOARD V2 ĐỘNG (MOTION ACTION KIT 30FPS — L006) — 3 cách test nhanh iPhone chính hãng
 
-1. **`s01_broll_crowd_test` (`0.00–4.45s` | `full_broll`)**: Nhiều người cầm iPhone kiểm tra cùng nhau (`01_crowd_test.jpg`, pan_x +12).
-   - *Voice:* "Mẹo test iPhone chính hãng này có gì mà mấy hôm nay anh em rủ nhau thử rần rần?"
-2. **`s02_hook_3tests` (`4.45–8.95s` | `hook_visual`)**: Thumbnail 9:16 3 cách test iPhone chính hãng safe-zoom mượt (`thumbnail.jpg`).
-   - *Voice:* "Cầm máy lên, cùng mình kiểm tra thực tế ba chi tiết cực dễ nhận ra này nhé!"
-3. **`s03a_clock_look` (`8.95–11.95s` | `full_broll`)**: Cận cảnh biểu tượng Đồng hồ ngoài màn hình chính (`02_clock_live.jpg`, pan_x +10).
-   - *Voice:* "Một: nhìn biểu tượng Đồng hồ ngoài màn hình chính."
-4. **`s03b_clock_run` (`11.95–14.70s` | `full_broll`)**: Nhấn mạnh kim đồng hồ chạy theo giờ thật = chính hãng (`02_clock_live.jpg`, pan_x -10).
-   - *Voice:* "Kim đồng hồ chạy theo giờ thật là iPhone chính hãng;"
-5. **`s04_clock_frozen_warn` (`14.70–17.20s` | `full_broll`)**: Cảnh báo đỏ kim đứng im không chạy (`02_clock_live.jpg`, pan_x 0).
-   - *Voice:* "đứng im không chạy thì phải coi lại ngay!"
-6. **`s05a_doubletap_video` (`17.20–21.05s` | `full_broll`)**: Mở video bất kỳ chạm 2 lần thả tim (`03_doubletap_haptic.jpg`, pan_x +12).
-   - *Voice:* "Hai: mở bất kỳ video nào rồi chạm hai lần thả tim."
-7. **`s05b_haptic_confirm` (`21.05–23.85s` | `full_broll`)**: Xác nhận phản hồi rung nhẹ cực êm dưới ngón tay (`03_doubletap_haptic.jpg`, pan_x -12).
-   - *Voice:* "iPhone chính hãng sẽ rung nhẹ cực êm dưới ngón tay!"
-8. **`s06_dial_star06hash` (`23.85–27.80s` | `full_broll`)**: Vào Gọi điện bấm `*#06#` (`04_dial_06.jpg`, pan_x +10).
-   - *Voice:* "Ba: vào Gọi điện bấm sao thăng không sáu thăng,"
-9. **`s07_imei_barcodes` (`27.80–29.25s` | `full_broll`)**: Popup hiện 2 dòng mã IMEI (`05_imei_popup.jpg`, pan_x -8).
-   - *Voice:* "máy hiện hai dòng IMEI."
-10. **`s08_settings_root` (`29.25–30.95s` | `settings_list`)**: iOS `Cài đặt` → `circle` dòng `Cài đặt chung` (`30.20s`), `tap` (`30.50s` khớp `"Cài đặt chung"` `30.38s`).
-    - *Voice:* "Vào Cài đặt, Cài đặt chung,"
-11. **`s09_general_to_about` (`30.95–31.95s` | `settings_list`)**: iOS `Cài đặt chung` → `circle` dòng `Giới thiệu` (`31.15s`), `tap` (`31.45s` khớp `"Giới thiệu"` `31.22s`).
-    - *Voice:* "Giới thiệu,"
-12. **`s10_about_imei_match` (`31.95–36.20s` | `settings_list`)**: iOS `Giới thiệu` hiển thị 2 dãy số `IMEI` & `IMEI2` trước → `circle` `IMEI` (`32.80s`), `circle` `IMEI2` (`33.40s`), rồi `tap` bật động `KHỚP 100% ✓` (`34.25s` & `34.60s` khớp `"Khớp chuẩn từng số"` `34.24s` — chuẩn `L004`).
-    - *Voice:* "kéo xuống đối chiếu hai dãy IMEI. Khớp chuẩn từng số là chúc mừng bạn!"
-13. **`s11_cta` (`36.20–41.05s` | `summary_cta`)**: Tóm tắt 3 bài test chính hãng + avatar & nút `Theo dõi Bấm Bừa Mà Hay!` (`@bambuamahay`).
-    - *Voice:* "Máy bạn đậu đủ ba bài test không? Theo dõi Bấm Bừa Mà Hay để mai bấm tiếp nhé!"
+## Cảnh 01 [s01_broll_crowd_test] (0.00s–4.45s | type: full_broll) — 01. MỞ ĐẦU — HIỆU ỨNG ĐÁM ĐÔNG
+- Hình ảnh: Ảnh điện ảnh cầm iPhone kiểm tra tò mò trong studio Đỏ-Trắng-Đen.
+- Lời thoại: Mẹo test iPhone chính hãng này có gì mà mấy hôm nay anh em rủ nhau thử rần rần?
+
+## Cảnh 02 [s02_hook_3tests] (4.45s–8.95s | type: hook_visual) — 02. CHỨNG THỰC — RỦ THỬ NGAY TRÊN MÁY
+- Hình ảnh: Ảnh bìa 3 bài test iPhone chính hãng zoom an toàn L002.
+- Lời thoại: Cầm máy lên, cùng mình kiểm tra thực tế ba chi tiết cực dễ nhận ra này nhé!
+
+## Cảnh 03 [s03_clock_running] (8.95s–14.70s | type: ios_clock_live) — 03. GIẢI PHÁP — TEST 1A: KIM ĐỒNG HỒ CHẠY 30FPS THẬT
+- Hình ảnh: Motion Action Kit 30fps: Icon Đồng hồ iOS thật với kim giây cam quay mượt liên tục kèm tiếng tick nhẹ.
+- Lời thoại: Một: nhìn biểu tượng Đồng hồ ngoài màn hình chính. Kim đồng hồ chạy theo giờ thật là iPhone chính hãng;
+
+## Cảnh 04 [s04_clock_frozen] (14.70s–17.20s | type: ios_clock_live) — 03. GIẢI PHÁP — TEST 1B: KIM ĐỨNG IM COI LẠI NGAY
+- Hình ảnh: Motion Action Kit 30fps: Kim giây đứng khựng bất động kèm viền đỏ & dấu ✕ nhấp nháy.
+- Lời thoại: đứng im không chạy thì phải coi lại ngay!
+
+## Cảnh 05 [s05_doubletap_haptic] (17.20s–23.85s | type: doubletap_haptic) — 03. GIẢI PHÁP — TEST 2: CHẠM 2 LẦN THẢ TIM + RUNG TAPTIC ENGINE
+- Hình ảnh: Motion Action Kit 30fps: Gõ 2 nhịp (19.60s & 19.95s) → Tim đỏ 3D bung nảy → Thân máy iPhone rung lắc nhẹ + sóng Taptic tỏa 2 bên lúc 21.15s kèm SFX haptic.
+- Lời thoại: Hai: mở bất kỳ video nào rồi chạm hai lần thả tim. iPhone chính hãng sẽ rung nhẹ cực êm dưới ngón tay!
+
+## Cảnh 06 [s06_dialer_star06hash_imei] (23.85s–29.25s | type: dialer_keypad) — 03. GIẢI PHÁP — TEST 3A: GÕ TỪNG PHÍM *#06# → TỰ BẬT BẢNG 2 DÒNG IMEI
+- Hình ảnh: Motion Action Kit 30fps: Bàn phím Gọi điện iOS tự bấm từng phím * → # → 0 → 6 → # khớp từng mili-giây voice kèm tiếng DTMF, rồi tự trượt lên bảng 2 mã vạch IMEI lúc 27.90s.
+- Lời thoại: Ba: vào Gọi điện bấm sao thăng không sáu thăng, máy hiện hai dòng IMEI.
+
+## Cảnh 07 [s08_settings_root] (29.25s–30.95s | type: settings_list) — 03. GIẢI PHÁP — TEST 3B: CÀI ĐẶT → CÀI ĐẶT CHUNG
+- Hình ảnh: Giao diện Cài đặt iOS thật khoanh đỏ & chạm Cài đặt chung.
+- Lời thoại: Vào Cài đặt, Cài đặt chung,
+
+## Cảnh 08 [s09_general_to_about] (30.95s–31.95s | type: settings_list) — 03. GIẢI PHÁP — TEST 3C: CÀI ĐẶT CHUNG → GIỚI THIỆU
+- Hình ảnh: Giao diện Cài đặt chung iOS thật khoanh đỏ & chạm Giới thiệu.
+- Lời thoại: Giới thiệu,
+
+## Cảnh 09 [s10_about_imei_match] (31.95s–36.20s | type: settings_list) — 03. GIẢI PHÁP — TEST 3D: ĐỐI CHIẾU 2 DÃY IMEI KHỚP 100%
+- Hình ảnh: Giới thiệu iOS: khoanh 2 dòng IMEI/IMEI2 rồi bật xanh KHỚP 100% ✓ đúng lúc voice đọc Khớp chuẩn từng số (L004).
+- Lời thoại: kéo xuống đối chiếu hai dãy IMEI. Khớp chuẩn từng số là chúc mừng bạn!
+
+## Cảnh 10 [s11_cta] (36.20s–41.05s | type: summary_cta) — 04. CTA — TƯƠNG TÁC + BẤM BỪA MÀ HAY
+- Hình ảnh: Thẻ kết có avatar Bấm Bừa Mà Hay, @bambuamahay, tóm tắt 3 bài test và CTA chuẩn kênh.
+- Lời thoại: Máy bạn đậu đủ ba bài test không? Theo dõi Bấm Bừa Mà Hay để mai bấm tiếp nhé!

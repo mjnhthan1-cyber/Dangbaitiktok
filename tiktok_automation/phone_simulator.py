@@ -1163,6 +1163,311 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     color: #ff4d57;
     letter-spacing: 0.5px;
   }
+
+  /* ===== MOTION ACTION KIT 30FPS (L006) ===== */
+  .clock-home-wrap {
+    position: relative;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 36px 28px 44px;
+    background: radial-gradient(circle at 50% 42%, #1e293b 0%, #090d16 74%);
+    overflow: hidden;
+  }
+  .clock-bg-grid {
+    position: absolute;
+    inset: 28px 28px auto 28px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+    opacity: 0.24;
+    filter: blur(2px);
+    pointer-events: none;
+  }
+  .clock-bg-app {
+    height: 112px;
+    border-radius: 26px;
+    background: linear-gradient(145deg, rgba(255,255,255,0.22), rgba(255,255,255,0.06));
+    border: 1px solid rgba(255,255,255,0.12);
+  }
+  .clock-hero-box {
+    position: relative;
+    z-index: 2;
+    width: 390px;
+    height: 390px;
+    border-radius: 86px;
+    background: #111318;
+    padding: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 28px 70px rgba(0, 0, 0, 0.72), 0 0 0 4px rgba(255,255,255,0.14);
+  }
+  .clock-hero-box.running {
+    box-shadow: 0 28px 70px rgba(0, 0, 0, 0.72), 0 0 0 6px #22c55e, 0 0 44px rgba(34, 197, 94, 0.50);
+  }
+  .clock-hero-box.frozen {
+    box-shadow: 0 28px 70px rgba(0, 0, 0, 0.72), 0 0 0 6px #e11d2e, 0 0 48px rgba(225, 29, 46, 0.65);
+  }
+  .clock-app-label {
+    position: relative;
+    z-index: 2;
+    margin-top: 22px;
+    font-size: 36px;
+    font-weight: 800;
+    color: #ffffff;
+    letter-spacing: 0.4px;
+  }
+  .clock-status-pill {
+    position: relative;
+    z-index: 2;
+    margin-top: 26px;
+    padding: 16px 32px;
+    border-radius: 999px;
+    font-size: 26px;
+    font-weight: 900;
+    letter-spacing: 0.4px;
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .clock-status-pill.ok {
+    background: rgba(22, 163, 74, 0.22);
+    border: 2.5px solid #22c55e;
+    color: #bbf7d0;
+  }
+  .clock-status-pill.bad {
+    background: rgba(225, 29, 46, 0.26);
+    border: 2.5px solid #ff4d57;
+    color: #fecaca;
+  }
+
+  /* Double-tap heart + Taptic Engine vibration */
+  .dtap-stage {
+    position: relative;
+    flex: 1;
+    overflow: hidden;
+    background: linear-gradient(160deg, #1e1b4b 0%, #312e81 36%, #7f1d1d 72%, #09090b 100%);
+  }
+  .dtap-bg-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: brightness(0.85);
+  }
+  .dtap-right-col {
+    position: absolute;
+    right: 22px;
+    bottom: 180px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 26px;
+    z-index: 5;
+  }
+  .dtap-side-btn {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    background: rgba(0,0,0,0.45);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 36px;
+    color: #fff;
+    border: 1.5px solid rgba(255,255,255,0.22);
+  }
+  .dtap-side-btn.liked {
+    background: rgba(225, 29, 46, 0.28);
+    border-color: #ff4d57;
+    color: #ff2e4c;
+    box-shadow: 0 0 26px rgba(225, 29, 46, 0.72);
+  }
+  .dtap-bottom-meta {
+    position: absolute;
+    left: 24px;
+    right: 112px;
+    bottom: 34px;
+    z-index: 5;
+  }
+  .dtap-haptic-pill {
+    position: absolute;
+    left: 50%;
+    top: 84px;
+    transform: translateX(-50%);
+    z-index: 12;
+    padding: 14px 28px;
+    border-radius: 999px;
+    background: rgba(11, 13, 18, 0.88);
+    border: 2.5px solid #22c55e;
+    color: #bbf7d0;
+    font-size: 25px;
+    font-weight: 900;
+    white-space: nowrap;
+    box-shadow: 0 12px 34px rgba(0,0,0,0.55);
+  }
+  .taptic-arc {
+    position: absolute;
+    top: 50%;
+    width: 56px;
+    height: 360px;
+    pointer-events: none;
+    z-index: 25;
+  }
+
+  /* Dialer Keypad + IMEI Barcode Modal */
+  .dialer-wrap {
+    position: relative;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    background: #ffffff;
+    color: #09090b;
+    padding: 26px 36px 34px;
+    overflow: hidden;
+  }
+  .dialer-display {
+    height: 150px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 68px;
+    font-weight: 700;
+    letter-spacing: 5px;
+    color: #09090b;
+    font-variant-numeric: tabular-nums;
+  }
+  .dialer-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px 36px;
+    justify-items: center;
+    margin-top: 12px;
+  }
+  .dialer-key {
+    position: relative;
+    width: 154px;
+    height: 154px;
+    border-radius: 50%;
+    background: #e5e7eb;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transition: none;
+  }
+  .dialer-key.pressed {
+    background: #fca5a5;
+    box-shadow: 0 0 0 6px #e11d2e, 0 0 34px rgba(225, 29, 46, 0.55);
+    transform: scale(0.91);
+  }
+  .dialer-key-num {
+    font-size: 56px;
+    font-weight: 600;
+    color: #09090b;
+    line-height: 1;
+  }
+  .dialer-key-sub {
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: #4b5563;
+    margin-top: 4px;
+  }
+  .dialer-call-btn {
+    margin: 30px auto 0;
+    width: 154px;
+    height: 154px;
+    border-radius: 50%;
+    background: #22c55e;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 62px;
+    color: #ffffff;
+    box-shadow: 0 12px 28px rgba(34, 197, 94, 0.35);
+  }
+  .imei-modal-sheet {
+    position: absolute;
+    inset: 0;
+    background: #f8fafc;
+    z-index: 20;
+    display: flex;
+    flex-direction: column;
+    padding: 24px 30px 32px;
+  }
+  .imei-modal-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 18px;
+    border-bottom: 2px solid #e2e8f0;
+  }
+  .imei-barcode-card {
+    margin-top: 24px;
+    background: #ffffff;
+    border-radius: 24px;
+    border: 3px solid #e11d2e;
+    padding: 22px 24px;
+    box-shadow: 0 12px 30px rgba(225, 29, 46, 0.14);
+  }
+
+  /* Gesture Swipe Multi-Mode */
+  .gesture-wrap {
+    position: relative;
+    flex: 1;
+    overflow: hidden;
+    background: linear-gradient(160deg, #0f172a 0%, #090d16 100%);
+    color: #ffffff;
+  }
+  .gesture-finger {
+    position: absolute;
+    width: 68px;
+    height: 68px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #ffffff 18%, #ff4d57 58%, rgba(225, 29, 46, 0.25) 100%);
+    box-shadow: 0 0 0 10px rgba(225, 29, 46, 0.32), 0 0 34px rgba(225, 29, 46, 0.85);
+    transform: translate(-50%, -50%);
+    z-index: 30;
+  }
+  .power-slider-track {
+    position: relative;
+    width: 580px;
+    height: 112px;
+    border-radius: 999px;
+    background: rgba(255,255,255,0.14);
+    border: 2px solid rgba(255,255,255,0.22);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+  .power-slider-knob {
+    position: absolute;
+    left: 10px;
+    top: 10px;
+    width: 92px;
+    height: 92px;
+    border-radius: 50%;
+    background: #ffffff;
+    color: #e11d2e;
+    font-size: 46px;
+    font-weight: 900;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.45);
+  }
+  .stage-overlay-only {
+    position: relative;
+    width: 1080px;
+    height: 1920px;
+    background: transparent !important;
+  }
 </style>
 </head>
 <body>
@@ -1843,9 +2148,315 @@ function renderFaceIdBlockedScene(scene, p, elapsedSec) {
   `;
 }
 
+function renderIosClockLiveScene(scene, p, elapsedSec) {
+  const t = typeof elapsedSec === "number" ? elapsedSec : p * 3.0;
+  const running = scene.running !== false;
+  const startDeg = typeof scene.start_angle === "number" ? scene.start_angle : 30;
+  const speed = typeof scene.speed_deg_per_sec === "number" ? scene.speed_deg_per_sec : 42;
+  const secAngle = running ? (startDeg + t * speed) : (typeof scene.frozen_angle === "number" ? scene.frozen_angle : 215);
+  const minAngle = running ? (62 + t * 1.4) : 62;
+  const hrAngle = 305;
+  const pulse = 0.5 + 0.5 * Math.sin(t * 7.0);
+  const bgCells = Array.from({ length: 16 }, () => `<div class="clock-bg-app"></div>`).join("");
+
+  let ticks = "";
+  for (let i = 0; i < 60; i++) {
+    const deg = i * 6;
+    const isHour = i % 5 === 0;
+    const len = isHour ? 18 : 8;
+    const w = isHour ? 5 : 2;
+    const col = isHour ? "#111827" : "#9ca3af";
+    ticks += `<line x1="170" y1="16" x2="170" y2="${16 + len}" stroke="${col}" stroke-width="${w}" stroke-linecap="round" transform="rotate(${deg} 170 170)"/>`;
+  }
+
+  const badgeText = scene.status_text || (running ? "● KIM GIÂY ĐANG CHẠY THẬT ✓" : "✕ KIM ĐỨNG IM — COI LẠI NGAY!");
+  const subText = scene.sub_text || (running ? "Biểu tượng Đồng hồ trên iOS chính hãng luôn chạy theo giờ thực" : "Máy giả / nhái giao diện thường chỉ là icon tĩnh không chạy!");
+
+  return `
+    ${renderStatusBar(scene.platform || "ios", true)}
+    <div class="clock-home-wrap">
+      <div class="clock-bg-grid">${bgCells}</div>
+      <div class="clock-hero-box ${running ? 'running' : 'frozen'}" style="transform:scale(${running ? lerp(0.98, 1.03, p).toFixed(4) : '1'})">
+        <svg width="340" height="340" viewBox="0 0 340 340">
+          <circle cx="170" cy="170" r="162" fill="#ffffff"/>
+          ${ticks}
+          <text x="170" y="64" text-anchor="middle" font-size="30" font-weight="800" fill="#09090b">12</text>
+          <text x="284" y="180" text-anchor="middle" font-size="30" font-weight="800" fill="#09090b">3</text>
+          <text x="170" y="294" text-anchor="middle" font-size="30" font-weight="800" fill="#09090b">6</text>
+          <text x="56" y="180" text-anchor="middle" font-size="30" font-weight="800" fill="#09090b">9</text>
+          <line x1="170" y1="170" x2="170" y2="96" stroke="#09090b" stroke-width="11" stroke-linecap="round" transform="rotate(${hrAngle} 170 170)"/>
+          <line x1="170" y1="170" x2="170" y2="54" stroke="#09090b" stroke-width="8" stroke-linecap="round" transform="rotate(${minAngle.toFixed(2)} 170 170)"/>
+          <g transform="rotate(${secAngle.toFixed(2)} 170 170)">
+            <line x1="170" y1="204" x2="170" y2="34" stroke="#ff5a1f" stroke-width="5" stroke-linecap="round"/>
+            <circle cx="170" cy="170" r="10" fill="#ff5a1f"/>
+            <circle cx="170" cy="170" r="4" fill="#ffffff"/>
+          </g>
+        </svg>
+        ${!running ? `<div style="position:absolute;top:-18px;right:-18px;width:78px;height:78px;border-radius:50%;background:#e11d2e;color:#fff;font-size:44px;font-weight:900;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(225,29,46,0.65);opacity:${(0.7 + 0.3 * pulse).toFixed(2)}">✕</div>` : ''}
+      </div>
+      <div class="clock-app-label">Đồng hồ</div>
+      <div class="clock-status-pill ${running ? 'ok' : 'bad'}">${badgeText}</div>
+      <div style="position:relative;z-index:2;margin-top:18px;max-width:600px;text-align:center;font-size:24px;font-weight:600;color:#cbd5e1;line-height:1.4">${subText}</div>
+    </div>
+  `;
+}
+
+function renderDoubleTapHapticScene(scene, p, elapsedSec) {
+  const t = typeof elapsedSec === "number" ? elapsedSec : p * 3.0;
+  const tap1At = typeof scene.tap1_at === "number" ? scene.tap1_at : 1.0;
+  const tap2At = typeof scene.tap2_at === "number" ? scene.tap2_at : 1.28;
+  const hapticAt = typeof scene.haptic_at === "number" ? scene.haptic_at : tap2At;
+
+  const isTap1 = t >= tap1At && t <= (tap1At + 0.24);
+  const isTap2 = t >= tap2At && t <= (tap2At + 0.30);
+  const liked = t >= tap2At;
+  const heartAge = liked ? (t - tap2At) : -1;
+  const heartScale = liked
+    ? (heartAge < 0.16 ? lerp(0.15, 1.32, easeOutCubic(heartAge / 0.16)) : lerp(1.32, 1.04, Math.min(1, (heartAge - 0.16) / 0.22)))
+    : 0;
+  const heartRise = liked ? lerp(0, -48, Math.min(1, heartAge / 0.85)) : 0;
+  const heartRot = liked ? Math.sin(heartAge * 6.0) * 6 : 0;
+  const hapticActive = t >= hapticAt;
+  const hapticAge = hapticActive ? (t - hapticAt) : -1;
+
+  let tapRippleHtml = "";
+  if (isTap1 || isTap2) {
+    const localAge = isTap2 ? (t - tap2At) : (t - tap1At);
+    const rp = Math.min(1, localAge / 0.26);
+    const rSize = lerp(42, 190, rp);
+    const rOp = Math.max(0, 1 - rp);
+    tapRippleHtml = `
+      <div style="position:absolute;left:50%;top:48%;width:${rSize.toFixed(0)}px;height:${rSize.toFixed(0)}px;border-radius:50%;border:6px solid #ff4d57;transform:translate(-50%,-50%);opacity:${rOp.toFixed(2)};z-index:16"></div>
+      <div class="gesture-finger" style="left:50%;top:48%;transform:translate(-50%,-50%) scale(${isTap2 ? '0.88' : '0.94'})"></div>
+    `;
+  }
+
+  let heartHtml = "";
+  if (liked) {
+    const ringP = (heartAge * 1.4) % 1;
+    const ringSz = lerp(120, 340, ringP);
+    const ringOp = Math.max(0, 0.72 * (1 - ringP));
+    heartHtml = `
+      <div style="position:absolute;left:50%;top:46%;width:${ringSz.toFixed(0)}px;height:${ringSz.toFixed(0)}px;border-radius:50%;border:4px solid rgba(255,77,87,0.85);transform:translate(-50%,-50%);opacity:${ringOp.toFixed(2)};z-index:14"></div>
+      <div style="position:absolute;left:50%;top:46%;transform:translate(-50%,calc(-50% + ${heartRise.toFixed(1)}px)) scale(${heartScale.toFixed(3)}) rotate(${heartRot.toFixed(1)}deg);z-index:15;filter:drop-shadow(0 18px 34px rgba(225,29,46,0.78))">
+        <svg width="210" height="190" viewBox="0 0 210 190">
+          <defs>
+            <linearGradient id="hg" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#ff6b7a"/>
+              <stop offset="55%" stop-color="#e11d2e"/>
+              <stop offset="100%" stop-color="#991b1b"/>
+            </linearGradient>
+          </defs>
+          <path d="M105 174 C105 174 18 120 18 58 C18 28 42 10 68 10 C86 10 98 20 105 33 C112 20 124 10 142 10 C168 10 192 28 192 58 C192 120 105 174 105 174 Z" fill="url(#hg)" stroke="#ffffff" stroke-width="5"/>
+        </svg>
+      </div>
+    `;
+  }
+
+  const bgHtml = scene.image_data_uri
+    ? `<img class="dtap-bg-img" src="${scene.image_data_uri}" style="transform:scale(${lerp(1.0, 1.06, p).toFixed(4)})"/>`
+    : `<div style="position:absolute;inset:0;background:radial-gradient(circle at 35% 30%, rgba(225,29,46,0.45), transparent 55%), linear-gradient(165deg, #111827 0%, #1f2937 45%, #090d16 100%)"></div>`;
+
+  return `
+    ${renderStatusBar(scene.platform || "ios", true)}
+    <div class="dtap-stage">
+      ${bgHtml}
+      <div style="position:absolute;inset:0;background:linear-gradient(180deg, rgba(0,0,0,0.45) 0%, transparent 28%, transparent 62%, rgba(0,0,0,0.78) 100%);z-index:2"></div>
+      ${hapticActive ? `<div class="dtap-haptic-pill" style="opacity:${Math.min(1, hapticAge / 0.18).toFixed(2)}">${scene.haptic_label || "📳 RUNG NHẸ TAPTIC ENGINE ✓"}</div>` : ''}
+      ${heartHtml}
+      ${tapRippleHtml}
+      <div class="dtap-right-col">
+        <div class="dtap-side-btn ${liked ? 'liked' : ''}">♥</div>
+        <div style="font-size:20px;font-weight:800;margin-top:-18px">${liked ? '12.5K' : '12.4K'}</div>
+        <div class="dtap-side-btn">💬</div>
+        <div class="dtap-side-btn">🔖</div>
+        <div class="dtap-side-btn">↗</div>
+      </div>
+      <div class="dtap-bottom-meta">
+        <div style="font-size:26px;font-weight:900;color:#ffffff">@bambuamahay</div>
+        <div style="font-size:22px;font-weight:600;color:#e2e8f0;margin-top:6px;line-height:1.35">${scene.video_caption || "Chạm 2 lần vào video để test rung Taptic Engine!"}</div>
+      </div>
+    </div>
+  `;
+}
+
+function renderSvgBarcode(seedOffset) {
+  const widths = [6, 3, 9, 3, 4, 8, 3, 6, 4, 3, 10, 4, 3, 6, 8, 3, 4, 7, 3, 9, 4, 3, 6, 3, 8, 4, 6, 3, 9, 3, 5];
+  let x = 12;
+  let bars = "";
+  for (let i = 0; i < widths.length; i++) {
+    const w = widths[(i + seedOffset) % widths.length];
+    if (i % 2 === 0) {
+      bars += `<rect x="${x}" y="8" width="${w}" height="96" fill="#09090b"/>`;
+    }
+    x += w + 3;
+  }
+  return `<svg width="100%" height="112" viewBox="0 0 ${Math.max(360, x + 12)} 112" preserveAspectRatio="none">${bars}</svg>`;
+}
+
+function renderDialerKeypadScene(scene, p, elapsedSec) {
+  const t = typeof elapsedSec === "number" ? elapsedSec : p * 4.0;
+  const keyEvents = Array.isArray(scene.keys) ? scene.keys : [];
+  let typed = scene.initial_digits || "";
+  let activeKey = "";
+  let activeKeyAge = 99;
+  for (const ke of keyEvents) {
+    const kat = Number(ke.at || 0);
+    if (t >= kat) {
+      typed += String(ke.key || "");
+      const age = t - kat;
+      if (age >= 0 && age <= 0.30) {
+        activeKey = String(ke.key || "");
+        activeKeyAge = age;
+      }
+    }
+  }
+
+  const keypadLayout = [
+    ["1", ""], ["2", "ABC"], ["3", "DEF"],
+    ["4", "GHI"], ["5", "JKL"], ["6", "MNO"],
+    ["7", "PQRS"], ["8", "TUV"], ["9", "WXYZ"],
+    ["*", ""], ["0", "+"], ["#", ""],
+  ];
+
+  const keysHtml = keypadLayout.map(([num, sub]) => {
+    const pressed = activeKey === num;
+    const ripple = pressed
+      ? `<div class="gesture-finger" style="left:50%;top:50%;width:52px;height:52px;opacity:${Math.max(0.25, 1 - activeKeyAge / 0.30).toFixed(2)}"></div>`
+      : "";
+    return `
+      <div class="dialer-key ${pressed ? 'pressed' : ''}">
+        <div class="dialer-key-num">${num}</div>
+        ${sub ? `<div class="dialer-key-sub">${sub}</div>` : ''}
+        ${ripple}
+      </div>
+    `;
+  }).join("");
+
+  const showImeiAt = typeof scene.show_imei_at === "number" ? scene.show_imei_at : 9999;
+  let imeiModalHtml = "";
+  if (t >= showImeiAt) {
+    const mProg = easeOutCubic((t - showImeiAt) / 0.35);
+    const ty = lerp(100, 0, mProg);
+    imeiModalHtml = `
+      <div class="imei-modal-sheet" style="transform:translateY(${ty.toFixed(1)}%)">
+        <div class="imei-modal-head">
+          <div style="font-size:30px;font-weight:900;color:#09090b">Thông tin mã định danh</div>
+          <div style="font-size:26px;font-weight:700;color:#007aff">Xong</div>
+        </div>
+        <div style="margin-top:14px;font-size:22px;color:#475569;font-weight:600">
+          Hai dòng IMEI dùng để đối chiếu trong Cài đặt → Giới thiệu:
+        </div>
+        <div class="imei-barcode-card">
+          <div style="font-size:22px;font-weight:900;color:#e11d2e;letter-spacing:0.6px">IMEI 1</div>
+          <div style="font-size:30px;font-weight:800;color:#09090b;margin:4px 0 10px;font-variant-numeric:tabular-nums">${scene.imei1 || "35 849102 441802"}</div>
+          ${renderSvgBarcode(0)}
+        </div>
+        <div class="imei-barcode-card">
+          <div style="font-size:22px;font-weight:900;color:#e11d2e;letter-spacing:0.6px">IMEI 2</div>
+          <div style="font-size:30px;font-weight:800;color:#09090b;margin:4px 0 10px;font-variant-numeric:tabular-nums">${scene.imei2 || "35 849108 992104"}</div>
+          ${renderSvgBarcode(7)}
+        </div>
+      </div>
+    `;
+  }
+
+  return `
+    ${renderStatusBar(scene.platform || "ios", false)}
+    <div class="dialer-wrap">
+      <div class="dialer-display">${typed || '<span style="color:#cbd5e1;font-size:36px">Nhập *#06#</span>'}</div>
+      <div class="dialer-grid">${keysHtml}</div>
+      <div class="dialer-call-btn">📞</div>
+      ${imeiModalHtml}
+    </div>
+  `;
+}
+
+function renderGestureSwipeScene(scene, p, elapsedSec) {
+  const t = typeof elapsedSec === "number" ? elapsedSec : p * 3.0;
+  const mode = scene.mode || "control_center";
+  const startAt = typeof scene.start_at === "number" ? scene.start_at : 0.25;
+  const dur = typeof scene.gesture_dur === "number" ? scene.gesture_dur : 1.15;
+  const g = easeOutCubic((t - startAt) / Math.max(0.2, dur));
+
+  if (mode === "power_off") {
+    const knobX = lerp(10, 476, g);
+    const dim = lerp(0.15, 0.72, g);
+    return `
+      ${renderStatusBar(scene.platform || "ios", true)}
+      <div class="gesture-wrap" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:48px;background:rgba(5,7,12,${(0.85 + dim * 0.15).toFixed(2)})">
+        <div style="font-size:34px;font-weight:800;color:#f8fafc">${scene.title || "Vuốt tắt nguồn iPhone"}</div>
+        <div class="power-slider-track">
+          <div style="font-size:28px;font-weight:700;color:rgba(255,255,255,${(1 - g * 0.8).toFixed(2)});padding-left:64px">trượt để tắt nguồn</div>
+          <div class="power-slider-knob" style="left:${knobX.toFixed(1)}px">⏻</div>
+          <div class="gesture-finger" style="left:${(knobX + 46).toFixed(1)}px;top:56px;opacity:${(g > 0.02 && g < 0.98) ? '0.95' : '0.35'}"></div>
+        </div>
+        <div style="font-size:24px;color:#94a3b8;font-weight:600">${scene.sub_text || "Minh họa thao tác trượt tắt nguồn thực tế"}</div>
+      </div>
+    `;
+  }
+
+  if (mode === "scroll_compare") {
+    const smoothY = -((t * 240) % 260);
+    const lagStep = Math.floor(t * 3.5) / 3.5;
+    const lagY = -((lagStep * 240) % 260);
+    const cards = (col) => [1,2,3,4,5,6].map((n) => `
+      <div style="height:110px;border-radius:20px;background:rgba(255,255,255,0.08);border:2px solid ${col};margin-bottom:18px;padding:18px;display:flex;align-items:center;gap:14px">
+        <div style="width:48px;height:48px;border-radius:14px;background:${col}"></div>
+        <div style="flex:1"><div style="height:16px;width:72%;border-radius:8px;background:rgba(255,255,255,0.75)"></div><div style="height:12px;width:48%;border-radius:6px;background:rgba(255,255,255,0.32);margin-top:10px"></div></div>
+      </div>`).join("");
+    return `
+      ${renderStatusBar(scene.platform || "ios", true)}
+      <div class="gesture-wrap" style="display:grid;grid-template-columns:1fr 1fr;gap:18px;padding:24px">
+        <div style="overflow:hidden;border-radius:26px;border:3px solid #22c55e;background:#0b1324;padding:16px;position:relative">
+          <div style="font-size:24px;font-weight:900;color:#4ade80;text-align:center;margin-bottom:14px">✓ 120Hz MƯỢT</div>
+          <div style="transform:translateY(${smoothY.toFixed(1)}px)">${cards("#22c55e")}</div>
+        </div>
+        <div style="overflow:hidden;border-radius:26px;border:3px solid #e11d2e;background:#1a0c12;padding:16px;position:relative">
+          <div style="font-size:24px;font-weight:900;color:#ff4d57;text-align:center;margin-bottom:14px">✗ KHỰNG GIẬT</div>
+          <div style="transform:translateY(${lagY.toFixed(1)}px)">${cards("#e11d2e")}</div>
+        </div>
+      </div>
+    `;
+  }
+
+  // Default: "control_center" swipe down from top-right pulling panel into view
+  const panelY = lerp(-760, 0, g);
+  const fingerY = lerp(80, 520, g);
+  return `
+    ${renderStatusBar(scene.platform || "ios", true)}
+    <div class="gesture-wrap" style="padding:32px">
+      <div style="transform:translateY(${panelY.toFixed(1)}px);background:rgba(15,23,42,0.92);border:2px solid rgba(255,255,255,0.16);border-radius:36px;padding:32px;display:grid;grid-template-columns:1fr 1fr;gap:22px">
+        <div style="background:#f97316;border-radius:26px;padding:26px;text-align:center;font-size:32px;font-weight:900">✈<div style="font-size:22px;margin-top:8px">Máy bay</div></div>
+        <div style="background:#2563eb;border-radius:26px;padding:26px;text-align:center;font-size:32px;font-weight:900">📶<div style="font-size:22px;margin-top:8px">Wi-Fi</div></div>
+        <div style="background:#22c55e;border-radius:26px;padding:26px;text-align:center;font-size:32px;font-weight:900">📡<div style="font-size:22px;margin-top:8px">5G</div></div>
+        <div style="background:#e11d2e;border-radius:26px;padding:26px;text-align:center;font-size:32px;font-weight:900">🔒<div style="font-size:22px;margin-top:8px">Khóa xoay</div></div>
+      </div>
+      <div style="position:absolute;right:110px;top:76px;width:12px;height:${Math.max(10, fingerY - 76).toFixed(0)}px;border-radius:999px;background:linear-gradient(180deg, rgba(225,29,46,0), rgba(255,77,87,0.85))"></div>
+      <div class="gesture-finger" style="right:82px;left:auto;top:${fingerY.toFixed(1)}px"></div>
+    </div>
+  `;
+}
+
 window.renderScene = function(scene, progress, elapsedSec) {
   const p = Math.max(0, Math.min(1, progress));
   const mood = scene.mood || "";
+
+  // Transparent overlay-only mode for external GIF/MP4 media_clip scenes (L006)
+  if (scene.type === "media_clip_overlay") {
+    document.documentElement.style.background = "transparent";
+    document.body.style.background = "transparent";
+    document.getElementById("root").innerHTML = `
+      <div class="stage-overlay-only ${mood}">
+        <div class="full-broll-grad"></div>
+        ${scene.watermark_handle ? `<div class="brand-watermark"><span class="brand-watermark-dot"></span><span>${scene.watermark_handle}</span></div>` : ''}
+        ${scene.step_badge ? `<div class="step-badge">${scene.step_badge}</div>` : ''}
+        ${scene.caption_tag ? `<div class="full-broll-tag">${scene.caption_tag}</div>` : ''}
+        ${scene.footnote ? `<div class="footnote-bar">${scene.footnote}</div>` : ''}
+      </div>
+    `;
+    return;
+  }
 
   // Lesson L003: Full-bleed 9:16 Cinematic B-Roll renders directly onto stage (no phone frame)
   if (scene.type === "full_broll") {
@@ -1867,7 +2478,7 @@ window.renderScene = function(scene, progress, elapsedSec) {
     return;
   }
 
-  const isDark = ["quick_settings", "power_twist", "radar_map", "summary_cta", "app_home", "tiktok_share_popup", "hook_visual", "split_compare"].includes(scene.type);
+  const isDark = ["quick_settings", "power_twist", "radar_map", "summary_cta", "app_home", "tiktok_share_popup", "hook_visual", "split_compare", "ios_clock_live", "doubletap_haptic", "gesture_swipe"].includes(scene.type);
   let inner = "";
   if (scene.type === "quick_settings") inner = renderQuickSettingsScene(scene, p);
   else if (scene.type === "power_twist") inner = renderPowerTwistScene(scene, p);
@@ -1881,9 +2492,14 @@ window.renderScene = function(scene, progress, elapsedSec) {
   else if (scene.type === "split_compare") inner = renderSplitCompareScene(scene, p);
   else if (scene.type === "icloud_find_ui") inner = renderICloudFindScene(scene, p, elapsedSec);
   else if (scene.type === "faceid_blocked_ui") inner = renderFaceIdBlockedScene(scene, p, elapsedSec);
+  else if (scene.type === "ios_clock_live") inner = renderIosClockLiveScene(scene, p, elapsedSec);
+  else if (scene.type === "doubletap_haptic") inner = renderDoubleTapHapticScene(scene, p, elapsedSec);
+  else if (scene.type === "dialer_keypad") inner = renderDialerKeypadScene(scene, p, elapsedSec);
+  else if (scene.type === "gesture_swipe") inner = renderGestureSwipeScene(scene, p, elapsedSec);
   else inner = renderSettingsScene(scene, p, elapsedSec);
 
   let sidePulses = "";
+  let chassisTransform = "";
   if (scene.type === "power_twist") {
     const k1 = lerp(70, 175, (p * 2.2) % 1);
     const op1 = Math.max(0, 1 - ((p * 2.2) % 1));
@@ -1891,6 +2507,29 @@ window.renderScene = function(scene, progress, elapsedSec) {
       <div class="btn-pulse" style="left:-6px;top:380px;width:${k1.toFixed(0)}px;height:${k1.toFixed(0)}px;opacity:${op1.toFixed(2)}"></div>
       <div class="btn-pulse" style="right:-6px;top:395px;width:${k1.toFixed(0)}px;height:${k1.toFixed(0)}px;opacity:${op1.toFixed(2)}"></div>
     `;
+  } else if (scene.type === "doubletap_haptic") {
+    const t = typeof elapsedSec === "number" ? elapsedSec : p * 3.0;
+    const hAt = typeof scene.haptic_at === "number" ? scene.haptic_at : (typeof scene.tap2_at === "number" ? scene.tap2_at : 1.28);
+    if (t >= hAt) {
+      const dt = t - hAt;
+      const damp = Math.exp(-dt * 2.4);
+      const sx = Math.sin(dt * 72) * 11 * damp;
+      const srot = Math.sin(dt * 72) * 0.65 * damp;
+      chassisTransform = `style="transform:translateX(${sx.toFixed(1)}px) rotate(${srot.toFixed(2)}deg)"`;
+      const wp = (dt * 1.6) % 1;
+      const op = Math.max(0, 0.92 * (1 - wp));
+      const spread = lerp(10, 58, wp);
+      sidePulses = `
+        <svg class="taptic-arc" style="left:${(-spread - 42).toFixed(0)}px;transform:translateY(-50%);opacity:${op.toFixed(2)}" viewBox="0 0 60 360">
+          <path d="M52 40 Q12 180 52 320" fill="none" stroke="#ff4d57" stroke-width="7" stroke-linecap="round"/>
+          <path d="M32 76 Q4 180 32 284" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" opacity="0.8"/>
+        </svg>
+        <svg class="taptic-arc" style="right:${(-spread - 42).toFixed(0)}px;transform:translateY(-50%);opacity:${op.toFixed(2)}" viewBox="0 0 60 360">
+          <path d="M8 40 Q48 180 8 320" fill="none" stroke="#ff4d57" stroke-width="7" stroke-linecap="round"/>
+          <path d="M28 76 Q56 180 28 284" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" opacity="0.8"/>
+        </svg>
+      `;
+    }
   }
 
   document.getElementById("root").innerHTML = `
@@ -1899,7 +2538,7 @@ window.renderScene = function(scene, progress, elapsedSec) {
       ${scene.watermark_handle ? `<div class="brand-watermark"><span class="brand-watermark-dot"></span><span>${scene.watermark_handle}</span></div>` : ''}
       ${scene.step_badge ? `<div class="step-badge">${scene.step_badge}</div>` : ''}
       <div class="phone-wrap">
-        <div class="phone-chassis">
+        <div class="phone-chassis" ${chassisTransform}>
           <div class="side-btn vol-up"></div>
           <div class="side-btn vol-dn"></div>
           <div class="side-btn power"></div>
@@ -1950,6 +2589,70 @@ def _is_frame_in_action_motion(actions: list[dict[str, Any]], elapsed_sec: float
 def _load_avatar_data_uri(cfg: dict[str, Any]) -> str:
     rel = cfg.get("channel", {}).get("avatar_path", "")
     return _load_image_data_uri(rel)
+
+
+def _extract_media_clip_frames(
+    media_path_str: str,
+    n_frames: int,
+    fps: int,
+    width: int,
+    height: int,
+    work_dir: Path,
+    trim_start: float = 0.0,
+    loop: bool = True,
+    overlay_png_bytes: bytes | None = None,
+) -> list[bytes]:
+    """Decode any .gif or .mp4 clip into exact n_frames 1080x1920 JPEG frames with optional transparent HUD overlay."""
+    import io
+    from PIL import Image
+    from .config import REPO_ROOT
+
+    src = (REPO_ROOT / media_path_str) if not Path(media_path_str).is_absolute() else Path(media_path_str)
+    if not src.exists():
+        raise FileNotFoundError(f"Không tìm thấy tệp media_clip: {src}")
+
+    clip_dir = work_dir / "media_clip_frames" / f"{src.stem}_{n_frames}"
+    clip_dir.mkdir(parents=True, exist_ok=True)
+    for old in clip_dir.glob("f_*.jpg"):
+        old.unlink()
+
+    vf = (
+        f"fps={fps},"
+        f"scale={width}:{height}:force_original_aspect_ratio=increase,"
+        f"crop={width}:{height}"
+    )
+    cmd = ["ffmpeg", "-y"]
+    if loop:
+        cmd.extend(["-stream_loop", "-1"])
+    if trim_start > 0:
+        cmd.extend(["-ss", f"{trim_start:.3f}"])
+    cmd.extend([
+        "-i", str(src),
+        "-vf", vf,
+        "-frames:v", str(n_frames),
+        "-q:v", "3",
+        str(clip_dir / "f_%05d.jpg"),
+    ])
+    subprocess.run(cmd, check=True, capture_output=True)
+    extracted = sorted(clip_dir.glob("f_*.jpg"))
+    if not extracted:
+        raise RuntimeError(f"Không trích được khung hình từ media_clip: {src}")
+
+    overlay_img = Image.open(io.BytesIO(overlay_png_bytes)).convert("RGBA") if overlay_png_bytes else None
+    out_frames: list[bytes] = []
+    for idx in range(n_frames):
+        fp = extracted[idx % len(extracted)]
+        if overlay_img is None:
+            out_frames.append(fp.read_bytes())
+        else:
+            base = Image.open(fp).convert("RGBA")
+            if base.size != overlay_img.size:
+                base = base.resize(overlay_img.size, Image.Resampling.LANCZOS)
+            comp = Image.alpha_composite(base, overlay_img).convert("RGB")
+            buf = io.BytesIO()
+            comp.save(buf, format="JPEG", quality=92)
+            out_frames.append(buf.getvalue())
+    return out_frames
 
 
 def render_phone_video(
@@ -2029,7 +2732,7 @@ def render_phone_video(
             sc.setdefault("platform", platform)
             if watermark_enabled and channel_handle and "watermark_handle" not in sc:
                 sc["watermark_handle"] = channel_handle
-            if sc.get("type") in {"hook_visual", "full_broll"} and sc.get("image_path") and "image_data_uri" not in sc:
+            if sc.get("type") in {"hook_visual", "full_broll", "doubletap_haptic"} and sc.get("image_path") and "image_data_uri" not in sc:
                 sc["image_data_uri"] = _load_image_data_uri(str(sc["image_path"]))
             if sc.get("type") == "summary_cta":
                 if avatar_uri and "avatar_data_uri" not in sc:
@@ -2039,7 +2742,27 @@ def render_phone_video(
             n_frames = max(1, int(round(timing["duration"] * fps)))
             actions = sc.get("actions") or []
 
-            if _is_continuous_scene(sc.get("type", "")):
+            if sc.get("type") == "media_clip":
+                overlay_sc = dict(sc)
+                overlay_sc["type"] = "media_clip_overlay"
+                page.evaluate("([s, p, e]) => window.renderScene(s, p, e)", [overlay_sc, 0.5, 0.0])
+                overlay_png = page.screenshot(type="png", omit_background=True)
+                # Restore opaque dark background for subsequent HTML scenes
+                page.evaluate("() => { document.documentElement.style.background = '#0b1220'; document.body.style.background = '#0b1220'; }")
+                clip_frames = _extract_media_clip_frames(
+                    media_path_str=str(sc.get("media_path", "")),
+                    n_frames=n_frames,
+                    fps=fps,
+                    width=width,
+                    height=height,
+                    work_dir=work_dir,
+                    trim_start=float(sc.get("trim_start", 0.0)),
+                    loop=bool(sc.get("loop", True)),
+                    overlay_png_bytes=overlay_png,
+                )
+                for fb in clip_frames:
+                    proc.stdin.write(fb)
+            elif _is_continuous_scene(sc.get("type", "")):
                 loop_frames = min(n_frames, int(fps * 1.5))
                 loop_bufs: list[bytes] = []
                 for lf in range(loop_frames):
@@ -2048,8 +2771,16 @@ def render_phone_video(
                     loop_bufs.append(page.screenshot(type="jpeg", quality=92))
                 for f in range(n_frames):
                     proc.stdin.write(loop_bufs[f % loop_frames])
-            elif sc.get("type") in {"hook_visual", "full_broll", "icloud_find_ui"}:
-                # Smooth 30fps motion across full scene (Ken Burns zoom/pan or live Safari radar + button state transitions)
+            elif sc.get("type") in {
+                "hook_visual",
+                "full_broll",
+                "icloud_find_ui",
+                "ios_clock_live",
+                "doubletap_haptic",
+                "dialer_keypad",
+                "gesture_swipe",
+            }:
+                # Smooth 30fps motion across full scene (Ken Burns, Safari radar, or Motion Action Kit physics)
                 for f in range(n_frames):
                     prog = f / max(1, n_frames - 1)
                     page.evaluate("([s, p, e]) => window.renderScene(s, p, e)", [sc, prog, f / fps])

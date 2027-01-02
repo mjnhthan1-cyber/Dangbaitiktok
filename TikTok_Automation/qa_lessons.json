@@ -169,6 +169,26 @@
       "root_cause": "phone-ui-simulator kết thúc lượt (idle) lúc 11:43:02Z mà không có tin nhắn send_message thực sự tới đúng ID của video-qa-auditor (864c103ac16d40aa7647da8019fb52c3) và không gửi thông báo trạng thái bàn giao/yêu cầu ACK qua Coordinator.",
       "action_taken": "video-qa-auditor đã xác minh lịch sử hộp thư, gửi thông báo kiểm điểm trực tiếp tới phone-ui-simulator (1e14099d46d32bc372085d1a91d6b26b) và khóa vĩnh viễn Giao thức bàn giao chống ngủ quên (Zero-Stall Handoff Protocol) thành quy tắc L005.",
       "preventive_rule": "Giao thức bàn giao chống ngủ quên (Zero-Stall Handoff Protocol): (1) Khi bàn giao từ phone-ui-simulator sang video-qa-auditor, BẮT BUỘC gọi công cụ send_message tới đúng Recipient ID '864c103ac16d40aa7647da8019fb52c3' và kiểm tra kết quả trả về 'Message sent to ...' — tuyệt đối không chỉ viết văn bản rồi idle; (2) Đồng thời gửi 1 dòng thông báo trạng thái bàn giao lên Coordinator để không bao giờ để người dùng chờ im lặng; (3) Bên nhận (video-qa-auditor / phone-ui-simulator) khi nhận lệnh BẮT BUỘC thực hiện trọn gói (kiểm duyệt + qa-record + send_message ACK/kết quả) rồi mới dừng."
+    },
+    {
+      "lesson_id": "L006",
+      "recorded_at": "2027-01-02T11:14:46.973783+07:00",
+      "video_date": "2027-01-06",
+      "attempt": 1,
+      "engine": "hybrid_notebooklm_phone_ui",
+      "verdict": "FAIL",
+      "defects": [
+        {
+          "time": "8.95s-29.25s",
+          "voice": "Kim đồng hồ chạy theo giờ thật / chạm 2 lần thả tim rung nhẹ / bấm sao thăng không sáu thăng",
+          "screen": "Dùng ảnh JPG tĩnh zoom Ken Burns (02_clock_live.jpg, 03_doubletap_haptic.jpg, 04_dial_06.jpg) khiến kim đồng hồ đứng im, không thấy bấm 2 nhịp rung máy và không thấy gõ từng phím *#06#.",
+          "status": "FAIL",
+          "issue": "Hình ảnh chưa diễn đúng chuyển động theo lời thoại (ảnh tĩnh thay vì chuyển động thật)."
+        }
+      ],
+      "root_cause": "Dùng full_broll ảnh JPG tĩnh cho các câu thoại mô tả hành động động lực học cụ thể (kim chạy, chạm 2 lần rung, gõ phím số).",
+      "action_taken": "Xây dựng Motion Action Kit 30fps trong phone_simulator.py (ios_clock_live, doubletap_haptic, dialer_keypad, gesture_swipe), thêm SFX haptic/dtmf/tick, thêm cảnh media_clip hỗ trợ GIF/MP4, và dựng lại 2027-01-06 bản V2 Động.",
+      "preventive_rule": "Quy tắc Động tác sống (Live Motion Fidelity — Nói sao hành động y chang vậy): Khi lời thoại mô tả một hành động/chuyển động cụ thể (như kim đồng hồ chạy, chạm 2 lần rung nhẹ, bấm *#06#, vuốt mở Trung tâm điều khiển, trượt tắt nguồn, vuốt mượt 120Hz vs giật), BẮT BUỘC dùng cảnh động 30fps trong Motion Action Kit (ios_clock_live, doubletap_haptic, dialer_keypad, gesture_swipe) hoặc media_clip (.gif/.mp4), TUYỆT ĐỐI không dùng ảnh JPG tĩnh giả chuyển động; QA Auditor phải đối chiếu 2 khung hình cách nhau 0.5s–1.0s trong cùng cảnh để xác nhận có chuyển động thật."
     }
   ],
   "active_rules": [
@@ -176,6 +196,7 @@
     "Mọi scene template mới trong Phone UI Simulator (như split_compare, hook_visual) PHẢI có CSS đầy đủ (font-size >= 24px cho nội dung, padding/gap chiếm tối thiểu 65% vùng hiển thị màn hình điện thoại, không để trống đen) và hiệu ứng zoom 3D trên ảnh có chữ KHÔNG được vượt quá safe-margin gây cắt chữ ở mép khung.",
     "Cấm để 1 cảnh đứng yên > 4 giây hoặc dùng thẻ chữ khô cứng thay cho minh họa thực tế: mỗi câu kể tình huống/hậu quả BẮT BUỘC có ảnh B-roll thực tế tràn viền (full_broll) hoặc giao diện ứng dụng/web mô phỏng thật (icloud_find_ui, faceid_blocked_ui, quick_settings, settings_list) đổi cảnh khớp 1:1 với lời thoại.",
     "Mọi mốc chuyển cảnh (scene_timings) và mọi hành động tương tác UI (actions[].at, toggle, circle, tap, mark_lost_at, forbid_erase_at) BẮT BUỘC neo trực tiếp vào word-level Whisper timestamps với sai số tối đa ±0.35s so với cụm từ kích hoạt, và KHÔNG được hiển thị trước trạng thái kết quả (như 'ĐÃ CHỌN ✓' hay công tắc đã gạt) trước khi voice đọc tới hành động đó.",
-    "Giao thức bàn giao chống ngủ quên (Zero-Stall Handoff Protocol): (1) Khi bàn giao từ phone-ui-simulator sang video-qa-auditor, BẮT BUỘC gọi công cụ send_message tới đúng Recipient ID '864c103ac16d40aa7647da8019fb52c3' và kiểm tra kết quả trả về 'Message sent to ...' — tuyệt đối không chỉ viết văn bản rồi idle; (2) Đồng thời gửi 1 dòng thông báo trạng thái bàn giao lên Coordinator để không bao giờ để người dùng chờ im lặng; (3) Bên nhận (video-qa-auditor / phone-ui-simulator) khi nhận lệnh BẮT BUỘC thực hiện trọn gói (kiểm duyệt + qa-record + send_message ACK/kết quả) rồi mới dừng."
+    "Giao thức bàn giao chống ngủ quên (Zero-Stall Handoff Protocol): (1) Khi bàn giao từ phone-ui-simulator sang video-qa-auditor, BẮT BUỘC gọi công cụ send_message tới đúng Recipient ID '864c103ac16d40aa7647da8019fb52c3' và kiểm tra kết quả trả về 'Message sent to ...' — tuyệt đối không chỉ viết văn bản rồi idle; (2) Đồng thời gửi 1 dòng thông báo trạng thái bàn giao lên Coordinator để không bao giờ để người dùng chờ im lặng; (3) Bên nhận (video-qa-auditor / phone-ui-simulator) khi nhận lệnh BẮT BUỘC thực hiện trọn gói (kiểm duyệt + qa-record + send_message ACK/kết quả) rồi mới dừng.",
+    "Quy tắc Động tác sống (Live Motion Fidelity — Nói sao hành động y chang vậy): Khi lời thoại mô tả một hành động/chuyển động cụ thể (như kim đồng hồ chạy, chạm 2 lần rung nhẹ, bấm *#06#, vuốt mở Trung tâm điều khiển, trượt tắt nguồn, vuốt mượt 120Hz vs giật), BẮT BUỘC dùng cảnh động 30fps trong Motion Action Kit (ios_clock_live, doubletap_haptic, dialer_keypad, gesture_swipe) hoặc media_clip (.gif/.mp4), TUYỆT ĐỐI không dùng ảnh JPG tĩnh giả chuyển động; QA Auditor phải đối chiếu 2 khung hình cách nhau 0.5s–1.0s trong cùng cảnh để xác nhận có chuyển động thật."
   ]
 }

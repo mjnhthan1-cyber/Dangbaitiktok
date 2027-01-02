@@ -134,3 +134,54 @@ def test_three_viral_engagement_formulas_in_skills() -> None:
         assert "Bộc lộ kết quả trước" in text, rel
 
 
+def test_motion_action_kit_30fps_and_sfx(tmp_path: Path) -> None:
+    from PIL import Image
+    from tiktok_automation.hybrid_composer import _collect_action_sfx_events
+    from tiktok_automation.phone_simulator import _extract_media_clip_frames
+    from tiktok_automation.tts_sfx import generate_sfx
+
+    for fn in (
+        "renderIosClockLiveScene",
+        "renderDoubleTapHapticScene",
+        "renderDialerKeypadScene",
+        "renderGestureSwipeScene",
+        "media_clip_overlay",
+    ):
+        assert fn in HTML_TEMPLATE
+
+    for kind in ("haptic", "dtmf", "tick"):
+        wp = tmp_path / f"{kind}.wav"
+        generate_sfx(kind, wp)
+        assert wp.exists() and wp.stat().st_size > 1000
+
+    scenes = [
+        {"id": "c1", "type": "ios_clock_live", "running": True},
+        {"id": "c2", "type": "doubletap_haptic", "tap1_at": 0.4, "tap2_at": 0.7, "haptic_at": 0.8},
+        {"id": "c3", "type": "dialer_keypad", "keys": [{"key": "*", "at": 0.2}, {"key": "#", "at": 0.5}], "show_imei_at": 1.2},
+        {"id": "c4", "type": "gesture_swipe", "mode": "power_off", "start_at": 0.3},
+    ]
+    timings = [
+        {"start": 0.0, "end": 2.0, "duration": 2.0},
+        {"start": 2.0, "end": 4.0, "duration": 2.0},
+        {"start": 4.0, "end": 6.0, "duration": 2.0},
+        {"start": 6.0, "end": 8.0, "duration": 2.0},
+    ]
+    ev = _collect_action_sfx_events(scenes, timings)
+    kinds = [k for _, k in ev]
+    assert "tick" in kinds
+    assert "tap" in kinds
+    assert "haptic" in kinds
+    assert "dtmf" in kinds
+    assert "whoosh" in kinds
+
+    # Create a real 2-frame animated GIF and verify media_clip extractor decodes 6 exact 1080x1920 frames
+    gif_path = tmp_path / "demo.gif"
+    f1 = Image.new("RGB", (320, 568), (225, 29, 46))
+    f2 = Image.new("RGB", (320, 568), (11, 13, 18))
+    f1.save(gif_path, save_all=True, append_images=[f2], duration=100, loop=0)
+    frames = _extract_media_clip_frames(str(gif_path), n_frames=6, fps=10, width=1080, height=1920, work_dir=tmp_path)
+    assert len(frames) == 6
+    assert all(len(b) > 2000 for b in frames)
+
+
+

@@ -33,11 +33,17 @@ Default production engine for **all phone & mobile app tutorial videos** because
 8. `power_twist` — PIN lock pad + pulsing red side-button rings.
 9. `radar_map` — Dark studio map grid with expanding red radar waves & location pin.
 10. `summary_cta` — Dark Red–White–Black recap checklist + branded channel CTA pill + avatar.
+11. `ios_clock_live` *(Motion Action Kit 30fps — `L006`)* — Spotlighted authentic iOS `Đồng hồ` icon with a real 30fps rotating orange second hand (`running: true`, `speed_deg_per_sec`, subtle `tick` SFX) or completely frozen hand (`running: false`, `frozen_angle`, flashing red `✕` badge).
+12. `doubletap_haptic` *(Motion Action Kit 30fps — `L006`)* — Vertical short-video screen with animated double-tap touch dot (`tap1_at`, `tap2_at`), glossy crimson 3D heart pop & float, whole-chassis iPhone Taptic vibration shake (`haptic_at`), radiating Taptic arcs, and synced `tap` + `haptic` SFX.
+13. `dialer_keypad` *(Motion Action Kit 30fps — `L006`)* — Authentic iOS Phone Keypad typing each key live (`keys: [{"key": "*", "at": ...}, ...]`) with physical key depression + `dtmf` beep SFX, optionally sliding up an iOS `Thông tin mã định danh` sheet (`show_imei_at`) with 2 crisp SVG barcodes (`IMEI 1`, `IMEI 2`).
+14. `gesture_swipe` *(Motion Action Kit 30fps — `L006`)* — Multi-mode animated finger swipe/scroll (`mode`: `"control_center"`, `"power_off"`, `"scroll_compare"`, `"home_up"`) with moving touch trail & synced `whoosh` SFX.
+15. `media_clip` *(GIF/MP4 Loader — `L006`)* — Inserts any external `.gif` or `.mp4` (`media_path`, optional `trim_start`, `loop: true`) scaled/cropped cleanly to `1080×1920` 30fps with transparent HUD overlay (`@bambuamahay` watermark, `step_badge`, `caption_tag`).
 
-## Pacing & Visual Richness Rule (Lesson `L003`)
+## Pacing, Visual Richness & Live Motion Rules (`L003` + `L006`)
 
 - **Never hold a static frame > 4 seconds** without a scene cut, B-roll change, or Kiểu A micro-interaction (`circle` / `tap` / `toggle` / `scroll_to`).
-- Match **every spoken story beat** with a dedicated visual: real-world incidents → `full_broll` (generated 9:16 photorealistic image, zero text/cartoon); website/app actions → realistic browser/app UI (`icloud_find_ui`, `faceid_blocked_ui`, `quick_settings`, `settings_list`).
+- **Live Motion Fidelity (`L006` — "Nói sao hành động vậy"):** Whenever narration describes a concrete motion (*"kim đồng hồ chạy"*, *"chạm 2 lần rung nhẹ"*, *"bấm `*#06#`"*, *"vuốt xuống"*, *"trượt tắt nguồn"*, *"vuốt mượt vs giật"*), MUST use a real 30fps animated scene (`ios_clock_live`, `doubletap_haptic`, `dialer_keypad`, `gesture_swipe`, or `media_clip` GIF/MP4) — NEVER a static JPG photo pretending to move!
+- Match **every spoken story beat** with a dedicated visual: real-world incidents → `full_broll` or `media_clip`; website/app actions → realistic interactive UI (`icloud_find_ui`, `faceid_blocked_ui`, `quick_settings`, `settings_list`).
 
 ## Autonomous Peer-to-Peer Loop with `video-qa-auditor`
 

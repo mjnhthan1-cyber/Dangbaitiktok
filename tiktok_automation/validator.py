@@ -122,6 +122,23 @@ def validate_spec(
                                 f"Cảnh '{sid}' action toggle có from == to ({act['from']}), công tắc sẽ không đổi trạng thái."
                             )
 
+            if sc.get("type") == "media_clip":
+                mpath = str(sc.get("media_path", "")).strip()
+                if not mpath:
+                    errors.append(f"Cảnh media_clip '{sid}' thiếu trường 'media_path' (.gif hoặc .mp4).")
+                elif not Path(mpath).exists():
+                    errors.append(f"Cảnh media_clip '{sid}' không tìm thấy tệp '{mpath}'.")
+
+            if sc.get("type") == "dialer_keypad":
+                for k_idx, k in enumerate(sc.get("keys") or []):
+                    kat = k.get("at")
+                    if kat is None or float(kat) < 0:
+                        errors.append(f"Cảnh dialer_keypad '{sid}' phím #{k_idx+1} có 'at' < 0.")
+                    elif win_dur is not None and float(kat) >= win_dur:
+                        errors.append(
+                            f"Cảnh dialer_keypad '{sid}' phím '{k.get('key')}' tại at={kat}s vượt quá thời lượng cảnh ({win_dur}s)."
+                        )
+
         # 4. Fixed channel CTA check in closing scene
         last_narration = str(scenes[-1].get("narration", ""))
         norm_last = re.sub(r"\s+", " ", last_narration.lower()).strip()

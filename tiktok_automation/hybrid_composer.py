@@ -17,10 +17,12 @@ def _collect_action_sfx_events(
     scenes: list[dict[str, Any]],
     scene_timings: list[dict[str, Any]],
 ) -> list[tuple[float, str]]:
-    """Collect (absolute_sec, sfx_kind) pairs from Kiểu A actions and slide transitions."""
+    """Collect (absolute_sec, sfx_kind) pairs from Kiểu A actions, Motion Action Kit scenes, and slide transitions."""
     events: list[tuple[float, str]] = []
     for idx, (sc, timing) in enumerate(zip(scenes, scene_timings)):
         base_t = float(timing["start"])
+        dur = float(timing.get("duration", float(timing["end"]) - base_t))
+        stype = sc.get("type", "")
         if idx > 0 and sc.get("transition") in {"push", "pop"}:
             events.append((round(base_t + 0.02, 3), "whoosh"))
         for act in sc.get("actions") or []:
@@ -30,6 +32,28 @@ def _collect_action_sfx_events(
                 events.append((at_abs, "tap"))
             elif atype == "toggle":
                 events.append((at_abs, "toggle"))
+        if stype == "dialer_keypad":
+            for k in sc.get("keys") or []:
+                at_val = float(k.get("at", 0.0))
+                if 0.0 <= at_val < dur:
+                    events.append((round(base_t + at_val, 3), "dtmf"))
+            imei_at = sc.get("show_imei_at")
+            if isinstance(imei_at, (int, float)) and 0.0 <= float(imei_at) < dur:
+                events.append((round(base_t + float(imei_at), 3), "whoosh"))
+        elif stype == "doubletap_haptic":
+            for field, kind in (("tap1_at", "tap"), ("tap2_at", "tap"), ("haptic_at", "haptic")):
+                val = sc.get(field)
+                if isinstance(val, (int, float)) and 0.0 <= float(val) < dur:
+                    events.append((round(base_t + float(val), 3), kind))
+        elif stype == "ios_clock_live" and sc.get("running", True):
+            t_cur = 0.25
+            while t_cur < dur - 0.15:
+                events.append((round(base_t + t_cur, 3), "tick"))
+                t_cur += 0.65
+        elif stype == "gesture_swipe":
+            sw_at = float(sc.get("start_at", 0.3))
+            if 0.0 <= sw_at < dur:
+                events.append((round(base_t + sw_at, 3), "whoosh"))
     return events
 
 
