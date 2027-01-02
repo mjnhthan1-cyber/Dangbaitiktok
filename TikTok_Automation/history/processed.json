@@ -99,6 +99,16 @@
       "qa_verdict": "PASS",
       "status": "ready_for_manual_upload",
       "drive_video_url": "https://drive.google.com/file/d/1yZQ9lbpzQWIET7RgvykfQQkbY1FzfZQ_/view"
+    },
+    {
+      "date": "2027-01-07",
+      "title": "Cách chia sẻ định vị người thương có sẵn trên iPhone",
+      "source_url": "https://drive.google.com/file/d/1nlcrMoTXemEstlYVcdHsuTs2_AS0zPO0/view",
+      "platform": "ios",
+      "engine": "hybrid_findmy_motion_kit",
+      "qa_verdict": "PASS",
+      "status": "ready_for_manual_upload",
+      "drive_video_url": "https://drive.google.com/file/d/1pO1cd3Mz3-SwWHu8-NDa3x-yEK84R5Dz/view"
     }
   ]
 }

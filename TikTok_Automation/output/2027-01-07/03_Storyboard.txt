@@ -1,0 +1,33 @@
+# STORYBOARD (CÔNG THỨC 3 + MOTION ACTION KIT 30FPS — L006) — Chia sẻ vị trí có sẵn trên iPhone
+
+## Cảnh 01 [s01_result_live_map] (0.00s–3.85s | type: findmy_share_flow) — 01. KẾT QUẢ (0–3s ĐẦU) — BẢN ĐỒ TÌM TRỰC TIẾP
+- Hình ảnh: Công thức 3 (Kết quả lộ ngay 0–3s): Giao diện ứng dụng Tìm có chấm GPS người thương di chuyển trực tiếp + vòng radar xanh.
+- Lời thoại: Bạn muốn biết ngay người yêu hay người thân đang ở đâu trên bản đồ iPhone như thế này,
+
+## Cảnh 02 [s02_emotion_hook] (3.85s–8.50s | type: hook_visual) — 02. CẢM XÚC — CÓ SẴN MIỄN PHÍ KHÔNG CẦN TẢI APP
+- Hình ảnh: Ảnh bìa 9:16 ĐỊNH VỊ NGƯỜI THƯƠNG CÓ SẴN TRÊN iPHONE zoom an toàn L002.
+- Lời thoại: quá tiện luôn mà có sẵn trên máy, hoàn toàn miễn phí và không cần tải thêm app nào hết.
+
+## Cảnh 03 [s03_home_tap_find] (8.50s–11.65s | type: findmy_share_flow) — 03. CÁCH LÀM — BƯỚC 1: MỞ ỨNG DỤNG TÌM
+- Hình ảnh: Màn hình chính iOS khoanh đỏ & chạm mở icon Tìm lúc 10.15s.
+- Lời thoại: Đầu tiên, mở ứng dụng Tìm có sẵn trên iPhone.
+
+## Cảnh 04 [s04_people_start_share] (11.65s–14.85s | type: findmy_share_flow) — 03. CÁCH LÀM — BƯỚC 2: MỤC NGƯỜI → BẮT ĐẦU CHIA SẺ VỊ TRÍ
+- Hình ảnh: Tab Người trong ứng dụng Tìm: khoanh đỏ & bấm Bắt đầu chia sẻ vị trí lúc 13.10s.
+- Lời thoại: Ở mục Người, bấm Bắt đầu chia sẻ vị trí,
+
+## Cảnh 05 [s05_compose_send] (14.85s–18.30s | type: findmy_share_flow) — 03. CÁCH LÀM — BƯỚC 3: NHẬP SĐT/TÊN → BẤM GỬI
+- Hình ảnh: Tự gõ sống từng chữ "Anh Yêu ♥ (0905 *** 888)" lúc 15.05s–16.90s rồi chạm nút Gửi góc phải lúc 17.50s.
+- Lời thoại: nhập số điện thoại hoặc tên người đó trong danh bạ rồi bấm Gửi.
+
+## Cảnh 06 [s06_accept_popup] (18.30s–24.80s | type: findmy_share_flow) — 03. CÁCH LÀM — BƯỚC 4: MÁY BÊN KIA CHẤP NHẬN → CHỌN VÔ HẠN
+- Hình ảnh: Máy iPhone thứ 2 nhận thông báo → chạm Chấp nhận lúc 21.95s → hiện menu chọn thời gian → chạm Vô hạn bật xanh ĐÃ BẬT ✓ lúc 23.65s.
+- Lời thoại: Ngay lập tức, máy bên kia hiện yêu cầu chia sẻ, chỉ cần người ấy bấm Chấp nhận và chọn chia sẻ Vô hạn là xong.
+
+## Cảnh 07 [s07_broll_safe] (24.80s–29.40s | type: full_broll) — 04. HỨA HẸN — HAI NGƯỜI ĐI ĐÂU CŨNG AN TOÀN TUYỆT ĐỐI
+- Hình ảnh: Ảnh điện ảnh thực tế tràn viền cảnh xem vị trí người thân về an toàn trên phố chiều Việt Nam.
+- Lời thoại: Đơn giản vậy thôi. Từ giờ, hai người đi đâu cũng nắm rõ vị trí, an toàn tuyệt đối.
+
+## Cảnh 08 [s08_cta] (29.40s–33.66s | type: summary_cta) — 04. CTA — BẤM BỪA MÀ HAY (@bambuamahay)
+- Hình ảnh: Thẻ kết có avatar Bấm Bừa Mà Hay, @bambuamahay, tóm tắt 4 bước và CTA chuẩn kênh.
+- Lời thoại: Lưu lại dùng ngay, rồi theo dõi Bấm Bừa Mà Hay để mai bấm tiếp nhé!

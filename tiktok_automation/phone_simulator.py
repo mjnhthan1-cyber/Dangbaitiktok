@@ -2438,6 +2438,235 @@ function renderGestureSwipeScene(scene, p, elapsedSec) {
   `;
 }
 
+function renderFindMyShareFlowScene(scene, p, elapsedSec) {
+  const t = typeof elapsedSec === "number" ? elapsedSec : p * 3.0;
+  const mode = scene.mode || "live_map_result";
+  const tapAt = typeof scene.tap_at === "number" ? scene.tap_at : 1.0;
+
+  const findMySvgIcon = (sz) => `
+    <svg width="${sz}" height="${sz}" viewBox="0 0 120 120">
+      <rect width="120" height="120" rx="28" fill="#f1f5f9"/>
+      <circle cx="60" cy="60" r="46" fill="#22c55e"/>
+      <circle cx="60" cy="60" r="32" fill="#4ade80" opacity="0.65"/>
+      <circle cx="60" cy="60" r="19" fill="#ffffff"/>
+      <circle cx="60" cy="60" r="12" fill="#007aff"/>
+      <path d="M60 60 L98 34 A46 46 0 0 1 98 86 Z" fill="#16a34a" opacity="0.35"/>
+    </svg>
+  `;
+
+  if (mode === "live_map_result") {
+    const pulse = (t * 1.1) % 1;
+    const ringSz = lerp(96, 300, pulse);
+    const ringOp = Math.max(0, 0.85 * (1 - pulse));
+    const pinX = lerp(42, 56, p);
+    const pinY = lerp(52, 44, p);
+    return `
+      ${renderStatusBar("ios", false)}
+      <div style="position:relative;flex:1;display:flex;flex-direction:column;background:#eef2f7;overflow:hidden">
+        <div style="position:relative;flex:1;background:radial-gradient(circle at 50% 45%, #dbeafe 0%, #cbd5e1 100%);overflow:hidden">
+          <div style="position:absolute;left:0;right:0;top:28%;height:14px;background:#ffffff;opacity:0.9"></div>
+          <div style="position:absolute;left:0;right:0;top:62%;height:18px;background:#ffffff;opacity:0.95"></div>
+          <div style="position:absolute;top:0;bottom:0;left:26%;width:14px;background:#ffffff;opacity:0.9"></div>
+          <div style="position:absolute;top:0;bottom:0;left:68%;width:16px;background:#ffffff;opacity:0.95"></div>
+          <div style="position:absolute;top:18px;left:22px;right:22px;background:rgba(15,23,42,0.88);border:2px solid #22c55e;border-radius:20px;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;color:#fff;z-index:8">
+            <div style="display:flex;align-items:center;gap:12px">
+              <div style="width:14px;height:14px;border-radius:50%;background:#22c55e;box-shadow:0 0 12px #22c55e"></div>
+              <div style="font-size:23px;font-weight:800">Ứng dụng Tìm • Vị trí trực tiếp</div>
+            </div>
+            <div style="font-size:20px;font-weight:800;color:#4ade80">LIVE</div>
+          </div>
+          <div style="position:absolute;left:${pinX.toFixed(1)}%;top:${pinY.toFixed(1)}%;transform:translate(-50%,-50%)">
+            <div style="position:absolute;left:50%;top:50%;width:${ringSz.toFixed(0)}px;height:${ringSz.toFixed(0)}px;border-radius:50%;background:rgba(0,122,255,0.22);border:4px solid #007aff;transform:translate(-50%,-50%);opacity:${ringOp.toFixed(2)}"></div>
+            <div style="position:relative;width:86px;height:86px;border-radius:50%;background:#e11d2e;border:5px solid #ffffff;display:flex;align-items:center;justify-content:center;font-size:38px;color:#fff;font-weight:900;box-shadow:0 12px 28px rgba(0,0,0,0.35)">♥</div>
+          </div>
+        </div>
+        <div style="background:#ffffff;padding:24px 28px 30px;border-top-left-radius:30px;border-top-right-radius:30px;box-shadow:0 -10px 30px rgba(0,0,0,0.12);color:#09090b">
+          <div style="display:flex;align-items:center;justify-content:space-between">
+            <div>
+              <div style="font-size:32px;font-weight:900">${scene.contact_name || "Người thương ♥"}</div>
+              <div style="font-size:22px;color:#16a34a;font-weight:700;margin-top:4px">${scene.location_label || "● Đang ở Đường Nguyễn Văn Linh • Bây giờ"}</div>
+            </div>
+            <div style="background:#dcfce7;color:#15803d;font-size:22px;font-weight:900;padding:10px 18px;border-radius:999px">0.3 km</div>
+          </div>
+          <div style="margin-top:18px;display:grid;grid-template-columns:1fr 1fr;gap:14px">
+            <div style="background:#f1f5f9;border-radius:18px;padding:16px;text-align:center;font-size:23px;font-weight:800;color:#007aff">🧭 Chỉ đường</div>
+            <div style="background:#f1f5f9;border-radius:18px;padding:16px;text-align:center;font-size:23px;font-weight:800;color:#09090b">🔔 Thông báo</div>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  if (mode === "home_tap_find") {
+    const isCircle = t >= (tapAt - 0.35);
+    const isTap = t >= tapAt && t <= (tapAt + 0.40);
+    const apps = [
+      { label: "Lịch", bg: "#ffffff", txt: "31", col: "#e11d2e" },
+      { label: "Ảnh", bg: "#fef3c7", txt: "🌸", col: "#09090b" },
+      { label: "Camera", bg: "#334155", txt: "📷", col: "#fff" },
+      { label: "Cài đặt", bg: "#475569", txt: "⚙", col: "#fff" },
+      { label: "Ghi chú", bg: "#fde047", txt: "📝", col: "#09090b" },
+      { label: "Tìm", isFind: true },
+      { label: "App Store", bg: "#007aff", txt: "A", col: "#fff" },
+      { label: "Điện thoại", bg: "#22c55e", txt: "📞", col: "#fff" },
+    ];
+    const gridHtml = apps.map((a) => {
+      if (a.isFind) {
+        const ring = isCircle ? `box-shadow:0 0 0 8px #e11d2e, 0 0 38px rgba(225,29,46,0.85);` : "";
+        const sc = isTap ? "transform:scale(0.88);" : "transform:scale(1.06);";
+        return `
+          <div style="display:flex;flex-direction:column;align-items:center;position:relative">
+            <div style="border-radius:30px;padding:4px;${ring}${sc}">${findMySvgIcon(128)}</div>
+            <div style="font-size:25px;font-weight:900;color:#ffffff;margin-top:10px">Tìm</div>
+            ${isTap ? '<div class="gesture-finger" style="left:50%;top:42%"></div>' : ''}
+          </div>
+        `;
+      }
+      return `
+        <div style="display:flex;flex-direction:column;align-items:center;opacity:0.55">
+          <div style="width:128px;height:128px;border-radius:28px;background:${a.bg};color:${a.col};display:flex;align-items:center;justify-content:center;font-size:52px;font-weight:900">${a.txt}</div>
+          <div style="font-size:22px;font-weight:600;color:#e2e8f0;margin-top:10px">${a.label}</div>
+        </div>
+      `;
+    }).join("");
+    return `
+      ${renderStatusBar("ios", true)}
+      <div style="flex:1;padding:86px 34px 40px;background:radial-gradient(circle at 50% 35%, #1e293b 0%, #090d16 78%);display:flex;flex-direction:column;justify-content:space-between">
+        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:44px 20px">${gridHtml}</div>
+        <div style="background:rgba(255,255,255,0.10);border:2px solid #22c55e;border-radius:24px;padding:20px 26px;text-align:center;font-size:25px;font-weight:800;color:#bbf7d0">
+          ✓ Ứng dụng "Tìm" có sẵn 100% trên mọi iPhone — Không cần tải app!
+        </div>
+      </div>
+    `;
+  }
+
+  if (mode === "people_start_share") {
+    const isCircle = t >= (tapAt - 0.35);
+    const isTap = t >= tapAt && t <= (tapAt + 0.40);
+    const doneTap = t >= (tapAt + 0.15);
+    return `
+      ${renderStatusBar("ios", false)}
+      <div style="flex:1;display:flex;flex-direction:column;background:#e2e8f0;color:#09090b">
+        <div style="height:40%;background:radial-gradient(circle at 50% 50%, #dbeafe 0%, #cbd5e1 100%);position:relative">
+          <div style="position:absolute;left:0;right:0;top:45%;height:12px;background:#fff;opacity:0.85"></div>
+          <div style="position:absolute;top:0;bottom:0;left:50%;width:12px;background:#fff;opacity:0.85"></div>
+          <div style="position:absolute;left:50%;top:45%;transform:translate(-50%,-50%);width:36px;height:36px;border-radius:50%;background:#007aff;border:6px solid #fff;box-shadow:0 0 24px rgba(0,122,255,0.65)"></div>
+        </div>
+        <div style="flex:1;background:#ffffff;border-top-left-radius:30px;border-top-right-radius:30px;padding:28px 30px;display:flex;flex-direction:column;justify-content:space-between">
+          <div>
+            <div style="font-size:40px;font-weight:900">Người</div>
+            <div style="margin:26px auto 14px;display:flex;justify-content:center;gap:14px;font-size:52px">👤 👥 👤</div>
+            <div style="text-align:center;font-size:24px;color:#64748b;font-weight:600">Chia sẻ vị trí an toàn với gia đình & người thương</div>
+            <div style="position:relative;margin-top:34px;background:${doneTap ? '#16a34a' : '#007aff'};color:#ffffff;font-size:29px;font-weight:900;text-align:center;padding:24px;border-radius:20px;${isCircle ? 'box-shadow:0 0 0 6px #e11d2e, 0 0 32px rgba(225,29,46,0.65);' : ''}transform:scale(${isTap ? '0.96' : '1'})">
+              ${doneTap ? '✓ Đang mở chọn liên hệ...' : 'Bắt đầu chia sẻ vị trí'}
+              ${isTap ? '<div class="gesture-finger" style="left:50%;top:50%"></div>' : ''}
+            </div>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(4,1fr);border-top:2px solid #e2e8f0;padding-top:16px;text-align:center;font-size:20px;font-weight:700;color:#64748b">
+            <div style="color:#007aff">👥<br/>Người</div>
+            <div>📱<br/>Thiết bị</div>
+            <div>🔑<br/>Vật dụng</div>
+            <div>🙂<br/>Tôi</div>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  if (mode === "compose_send") {
+    const fullName = scene.target_name || "Anh Yêu ♥ (0905 *** 888)";
+    const typeStart = typeof scene.type_start === "number" ? scene.type_start : 0.25;
+    const typeDur = typeof scene.type_dur === "number" ? scene.type_dur : 1.85;
+    const sendAt = typeof scene.send_at === "number" ? scene.send_at : 2.60;
+    const frac = Math.max(0, Math.min(1, (t - typeStart) / Math.max(0.2, typeDur)));
+    const typed = fullName.slice(0, Math.round(fullName.length * frac));
+    const isSendTap = t >= sendAt && t <= (sendAt + 0.42);
+    const isSent = t >= (sendAt + 0.18);
+    return `
+      ${renderStatusBar("ios", false)}
+      <div style="flex:1;background:#ffffff;color:#09090b;display:flex;flex-direction:column;justify-content:space-between">
+        <div>
+          <div style="display:flex;align-items:center;justify-content:space-between;padding:22px 28px;border-bottom:2px solid #e2e8f0">
+            <div style="font-size:26px;color:#007aff;font-weight:600">Hủy</div>
+            <div style="font-size:28px;font-weight:900">Chia sẻ vị trí của tôi</div>
+            <div style="position:relative;font-size:27px;font-weight:900;color:${isSent ? '#16a34a' : '#007aff'};padding:8px 18px;border-radius:14px;${t >= (sendAt - 0.35) ? 'box-shadow:0 0 0 5px #e11d2e;background:#fee2e2;' : ''}">
+              ${isSent ? 'Đã gửi ✓' : 'Gửi'}
+              ${isSendTap ? '<div class="gesture-finger" style="left:50%;top:50%"></div>' : ''}
+            </div>
+          </div>
+          <div style="padding:24px 28px;border-bottom:2px solid #e2e8f0;font-size:28px;display:flex;align-items:center;gap:14px">
+            <span style="color:#64748b;font-weight:700">Đến:</span>
+            <span style="background:#dbeafe;color:#1d4ed8;padding:8px 18px;border-radius:14px;font-weight:800">${typed || '|'}</span>
+          </div>
+          ${frac > 0.35 ? `
+            <div style="margin:22px 28px;padding:20px 22px;border-radius:20px;background:#f8fafc;border:2px solid #cbd5e1;display:flex;align-items:center;gap:18px">
+              <div style="width:68px;height:68px;border-radius:50%;background:#e11d2e;color:#fff;font-size:32px;font-weight:900;display:flex;align-items:center;justify-content:center">♥</div>
+              <div>
+                <div style="font-size:28px;font-weight:900">${fullName}</div>
+                <div style="font-size:22px;color:#16a34a;font-weight:700">Liên hệ trong Danh bạ iPhone ✓</div>
+              </div>
+            </div>
+          ` : ''}
+        </div>
+        <div style="background:#d1d5db;padding:22px 16px 32px;display:flex;flex-direction:column;gap:12px">
+          ${["Q W E R T Y U I O P", "A S D F G H J K L", "Z X C V B N M"].map(row => `
+            <div style="display:flex;justify-content:center;gap:10px">
+              ${row.split(" ").map(k => `<div style="flex:1;max-width:62px;height:68px;border-radius:12px;background:#ffffff;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:700;box-shadow:0 2px 0 rgba(0,0,0,0.2)">${k}</div>`).join("")}
+            </div>
+          `).join("")}
+        </div>
+      </div>
+    `;
+  }
+
+  // mode === "accept_popup" (partner's iPhone receives share request -> taps Chấp nhận -> chooses Vô hạn)
+  const acceptAt = typeof scene.accept_at === "number" ? scene.accept_at : 1.55;
+  const foreverAt = typeof scene.forever_at === "number" ? scene.forever_at : 2.95;
+  const accepted = t >= acceptAt;
+  const foreverChosen = t >= foreverAt;
+  const isTapAccept = t >= (acceptAt - 0.10) && t <= (acceptAt + 0.32);
+  const isTapForever = t >= (foreverAt - 0.10) && t <= (foreverAt + 0.35);
+
+  return `
+    ${renderStatusBar("ios", true)}
+    <div style="flex:1;background:#0f172a;color:#ffffff;padding:30px 28px;display:flex;flex-direction:column;justify-content:space-between">
+      <div>
+        <div style="display:inline-flex;align-items:center;gap:10px;background:rgba(34,197,94,0.18);border:2px solid #22c55e;border-radius:999px;padding:10px 22px;font-size:22px;font-weight:800;color:#bbf7d0">
+          📱 TRÊN iPHONE CỦA NGƯỜI THƯƠNG
+        </div>
+        <div style="margin-top:24px;background:#1e293b;border:2.5px solid rgba(255,255,255,0.18);border-radius:28px;padding:26px">
+          <div style="font-size:28px;font-weight:900">Yêu cầu chia sẻ vị trí</div>
+          <div style="font-size:23px;color:#cbd5e1;margin-top:8px;line-height:1.4">
+            Người thương muốn chia sẻ vị trí với bạn trong ứng dụng Tìm.
+          </div>
+          <div style="margin-top:22px;display:grid;grid-template-columns:1fr 1fr;gap:14px">
+            <div style="position:relative;background:${accepted ? '#16a34a' : '#007aff'};border-radius:18px;padding:18px;text-align:center;font-size:26px;font-weight:900;${!accepted && t >= (acceptAt - 0.45) ? 'box-shadow:0 0 0 5px #e11d2e;' : ''}">
+              ${accepted ? '✓ Đã chấp nhận' : 'Chấp nhận'}
+              ${isTapAccept ? '<div class="gesture-finger" style="left:50%;top:50%"></div>' : ''}
+            </div>
+            <div style="background:#334155;border-radius:18px;padding:18px;text-align:center;font-size:25px;font-weight:700;color:#94a3b8">Không chia sẻ</div>
+          </div>
+        </div>
+        ${accepted ? `
+          <div style="margin-top:24px;background:#1e293b;border:2.5px solid #22c55e;border-radius:28px;padding:24px">
+            <div style="font-size:22px;font-weight:800;color:#94a3b8;margin-bottom:14px">CHỌN THỜI GIAN CHIA SẺ</div>
+            <div style="padding:16px 20px;border-radius:16px;background:rgba(255,255,255,0.06);font-size:25px;font-weight:700;margin-bottom:12px">🕒 Trong một giờ</div>
+            <div style="padding:16px 20px;border-radius:16px;background:rgba(255,255,255,0.06);font-size:25px;font-weight:700;margin-bottom:12px">🌙 Đến cuối ngày</div>
+            <div style="position:relative;padding:18px 20px;border-radius:16px;background:${foreverChosen ? '#16a34a' : 'rgba(225,29,46,0.20)'};border:3px solid ${foreverChosen ? '#4ade80' : '#e11d2e'};font-size:27px;font-weight:900;display:flex;align-items:center;justify-content:space-between">
+              <span>∞ Chia sẻ Vô hạn</span>
+              <span>${foreverChosen ? 'ĐÃ BẬT ✓' : '← CHỌN'}</span>
+              ${isTapForever ? '<div class="gesture-finger" style="left:50%;top:50%"></div>' : ''}
+            </div>
+          </div>
+        ` : ''}
+      </div>
+      <div style="text-align:center;font-size:23px;color:#4ade80;font-weight:800">
+        ${foreverChosen ? '✓ HOÀN TẤT — HAI MÁY ĐÃ KẾT NỐI ĐỊNH VỊ AN TOÀN!' : 'Cần sự đồng ý của cả 2 máy → Minh bạch & an toàn!'}
+      </div>
+    </div>
+  `;
+}
+
 window.renderScene = function(scene, progress, elapsedSec) {
   const p = Math.max(0, Math.min(1, progress));
   const mood = scene.mood || "";
@@ -2478,7 +2707,8 @@ window.renderScene = function(scene, progress, elapsedSec) {
     return;
   }
 
-  const isDark = ["quick_settings", "power_twist", "radar_map", "summary_cta", "app_home", "tiktok_share_popup", "hook_visual", "split_compare", "ios_clock_live", "doubletap_haptic", "gesture_swipe"].includes(scene.type);
+  const isDark = ["quick_settings", "power_twist", "radar_map", "summary_cta", "app_home", "tiktok_share_popup", "hook_visual", "split_compare", "ios_clock_live", "doubletap_haptic", "gesture_swipe"].includes(scene.type)
+    || (scene.type === "findmy_share_flow" && ["home_tap_find", "accept_popup"].includes(scene.mode));
   let inner = "";
   if (scene.type === "quick_settings") inner = renderQuickSettingsScene(scene, p);
   else if (scene.type === "power_twist") inner = renderPowerTwistScene(scene, p);
@@ -2496,6 +2726,7 @@ window.renderScene = function(scene, progress, elapsedSec) {
   else if (scene.type === "doubletap_haptic") inner = renderDoubleTapHapticScene(scene, p, elapsedSec);
   else if (scene.type === "dialer_keypad") inner = renderDialerKeypadScene(scene, p, elapsedSec);
   else if (scene.type === "gesture_swipe") inner = renderGestureSwipeScene(scene, p, elapsedSec);
+  else if (scene.type === "findmy_share_flow") inner = renderFindMyShareFlowScene(scene, p, elapsedSec);
   else inner = renderSettingsScene(scene, p, elapsedSec);
 
   let sidePulses = "";
@@ -2779,6 +3010,7 @@ def render_phone_video(
                 "doubletap_haptic",
                 "dialer_keypad",
                 "gesture_swipe",
+                "findmy_share_flow",
             }:
                 # Smooth 30fps motion across full scene (Ken Burns, Safari radar, or Motion Action Kit physics)
                 for f in range(n_frames):

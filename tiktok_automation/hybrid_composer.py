@@ -54,6 +54,11 @@ def _collect_action_sfx_events(
             sw_at = float(sc.get("start_at", 0.3))
             if 0.0 <= sw_at < dur:
                 events.append((round(base_t + sw_at, 3), "whoosh"))
+        elif stype == "findmy_share_flow":
+            for field, kind in (("tap_at", "tap"), ("send_at", "tap"), ("accept_at", "tap"), ("forever_at", "success")):
+                val = sc.get(field)
+                if isinstance(val, (int, float)) and 0.0 <= float(val) < dur:
+                    events.append((round(base_t + float(val), 3), kind))
     return events
 
 

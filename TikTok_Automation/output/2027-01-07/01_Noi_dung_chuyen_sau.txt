@@ -1,0 +1,12 @@
+# NỘI DUNG CHUYÊN SÂU — CÁCH BẬT CHIA SẺ VỊ TRÍ AN TOÀN HAI CHIỀU TRÊN iPHONE (2027-01-07)
+
+- **Kênh:** Bấm Bừa Mà Hay (@bambuamahay) — "Bấm thì bừa, mẹo thì chuẩn!"
+- **Hệ điều hành / Sản phẩm (giữ nguyên 100%):** iPhone / iOS — Tính năng chính chủ của Apple trong ứng dụng **`Tìm` (Find My)** cho phép gia đình và người thân tự nguyện chia sẻ vị trí an toàn hai chiều (bắt buộc có sự đồng ý bấm Chấp nhận từ cả 2 thiết bị).
+- **Video mẫu đầu vào:** Google Drive input `v1c044g50000d6bvngvog65ubk4r3ltg.mp4` (`1nlcrMoTXemEstlYVcdHsuTs2_AS0zPO0`).
+
+## Phân tích cấu trúc Viral (Shot-by-Shot)
+- **Công thức áp dụng:** **Công thức 3 — Bộc lộ kết quả trước** (`01. Kết quả` → `02. Cảm xúc` → `03. Cách làm` → `04. Hứa hẹn`).
+  - **01. Kết quả (0.0s–3.5s):** Hiển thị ngay màn hình bản đồ ứng dụng `Tìm` chính chủ có vị trí chia sẻ an toàn của người thân.
+  - **02. Cảm xúc (3.5s–7.5s):** Quá tiện lợi vì tính năng có sẵn trên iPhone, hoàn toàn miễn phí, không cần tải thêm app ngoài.
+  - **03. Cách làm (7.5s–31.0s):** 4 bước thao tác trong ứng dụng `Tìm`: Mở `Tìm` → tab `Người` → `Bắt đầu chia sẻ vị trí` → nhập số điện thoại/tên trong danh bạ & bấm `Gửi` → máy người kia đồng ý bấm `Chấp nhận` và chọn `Vô hạn`.
+  - **04. Hứa hẹn + CTA (31.0s–40.0s):** Hai người đi đâu cũng yên tâm an toàn + câu kết cố định của kênh.

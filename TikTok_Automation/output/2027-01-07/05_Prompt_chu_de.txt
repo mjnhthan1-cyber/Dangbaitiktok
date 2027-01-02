@@ -1,0 +1,8 @@
+Tạo video hướng dẫn công nghệ ngắn tiếng Việt (khoảng 40 giây, vui tươi, tự nhiên) giới thiệu tính năng chính chủ của Apple: chia sẻ vị trí an toàn hai chiều có sự đồng ý giữa gia đình và người thân qua ứng dụng Tìm (Find My) có sẵn trên iPhone cho kênh Bấm Bừa Mà Hay (@bambuamahay).
+Đọc đúng nguyên văn lời thoại trong 02_Kich_ban_video.txt theo đủ 4 nhịp Công thức 3 (Kết quả -> Cảm xúc -> Cách làm -> Hứa hẹn):
+1. Mở ứng dụng Tìm có sẵn trên iPhone.
+2. Ở mục Người, bấm Bắt đầu chia sẻ vị trí.
+3. Nhập số điện thoại hoặc tên người đó trong danh bạ rồi bấm Gửi.
+4. Máy bên kia hiện yêu cầu — chỉ cần người ấy bấm Chấp nhận và chọn chia sẻ Vô hạn là xong.
+Kết thúc bằng đúng câu: "Lưu lại dùng ngay, rồi theo dõi Bấm Bừa Mà Hay để mai bấm tiếp nhé!"
+Phong cách đồ họa công nghệ hiện đại tông Đỏ #E11D2E – Trắng #FFFFFF – Đen #0B0D12, mô phỏng giao diện iPhone thật, không hoạt hình hay chibi, không nhắc cửa hàng bán lẻ.

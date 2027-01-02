@@ -1,0 +1,3 @@
+# NGUỒN THAM KHẢO (2027-01-07)
+1. Video mẫu đầu vào từ Google Drive input: `v1c044g50000d6bvngvog65ubk4r3ltg.mp4` (`https://drive.google.com/file/d/1nlcrMoTXemEstlYVcdHsuTs2_AS0zPO0/view`) — giữ nguyên 100% hệ điều hành iPhone/iOS và quy trình chia sẻ vị trí trong ứng dụng Tìm (Find My); bỏ hoàn toàn quảng cáo cửa hàng.
+2. Apple Support — Chia sẻ vị trí của bạn trong ứng dụng Tìm (Find My) trên iPhone: `Tìm` → `Người` → `Bắt đầu chia sẻ vị trí` → chọn liên hệ → `Gửi` → chấp nhận chia sẻ (`Trong một giờ` / `Đến cuối ngày` / `Vô hạn`).

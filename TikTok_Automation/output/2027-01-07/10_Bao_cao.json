@@ -1,0 +1,57 @@
+{
+  "date": "2027-01-07",
+  "title": "Cách chia sẻ định vị người thương có sẵn trên iPhone",
+  "channel": "Bấm Bừa Mà Hay (@bambuamahay)",
+  "platform": "ios",
+  "source_url": "https://drive.google.com/file/d/1nlcrMoTXemEstlYVcdHsuTs2_AS0zPO0/view",
+  "source_filename": "v1c044g50000d6bvngvog65ubk4r3ltg.mp4",
+  "engine": "hybrid_findmy_motion_kit",
+  "viral_formula": "Công thức 3 — Bộc lộ kết quả trước",
+  "scene_count": 8,
+  "duration_sec": 33.7,
+  "resolution": "1080x1920",
+  "qa_attempt": 1,
+  "qa_verdict": "PASS",
+  "max_sync_drift_sec": 0.23,
+  "applied_lessons": [
+    "L001",
+    "L002",
+    "L003",
+    "L004",
+    "L005",
+    "L006"
+  ],
+  "criteria_passed": [
+    "C1",
+    "C2",
+    "C3",
+    "C4",
+    "C5",
+    "C6"
+  ],
+  "notebooklm_notebook_id": "de00bdd1-c000-4169-bf58-db9d3379f2bb",
+  "notebooklm_task_id": "637eb0ec-6dd5-40ec-b082-5ac362321a40",
+  "drive": {
+    "folder_id": "1yODXBrNYKArdsp4kBYwN3RiRgfYBSHSj",
+    "folder_url": "https://drive.google.com/drive/folders/1yODXBrNYKArdsp4kBYwN3RiRgfYBSHSj",
+    "files": {
+      "07_Video_TikTok.mp4": {
+        "name": "07_Video_TikTok.mp4",
+        "file_id": "1pO1cd3Mz3-SwWHu8-NDa3x-yEK84R5Dz",
+        "url": "https://drive.google.com/file/d/1pO1cd3Mz3-SwWHu8-NDa3x-yEK84R5Dz/view"
+      },
+      "thumbnail.jpg": {
+        "name": "thumbnail.jpg",
+        "file_id": "1bBdu265UbkgXb9bmZf_bHR9OJsjJJygw",
+        "url": "https://drive.google.com/file/d/1bBdu265UbkgXb9bmZf_bHR9OJsjJJygw/view"
+      },
+      "08_Caption.txt": {
+        "name": "08_Caption.txt",
+        "file_id": "1_3Gq88bsNgPU57HWcKZI5gTF_T3J_zKO",
+        "url": "https://drive.google.com/file/d/1_3Gq88bsNgPU57HWcKZI5gTF_T3J_zKO/view"
+      }
+    }
+  },
+  "status": "ready_for_manual_upload",
+  "updated_at": "2027-01-02T12:53:26.680853+00:00"
+}

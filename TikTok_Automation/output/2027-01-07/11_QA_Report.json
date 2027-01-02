@@ -1,0 +1,76 @@
+{
+  "video_date": "2027-01-07",
+  "attempts": [
+    {
+      "attempt": 1,
+      "timestamp": "2027-01-02T19:50:11.563553+07:00",
+      "engine": "hybrid_findmy_motion_kit",
+      "verdict": "PASS",
+      "total_checks": 8,
+      "failed_count": 0,
+      "checks": [
+        {
+          "time": "0.00s-3.85s (voice 0.00s | L006 + C6 Kết quả)",
+          "voice": "Bạn muốn biết ngay người yêu hay người thân đang ở đâu trên bản đồ iPhone như thế này,",
+          "screen": "s01_result_live_map (Nhịp 01 Kết quả lộ ngay 0-3s đầu): đối chiếu map_result_A_0.8s và map_result_B_3.0s xác nhận bản đồ Tìm LIVE hiển thị ngay từ 0.0s và chấm tim GPS di chuyển mượt kèm vòng radar (drift 0.00s).",
+          "status": "PASS",
+          "issue": ""
+        },
+        {
+          "time": "3.85s-8.50s (voice 4.02s | C6 Cảm xúc)",
+          "voice": "quá tiện luôn mà có sẵn trên máy, hoàn toàn miễn phí và không cần tải thêm app nào hết.",
+          "screen": "s02_emotion_hook (Nhịp 02 Cảm xúc): 'ĐỊNH VỊ NGƯỜI THƯƠNG — CÓ SẴN TRÊN IPHONE!' chuẩn safe-margin L002, không cắt chữ (drift -0.17s).",
+          "status": "PASS",
+          "issue": ""
+        },
+        {
+          "time": "8.50s-11.65s (voice 8.68s / 9.46s-10.38s)",
+          "voice": "Đầu tiên, mở ứng dụng Tìm có sẵn trên iPhone.",
+          "screen": "s03_home_tap_find (home_tap_find_10.2s): vòng đỏ + điểm chạm bấm đúng icon 'Tìm' ngay chữ 'mở ứng dụng [Tìm]' (drift -0.18s).",
+          "status": "PASS",
+          "issue": ""
+        },
+        {
+          "time": "11.65s-14.85s (voice 11.88s / 12.94s)",
+          "voice": "Ở mục Người, bấm Bắt đầu chia sẻ vị trí,",
+          "screen": "s04_people_start_share (people_tap_share_13.2s): Tab Người -> bấm nút 'Bắt đầu chia sẻ vị trí' đúng nhịp (+0.16s).",
+          "status": "PASS",
+          "issue": ""
+        },
+        {
+          "time": "14.85s-18.30s (voice 15.08s / 17.36s | L006 Typing)",
+          "voice": "nhập số điện thoại hoặc tên người đó trong danh bạ rồi bấm Gửi.",
+          "screen": "s05_compose_send: đối chiếu compose_type_A_15.5s ('Anh Yê') -> compose_type_B_16.8s ('Anh Yêu ♥ (0905 *** 88' + gợi ý danh bạ) -> compose_send_17.6s (chấm đỏ bấm 'Gửi' đúng chữ '[bấm] Gửi.', +0.14s).",
+          "status": "PASS",
+          "issue": ""
+        },
+        {
+          "time": "18.30s-24.80s (voice 18.50s / 21.78s / 23.6s | L004 + L006)",
+          "voice": "Ngay lập tức, máy bên kia hiện yêu cầu chia sẻ, chỉ cần người ấy bấm Chấp nhận và chọn chia sẻ Vô hạn là xong.",
+          "screen": "s06_accept_popup: accept_before_20.2s chỉ hiện hộp thoại yêu cầu (KHÔNG lộ trước Chấp nhận) -> accept_tapped_22.2s bấm xanh '✓ Đã chấp nhận' và mở danh sách thời gian (Vô hạn chưa bật) -> forever_enabled_24.0s bật xanh '∞ Chia sẻ Vô hạn — ĐÃ BẬT ✓' đúng chữ '[hạn] là xong.' (+0.05s).",
+          "status": "PASS",
+          "issue": ""
+        },
+        {
+          "time": "24.80s-29.40s (voice 25.00s | C6 Hứa hẹn)",
+          "voice": "Đơn giản vậy thôi. Từ giờ, hai người đi đâu cũng nắm rõ vị trí, an toàn tuyệt đối.",
+          "screen": "s07_broll_safe (Nhịp 04 Hứa hẹn): full_broll người dùng cầm iPhone xem bản đồ trên phố Việt Nam sắc nét, phụ đề và caption đáy không chồng lấn (drift -0.20s).",
+          "status": "PASS",
+          "issue": ""
+        },
+        {
+          "time": "29.40s-33.67s (voice 29.36s-33.30s)",
+          "voice": "Lưu lại dùng ngay, rồi theo dõi Bấm Bừa Mà Hay để mai bấm tiếp nhé!",
+          "screen": "s08_cta (+0.04s): avatar kênh, @bambuamahay, checklist 4 bước, nút CTA đỏ, kết gọn ở 33.30s/33.70s không cắt chữ, 0s outro NotebookLM.",
+          "status": "PASS",
+          "issue": ""
+        }
+      ],
+      "root_cause": "",
+      "action_taken": "Đã kiểm duyệt Attempt 1 (2027-01-07 — Cách chia sẻ định vị người thương qua ứng dụng Tìm): đạt PASS NGAY LẦN ĐẦU 100% C1-C6 và L001-L006; xác minh trọn vẹn 4 nhịp Công thức 3 (lộ kết quả bản đồ LIVE ngay 0-3s đầu), toàn bộ 8 cảnh & thao tác đồng bộ trong ngưỡng ±0.23s, xác minh 10/10 ảnh motion_pairs (chấm GPS di chuyển mượt, gõ từng ký tự Đến:, bấm Chấp nhận -> bật xanh Chia sẻ Vô hạn ĐÃ BẬT ✓ đúng mili-giây).",
+      "preventive_rule": ""
+    }
+  ],
+  "final_verdict": "PASS",
+  "updated_at": "2027-01-02T19:50:11.563586+07:00"
+}

@@ -145,6 +145,7 @@ def test_motion_action_kit_30fps_and_sfx(tmp_path: Path) -> None:
         "renderDoubleTapHapticScene",
         "renderDialerKeypadScene",
         "renderGestureSwipeScene",
+        "renderFindMyShareFlowScene",
         "media_clip_overlay",
     ):
         assert fn in HTML_TEMPLATE
