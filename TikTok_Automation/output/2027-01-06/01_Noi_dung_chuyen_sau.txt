@@ -1,0 +1,22 @@
+# NỘI DUNG CHUYÊN SÂU — 3 CÁCH TEST NHANH iPHONE CHÍNH HÃNG (2027-01-06)
+
+- **Kênh:** Bấm Bừa Mà Hay (@bambuamahay) — "Bấm thì bừa, mẹo thì chuẩn!"
+- **Hệ điều hành / Sản phẩm (giữ nguyên 100%):** iPhone / iOS (kiểm tra nhanh máy iPhone chính hãng chạy iOS thật so với máy giả / nhái giao diện hoặc sai lệch IMEI).
+- **Video mẫu đầu vào:** Google Drive input `v1c2ffg50001dcdtftvog65kimfabdp0.mp4` (`1_QmgP7zy7q5W1CLwaWiICHSYDc0UdQIO`).
+
+## Phân tích cấu trúc Viral (Shot-by-Shot)
+- **Công thức áp dụng:** **Công thức 2 — Hiệu ứng đám đông & Chứng thực** *(Tạo sự tin tưởng – Cho thấy giá trị – Giữ chân người xem)*.
+  - **01. Mở đầu (0.0s–4.0s):** Nêu mẹo test nhanh iPhone chính hãng đang được rất nhiều người dùng rủ nhau thử rần rần.
+  - **02. Chứng thực (4.0s–8.5s):** Rủ người xem cầm ngay chiếc iPhone của mình lên để kiểm tra trực tiếp 3 chi tiết thực tế trên máy.
+  - **03. Giải pháp (8.5s–39.5s):** Thực hành trực tiếp đủ 3 bước chuẩn của video mẫu (1. Biểu tượng Đồng hồ kim chạy theo giờ thực; 2. Chạm 2 lần thả tim video có rung nhẹ Taptic Engine; 3. Gọi điện bấm `*#06#` hiện 2 dòng IMEI rồi đối chiếu với `Cài đặt → Cài đặt chung → Giới thiệu`).
+  - **04. CTA (39.5s–46.0s):** Hỏi tương tác *"Máy bạn đậu đủ 3 bài test không?"* + câu kết cố định của kênh.
+- **Nhịp cắt & thị giác (`L003` + `L004`):** Mỗi nhịp 2.0–4.0s, dùng ảnh B-roll điện ảnh tràn viền cho biểu tượng Đồng hồ, thao tác chạm 2 lần rung nhẹ, bàn phím `*#06#`, bảng 2 mã vạch IMEI, kết hợp giao diện Cài đặt iOS thật (`Cài đặt` → `Cài đặt chung` → `Giới thiệu` → `IMEI` / `IMEI2`) neo chính xác `±0.35s` theo word-level Whisper timestamps.
+- **Điểm giữ chân (Comment & Save Trigger):** Người xem có thể thử ngay 3 bước trong chưa đầy 1 phút trên chính chiếc iPhone đang cầm trên tay rồi bình luận kết quả.
+
+## Kiến thức kiểm chứng (3 bước cốt lõi 100% nguyên bản iOS)
+1. **Cách 1 — Biểu tượng ứng dụng Đồng hồ (Clock icon) trên màn hình chính:**
+   - **Dữ kiện:** Trên hệ điều hành iOS chính hãng của Apple, biểu tượng ứng dụng `Đồng hồ` ngoài màn hình chính là biểu tượng động: **kim giờ, kim phút và kim giây màu cam chạy liên tục theo thời gian thực**. Nếu biểu tượng đứng im không chạy kim, cần kiểm tra lại ngay vì nhiều máy giả/nhái giao diện chỉ dùng icon tĩnh.
+2. **Cách 2 — Chạm 2 lần thả tim video có phản hồi rung nhẹ (Taptic Engine):**
+   - **Dữ kiện:** Khi mở một video TikTok và chạm 2 lần để thả tim, iPhone chính hãng có cơ chế rung xúc giác `Taptic Engine` phản hồi **rung nhẹ, êm và dứt khoát** ngay dưới ngón tay.
+3. **Cách 3 — Bấm `*#06#` và đối chiếu 2 dãy IMEI trong Cài đặt:**
+   - **Đường dẫn iOS chuẩn:** Mở ứng dụng `Điện thoại` → bấm `*#06#` để hiện bảng **Thông tin mã định danh thiết bị** (gồm `IMEI` và `IMEI2`). Sau đó mở `Cài đặt` → `Cài đặt chung` → `Giới thiệu` → kéo xuống dưới kiểm tra 2 dãy `IMEI` và `IMEI2` xem có **trùng khớp 100%** với bảng `*#06#` hay không.

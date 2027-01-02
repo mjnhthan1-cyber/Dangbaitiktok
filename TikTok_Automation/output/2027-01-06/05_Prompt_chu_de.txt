@@ -1,0 +1,8 @@
+Tạo video ngắn tiếng Việt (dưới 55 giây, nhịp nhanh, tự nhiên, cuốn hút) theo đúng kịch bản trong tài liệu của kênh công nghệ cá nhân Bấm Bừa Mà Hay (@bambuamahay).
+Áp dụng đủ 4 nhịp Công thức 2 (Hiệu ứng đám đông & Chứng thực): Mở đầu -> Chứng thực -> Giải pháp -> CTA với đủ 3 cách test nhanh iPhone chính hãng:
+1. Nhìn biểu tượng Đồng hồ ngoài màn hình chính: kim chạy theo giờ thật là iPhone chính hãng, đứng im không chạy phải coi lại ngay.
+2. Mở bất kỳ video nào chạm hai lần thả tim: iPhone chính hãng sẽ rung nhẹ cực êm dưới ngón tay.
+3. Vào Gọi điện bấm sao thăng không sáu thăng (*#06#) hiện 2 dòng IMEI, rồi vào Cài đặt -> Cài đặt chung -> Giới thiệu, kéo xuống đối chiếu 2 dãy IMEI khớp chuẩn từng số.
+Giọng kể chuyện thân thiện, sắc sảo, như người bạn am hiểu công nghệ chia sẻ mẹo thật; TUYỆT ĐỐI không nói giọng bán hàng hay nhắc tên bất kỳ cửa hàng nào.
+Đọc bám sát nguyên văn lời thoại trong 02_Kich_ban_video.txt và kết thúc trọn vẹn bằng đúng câu: "Máy bạn đậu đủ ba bài test không? Theo dõi Bấm Bừa Mà Hay để mai bấm tiếp nhé!"
+Phong cách đồ họa công nghệ cao cấp, hiện đại, thực tế (tông màu Đỏ #E11D2E – Trắng #FFFFFF – Đen #0B0D12), mô phỏng rõ nét giao diện iPhone và ứng dụng thật. Tuyệt đối KHÔNG dùng phong cách hoạt hình, vẽ tay, màu nước hay chibi.

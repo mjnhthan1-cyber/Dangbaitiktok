@@ -36,7 +36,7 @@ Produce 1 verified, ready-to-upload Vietnamese TikTok video (< 60s) per day. Nev
      1. `python3 -m tiktok_automation.cli qa-prepare --date YYYY-MM-DD --attempt <N>`
      2. Strict word-level Audio↔Visual sync check (`±0.35s`) + frame-by-frame inspection of `contact_sheet.jpg` and action-timestamp spot-check frames against Whisper timestamps.
      3. `python3 -m tiktok_automation.cli qa-record ...`
-   - **Self-Correcting Peer-to-Peer Loop:** If `FAIL`, `video-qa-auditor` logs `root_cause`, `action_taken`, and a permanent `preventive_rule` into `TikTok_Automation/qa_lessons.json` + `qa_lessons.md`, and **directly messages the `phone-ui-simulator` subagent** (`send_message`) to fix the UI/timing, re-render, run `qa-prepare --attempt N+1`, and send back for re-audit — looping autonomously up to 3 attempts until **100% PASS** without manual intervention.
+   - **Self-Correcting Loop + `L005` Coordinator Direct-Wake Relay:** Whenever `phone-ui-simulator` sends `[L005 Handoff]` after rendering, **Coordinator MUST immediately call `send_message` directly to `video-qa-auditor` in the exact same turn** (because sibling-to-sibling messages do not reliably wake an already-`idle` subagent!). Likewise, if `video-qa-auditor` returns `FAIL` with `root_cause`, `action_taken`, and `preventive_rule` logged to `qa_lessons.json`, Coordinator immediately wakes `phone-ui-simulator` via `send_message` to fix, re-render, and re-audit (up to 3 attempts) until **100% PASS** — guaranteeing zero silent stalls.
 
 ## Execution Steps
 

@@ -89,6 +89,16 @@
       "qa_verdict": "PASS",
       "status": "ready_for_manual_upload",
       "drive_video_url": "https://drive.google.com/file/d/1PfHH5topWSwu3WsbKDJeijY1U8B6jGF0/view"
+    },
+    {
+      "date": "2027-01-06",
+      "title": "3 cách test nhanh iPhone chính hãng",
+      "source_url": "https://drive.google.com/file/d/1_QmgP7zy7q5W1CLwaWiICHSYDc0UdQIO/view",
+      "platform": "ios",
+      "engine": "hybrid_notebooklm_phone_ui",
+      "qa_verdict": "PASS",
+      "status": "ready_for_manual_upload",
+      "drive_video_url": "https://drive.google.com/file/d/1yZQ9lbpzQWIET7RgvykfQQkbY1FzfZQ_/view"
     }
   ]
 }

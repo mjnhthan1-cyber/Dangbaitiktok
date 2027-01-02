@@ -1,0 +1,76 @@
+{
+  "video_date": "2027-01-06",
+  "attempts": [
+    {
+      "attempt": 1,
+      "timestamp": "2027-01-02T09:11:34.847301+07:00",
+      "engine": "hybrid_notebooklm_phone_ui",
+      "verdict": "PASS",
+      "total_checks": 8,
+      "failed_count": 0,
+      "checks": [
+        {
+          "time": "0.00s-4.45s (voice 0.00s)",
+          "voice": "Mẹo test iPhone chính hãng này có gì mà mấy hôm nay anh em rủ nhau thử rần rần?",
+          "screen": "s01_broll_crowd_test (Nhịp 01 Mở đầu đám đông): full_broll người dùng cầm iPhone kiểm tra, không cắt chữ (drift 0.00s).",
+          "status": "PASS",
+          "issue": ""
+        },
+        {
+          "time": "4.45s-8.95s (voice 4.48s)",
+          "voice": "Cầm máy lên, cùng mình kiểm tra thực tế ba chi tiết cực dễ nhận ra này nhé!",
+          "screen": "s02_hook_3tests (Nhịp 02 Chứng thực): hook_visual 'iPHONE CHÍNH HÃNG? TEST NGAY 3 ĐIỀU NÀY!' chuẩn safe-margin L002 (drift -0.03s).",
+          "status": "PASS",
+          "issue": ""
+        },
+        {
+          "time": "8.95s-17.20s (voice 9.08s / 12.06s / 14.86s)",
+          "voice": "Một: nhìn biểu tượng Đồng hồ ngoài màn hình chính. Kim đồng hồ chạy theo giờ thật là iPhone chính hãng; đứng im không chạy thì phải coi lại ngay!",
+          "screen": "s03a_clock_look (-0.13s) -> s03b_clock_run (-0.11s) -> s04_clock_frozen_warn (-0.16s): macro icon Đồng hồ iOS sắc nét, đổi nhãn khớp từng câu.",
+          "status": "PASS",
+          "issue": ""
+        },
+        {
+          "time": "17.20s-23.85s (voice 17.32s / 21.08s)",
+          "voice": "Hai: mở bất kỳ video nào rồi chạm hai lần thả tim. iPhone chính hãng sẽ rung nhẹ cực êm dưới ngón tay!",
+          "screen": "s05a_doubletap_video (-0.12s) -> s05b_haptic_confirm (-0.03s): tay chạm 2 lần thả tim đỏ phát sóng rung haptic.",
+          "status": "PASS",
+          "issue": ""
+        },
+        {
+          "time": "23.85s-29.25s (voice 23.98s / 27.94s)",
+          "voice": "Ba: vào Gọi điện bấm sao thăng không sáu thăng, máy hiện hai dòng IMEI.",
+          "screen": "s06_dial_star06hash (-0.13s): bấm *#06# -> s07_imei_barcodes (-0.14s): màn hình Device Info hiện 2 mã vạch IMEI.",
+          "status": "PASS",
+          "issue": ""
+        },
+        {
+          "time": "29.25s-31.95s (voice 29.38s / 30.38s / 31.22s)",
+          "voice": "Vào Cài đặt, Cài đặt chung, Giới thiệu,",
+          "screen": "s08_settings_root: circle Cài đặt chung 30.20s (-0.18s), tap 30.50s (+0.12s) -> s09_general_to_about: circle Giới thiệu 31.15s (-0.07s), tap 31.45s (+0.23s).",
+          "status": "PASS",
+          "issue": ""
+        },
+        {
+          "time": "31.95s-36.20s (voice 32.00s / 34.24s)",
+          "voice": "kéo xuống đối chiếu hai dãy IMEI. Khớp chuẩn từng số là chúc mừng bạn!",
+          "screen": "s10_about_imei_match (tuân thủ tuyệt đối L004): tại t_33.20s hiển thị 2 dãy số IMEI thật (KHÔNG lộ trước KHỚP 100%); tại t_34.70s (đúng chữ 'Khớp chuẩn từng số') tap động bật xanh 'KHỚP 100% ✓' cho cả IMEI & IMEI2 (+0.01s).",
+          "status": "PASS",
+          "issue": ""
+        },
+        {
+          "time": "36.20s-41.07s (voice 36.34s-40.74s)",
+          "voice": "Máy bạn đậu đủ ba bài test không? Theo dõi Bấm Bừa Mà Hay để mai bấm tiếp nhé!",
+          "screen": "s11_cta (-0.14s): avatar kênh, @bambuamahay, checklist 3 bài test, nút CTA đỏ, kết trọn vẹn ở 40.74s/41.10s không cắt chữ.",
+          "status": "PASS",
+          "issue": ""
+        }
+      ],
+      "root_cause": "",
+      "action_taken": "Đã kiểm duyệt Attempt 1 (2027-01-06 — 3 cách test nhanh iPhone chính hãng): đạt PASS NGAY LẦN ĐẦU 100% C1-C6 và tuân thủ tuyệt đối L001-L005 (13/13 cảnh & toàn bộ thao tác đồng bộ trong ngưỡng ±0.27s, xác minh t_33.20s chưa lộ KHỚP 100% và t_34.70s bật động đúng chữ 'Khớp chuẩn từng số', thực thi trọn vẹn 4 nhịp Công thức 2).",
+      "preventive_rule": ""
+    }
+  ],
+  "final_verdict": "PASS",
+  "updated_at": "2027-01-02T09:11:34.847396+07:00"
+}

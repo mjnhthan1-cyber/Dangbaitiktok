@@ -1,0 +1,56 @@
+{
+  "date": "2027-01-06",
+  "title": "3 cách test nhanh iPhone chính hãng",
+  "channel": "Bấm Bừa Mà Hay (@bambuamahay)",
+  "platform": "ios",
+  "source_url": "https://drive.google.com/file/d/1_QmgP7zy7q5W1CLwaWiICHSYDc0UdQIO/view",
+  "source_filename": "v1c2ffg50001dcdtftvog65kimfabdp0.mp4",
+  "engine": "hybrid_notebooklm_phone_ui",
+  "viral_formula": "Công thức 2 — Hiệu ứng đám đông & Chứng thực",
+  "scene_count": 13,
+  "duration_sec": 41.1,
+  "resolution": "1080x1920",
+  "qa_attempt": 1,
+  "qa_verdict": "PASS",
+  "max_sync_drift_sec": 0.27,
+  "applied_lessons": [
+    "L001",
+    "L002",
+    "L003",
+    "L004",
+    "L005"
+  ],
+  "criteria_passed": [
+    "C1",
+    "C2",
+    "C3",
+    "C4",
+    "C5",
+    "C6"
+  ],
+  "notebooklm_notebook_id": "de00bdd1-c000-4169-bf58-db9d3379f2bb",
+  "notebooklm_task_id": "a4c8657a-6a59-4c22-82f5-27346968f7cb",
+  "drive": {
+    "folder_id": "1pKRvpvdWdloJw91Gk8ZOxjRebk44zhys",
+    "folder_url": "https://drive.google.com/drive/folders/1pKRvpvdWdloJw91Gk8ZOxjRebk44zhys",
+    "files": {
+      "07_Video_TikTok.mp4": {
+        "name": "07_Video_TikTok.mp4",
+        "file_id": "1yZQ9lbpzQWIET7RgvykfQQkbY1FzfZQ_",
+        "url": "https://drive.google.com/file/d/1yZQ9lbpzQWIET7RgvykfQQkbY1FzfZQ_/view"
+      },
+      "thumbnail.jpg": {
+        "name": "thumbnail.jpg",
+        "file_id": "11f4dh2R7Eporv63gnlS1QgUvJA3u6pxM",
+        "url": "https://drive.google.com/file/d/11f4dh2R7Eporv63gnlS1QgUvJA3u6pxM/view"
+      },
+      "08_Caption.txt": {
+        "name": "08_Caption.txt",
+        "file_id": "1rJryH46mPFfMsbzcV5j9UEpxWxP8Vi-r",
+        "url": "https://drive.google.com/file/d/1rJryH46mPFfMsbzcV5j9UEpxWxP8Vi-r/view"
+      }
+    }
+  },
+  "status": "ready_for_manual_upload",
+  "updated_at": "2027-01-02T02:14:10.814776+00:00"
+}

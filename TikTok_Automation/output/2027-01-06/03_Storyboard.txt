@@ -1,0 +1,29 @@
+# STORYBOARD CHI TIẾT 13 CẢNH — 2027-01-06 (3 CÁCH TEST NHANH iPHONE CHÍNH HÃNG — NEO CHUẨN WHISPER L001–L005)
+- **Kênh:** Bấm Bừa Mà Hay (`@bambuamahay`) | **Công thức:** Công thức 2 — Hiệu ứng đám đông & Chứng thực | **Thời lượng:** 41.05s | **OS:** iOS 100%
+
+1. **`s01_broll_crowd_test` (`0.00–4.45s` | `full_broll`)**: Nhiều người cầm iPhone kiểm tra cùng nhau (`01_crowd_test.jpg`, pan_x +12).
+   - *Voice:* "Mẹo test iPhone chính hãng này có gì mà mấy hôm nay anh em rủ nhau thử rần rần?"
+2. **`s02_hook_3tests` (`4.45–8.95s` | `hook_visual`)**: Thumbnail 9:16 3 cách test iPhone chính hãng safe-zoom mượt (`thumbnail.jpg`).
+   - *Voice:* "Cầm máy lên, cùng mình kiểm tra thực tế ba chi tiết cực dễ nhận ra này nhé!"
+3. **`s03a_clock_look` (`8.95–11.95s` | `full_broll`)**: Cận cảnh biểu tượng Đồng hồ ngoài màn hình chính (`02_clock_live.jpg`, pan_x +10).
+   - *Voice:* "Một: nhìn biểu tượng Đồng hồ ngoài màn hình chính."
+4. **`s03b_clock_run` (`11.95–14.70s` | `full_broll`)**: Nhấn mạnh kim đồng hồ chạy theo giờ thật = chính hãng (`02_clock_live.jpg`, pan_x -10).
+   - *Voice:* "Kim đồng hồ chạy theo giờ thật là iPhone chính hãng;"
+5. **`s04_clock_frozen_warn` (`14.70–17.20s` | `full_broll`)**: Cảnh báo đỏ kim đứng im không chạy (`02_clock_live.jpg`, pan_x 0).
+   - *Voice:* "đứng im không chạy thì phải coi lại ngay!"
+6. **`s05a_doubletap_video` (`17.20–21.05s` | `full_broll`)**: Mở video bất kỳ chạm 2 lần thả tim (`03_doubletap_haptic.jpg`, pan_x +12).
+   - *Voice:* "Hai: mở bất kỳ video nào rồi chạm hai lần thả tim."
+7. **`s05b_haptic_confirm` (`21.05–23.85s` | `full_broll`)**: Xác nhận phản hồi rung nhẹ cực êm dưới ngón tay (`03_doubletap_haptic.jpg`, pan_x -12).
+   - *Voice:* "iPhone chính hãng sẽ rung nhẹ cực êm dưới ngón tay!"
+8. **`s06_dial_star06hash` (`23.85–27.80s` | `full_broll`)**: Vào Gọi điện bấm `*#06#` (`04_dial_06.jpg`, pan_x +10).
+   - *Voice:* "Ba: vào Gọi điện bấm sao thăng không sáu thăng,"
+9. **`s07_imei_barcodes` (`27.80–29.25s` | `full_broll`)**: Popup hiện 2 dòng mã IMEI (`05_imei_popup.jpg`, pan_x -8).
+   - *Voice:* "máy hiện hai dòng IMEI."
+10. **`s08_settings_root` (`29.25–30.95s` | `settings_list`)**: iOS `Cài đặt` → `circle` dòng `Cài đặt chung` (`30.20s`), `tap` (`30.50s` khớp `"Cài đặt chung"` `30.38s`).
+    - *Voice:* "Vào Cài đặt, Cài đặt chung,"
+11. **`s09_general_to_about` (`30.95–31.95s` | `settings_list`)**: iOS `Cài đặt chung` → `circle` dòng `Giới thiệu` (`31.15s`), `tap` (`31.45s` khớp `"Giới thiệu"` `31.22s`).
+    - *Voice:* "Giới thiệu,"
+12. **`s10_about_imei_match` (`31.95–36.20s` | `settings_list`)**: iOS `Giới thiệu` hiển thị 2 dãy số `IMEI` & `IMEI2` trước → `circle` `IMEI` (`32.80s`), `circle` `IMEI2` (`33.40s`), rồi `tap` bật động `KHỚP 100% ✓` (`34.25s` & `34.60s` khớp `"Khớp chuẩn từng số"` `34.24s` — chuẩn `L004`).
+    - *Voice:* "kéo xuống đối chiếu hai dãy IMEI. Khớp chuẩn từng số là chúc mừng bạn!"
+13. **`s11_cta` (`36.20–41.05s` | `summary_cta`)**: Tóm tắt 3 bài test chính hãng + avatar & nút `Theo dõi Bấm Bừa Mà Hay!` (`@bambuamahay`).
+    - *Voice:* "Máy bạn đậu đủ ba bài test không? Theo dõi Bấm Bừa Mà Hay để mai bấm tiếp nhé!"
